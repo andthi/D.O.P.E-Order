@@ -84,6 +84,10 @@ select{-webkit-appearance:none;appearance:none;padding-right:48px;cursor:pointer
 .err{color:#b3261e;font-size:14px;margin-top:6px}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 18px;padding-top:14px;border-top:1px solid var(--line)}
 .total b{font-family:"IBM Plex Mono",monospace;font-size:22px}
+.lines{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--mute)}
+.lines b{font:500 16px "IBM Plex Mono",monospace;color:var(--ink)}
+.lines + .total{border-top:0;padding-top:6px;margin-top:0}
 .done{border:2px solid var(--olive);border-radius:8px;padding:clamp(18px,3vw,28px);background:var(--soft)}
 .done h3{font-size:22px;font-weight:800;margin-bottom:8px}
 .done pre{white-space:pre-wrap;font:14px/1.5 "IBM Plex Mono",monospace;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:14px;margin:14px 0;overflow-x:auto}
@@ -204,8 +208,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="f"><label for="pays">Pays</label><input id="pays" name="pays" autocomplete="country-name" value="France" required></div>
         <div class="f"><label for="qte">Quantité</label>
           <select id="qte" name="qte"><option>1</option><option>2</option><option>3</option></select></div>
+        </div>
+        <div class="lines">
+          <div><span id="l-dope">D.O.P.E</span><b id="p-dope">199 €</b></div>
+          <div><span>Livraison</span><b>5 €</b></div>
+        </div>
         <div class="total"><span>Total à régler</span><b id="total">204 €</b></div>
-        <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
+        <div id="vir2">
+          <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
         </div>
         <p class="err" id="err" hidden></p>
         <input type="checkbox" id="honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -259,14 +269,19 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     } catch (e) {}
   };
 
+  const card = () => form.querySelector("input[name=pay]:checked").value === "carte";
   const SHIP = 5;
   const due = () => 199 * Number($("qte").value) + SHIP;
-  const upd = () => { $("total").textContent = eur(due()); };
+  const upd = () => {
+    const q = card() ? 1 : Number($("qte").value);
+    $("l-dope").textContent = q > 1 ? "D.O.P.E × " + q : "D.O.P.E";
+    $("p-dope").textContent = eur(199 * q);
+    $("total").textContent = eur(199 * q + SHIP);
+  };
   $("qte").addEventListener("change", upd);
   upd();
   form.addEventListener("input", save);
 
-  const card = () => form.querySelector("input[name=pay]:checked").value === "carte";
   function text() {
     const q = Number($("qte").value);
     const lines = [
@@ -300,7 +315,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   const label = () => {
     const cb = card();
     $("send").textContent = cb ? "Payer par carte" : "Envoyer ma commande";
-    $("vir").hidden = cb; $("cb-note").hidden = !cb; err.hidden = true;
+    $("vir").hidden = cb; $("vir2").hidden = cb; $("cb-note").hidden = !cb; err.hidden = true;
+    upd();
   };
   form.querySelectorAll("input[name=pay]").forEach(r => r.addEventListener("change", label));
   // retour arrière depuis Stripe : réactiver le bouton

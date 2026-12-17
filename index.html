@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   const ENDPOINT = "https://api.web3forms.com/submit";
   const ACCESS_KEY = "0d259041-defa-423d-ba88-f725e6d30789";
   // Lien de paiement Stripe (Payment Link, prix unitaire 199 €, quantité ajustable)
-  const STRIPE_LINK = "https://buy.stripe.com/A_REMPLACER";
+  const STRIPE_LINK = "https://buy.stripe.com/bJe14pctJ5aU8Gfg6s7wA00";
   function stripeUrl() {
     const u = new URL(STRIPE_LINK);
     u.searchParams.set("prefilled_email", $("email").value.trim());

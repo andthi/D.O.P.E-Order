@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <h1>DOPE dynamique pour NRL Hunter et PRS</h1>
       <p class="lead">Toute la carte de hausses sur un écran à encre électronique, lisible en plein soleil. Tapez les distances du télémètre, indiquez le vent : hausse et dérive s'affichent en grand pour A, B, C et D.</p>
       <div class="offer">
-        <div class="price"><b>199 €</b><span>payable à la réservation, par virement</span></div>
+        <div class="price"><b>199 €</b><span>payable à la réservation, par virement ou carte bancaire</span></div>
         <a class="btn" href="#precommande">Commander</a>
       </div>
     </div>
@@ -169,9 +169,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div><dt>Prix</dt><dd>199 €</dd></div>
         <div><dt>Paiement intégral</dt><dd>À la réservation</dd></div>
         <div><dt>Livraison</dt><dd>Janvier 2027</dd></div>
-        <div><dt>Règlement</dt><dd>Virement bancaire</dd></div>
+        <div><dt>Règlement</dt><dd>Virement ou carte</dd></div>
       </dl>
-      <p class="note">Règlement uniquement par virement bancaire. Votre commande est transmise en un clic ; les coordonnées bancaires vous sont envoyées en réponse par e-mail. Votre réservation est confirmée par e-mail dès réception du virement.</p>
+      <p class="note">Règlement par virement bancaire ou par carte (paiement sécurisé Stripe). Par virement, les coordonnées bancaires vous sont envoyées par e-mail et la réservation est confirmée dès réception. Par carte, vous êtes dirigé vers la page de paiement et la réservation est confirmée immédiatement.</p>
       <p class="note">Contact : <span class="mono">andrianalisoa@gmail.com</span></p>
     </div>
 
@@ -194,8 +194,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="f"><label for="pays">Pays</label><input id="pays" name="pays" autocomplete="country-name" value="France" required></div>
         <div class="f"><label for="qte">Quantité</label>
           <select id="qte" name="qte"><option>1</option><option>2</option><option>3</option></select></div>
+        <div class="f">
+          <label id="l-pay">Paiement</label>
+          <div class="seg" role="radiogroup" aria-labelledby="l-pay">
+            <label><input type="radio" name="pay" value="virement" checked> Virement bancaire</label>
+            <label><input type="radio" name="pay" value="carte"> Carte bancaire (Stripe)</label>
+          </div>
+        </div>
         <div class="total"><span>Total à régler</span><b id="total">199 €</b></div>
-        <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le règlement se fait uniquement par virement bancaire : le paiement de la totalité confirme la réservation.</span></label></div>
+        <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
         <p class="err" id="err" hidden></p>
         <input type="checkbox" id="honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn" id="send" type="submit" style="width:100%">Envoyer ma commande</button>
@@ -204,13 +211,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <div class="done" id="done" hidden>
         <div id="sent">
           <h3>Commande envoyée</h3>
-          <p>Merci ! Votre demande est bien transmise. Vous recevrez par e-mail les coordonnées bancaires pour le virement, puis une confirmation dès réception du paiement.</p>
+          <p id="sent-vir">Merci ! Votre demande est bien transmise. Vous recevrez par e-mail les coordonnées bancaires pour le virement, puis une confirmation dès réception du paiement.</p>
+          <p id="sent-cb" hidden>Merci ! Votre demande est bien transmise. Vous allez être redirigé vers la page de paiement sécurisé Stripe pour régler <b id="cb-amount"></b>.</p>
         </div>
         <div id="fallback" hidden>
           <h3>L'envoi n'a pas abouti</h3>
           <p>Envoyez la demande depuis votre messagerie : le bouton ci-dessous ouvre l'e-mail déjà rédigé. Sinon, copiez le texte et envoyez-le à <span class="mono">andrianalisoa@gmail.com</span>.</p>
           <p class="note" id="why"></p>
         </div>
+        <p id="cb-row" hidden style="margin:14px 0 0"><a class="btn" id="cb-link" href="#">Payer par carte</a></p>
         <pre id="recap"></pre>
         <div class="row">
           <a class="btn" id="mail" href="#" hidden>Ouvrir l'e-mail</a>
@@ -253,6 +262,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   upd();
   form.addEventListener("input", save);
 
+  const card = () => form.querySelector("input[name=pay]:checked").value === "carte";
   function text() {
     const q = Number($("qte").value);
     const lines = [
@@ -271,12 +281,21 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       "Quantité : " + q,
       "Prix : " + eur(199 * q),
     );
-    lines.push("", "Merci de m'envoyer vos coordonnées bancaires pour le virement de " + eur(199 * q) + ".");
+    lines.push("Paiement : " + (card() ? "carte bancaire (Stripe)" : "virement bancaire"));
+    lines.push("", card() ? "Je règle " + eur(199 * q) + " par carte sur la page de paiement Stripe." : "Merci de m'envoyer vos coordonnées bancaires pour le virement de " + eur(199 * q) + ".");
     return lines.join("\n");
   }
 
   const ENDPOINT = "https://api.web3forms.com/submit";
   const ACCESS_KEY = "0d259041-defa-423d-ba88-f725e6d30789";
+  // Lien de paiement Stripe (Payment Link, prix unitaire 199 €, quantité ajustable)
+  const STRIPE_LINK = "https://buy.stripe.com/A_REMPLACER";
+  function stripeUrl() {
+    const u = new URL(STRIPE_LINK);
+    u.searchParams.set("prefilled_email", $("email").value.trim());
+    u.searchParams.set("client_reference_id", ("DOPE-" + $("nom").value.trim() + "-" + Date.now()).normalize("NFD").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200));
+    return u.toString();
+  }
   let busy = false;
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -307,6 +326,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
         adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
         quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
+        paiement: card() ? "Carte bancaire (Stripe)" : "Virement bancaire",
         message: body,
       }).forEach(([k, v]) => fd.append(k, v));
       const r = await fetch(ENDPOINT, { method: "POST", signal: ctl.signal, body: fd });
@@ -321,6 +341,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     $("mail").href = href;
     $("sent").hidden = !ok; $("fallback").hidden = ok; $("mail").hidden = ok; $("copy").hidden = ok; $("edit").hidden = ok;
     form.hidden = true; done.hidden = false; $("copied").hidden = true;
+    const cb = card();
+    $("sent-vir").hidden = cb; $("sent-cb").hidden = !cb; $("cb-row").hidden = !cb;
+    if (cb) {
+      const url = stripeUrl();
+      $("cb-link").href = url; $("cb-amount").textContent = eur(199 * Number($("qte").value));
+      if (ok) setTimeout(() => { location.href = url; }, 2500);
+      else { $("cb-row").hidden = false; }
+    }
     if (ok) { try { localStorage.removeItem(KEY); } catch (x) {} }
     done.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });

@@ -313,6 +313,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     if (miss.length) { err.textContent = "À compléter : " + miss.join(", ") + "."; err.hidden = false; return; }
     err.hidden = true;
     if (busy || $("honey").checked) return;
+    if (card()) {
+      // paiement par carte : aucun e-mail ici, Stripe notifie une fois le paiement fait
+      busy = true; $("send").disabled = true; $("send").textContent = "Redirection vers Stripe…";
+      location.href = stripeUrl();
+      return;
+    }
     const body = text();
     const name = $("prenom").value.trim() + " " + $("nom").value.trim();
     const subject = "Précommande D.O.P.E — " + name;
@@ -328,7 +334,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
         adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
         quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
-        paiement: card() ? "Carte bancaire (Stripe)" : "Virement bancaire",
+        paiement: "Virement bancaire",
         message: body,
       }).forEach(([k, v]) => fd.append(k, v));
       const r = await fetch(ENDPOINT, { method: "POST", signal: ctl.signal, body: fd });
@@ -337,12 +343,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       ok = r.ok && j.success === true;
       if (!ok) why = "HTTP " + r.status + (j.message ? " — " + j.message : "");
     } catch (x) { ok = false; why = x.name === "AbortError" ? "délai dépassé" : (x.message || String(x)); }
-    if (card()) {
-      // paiement par carte : direct vers Stripe, sans écran intermédiaire
-      if (ok) { try { localStorage.removeItem(KEY); } catch (x) {} }
-      location.href = stripeUrl();
-      return;
-    }
     $("why").textContent = ok ? "" : "Détail technique : " + why;
     busy = false; $("send").disabled = false; label();
     $("recap").textContent = body;

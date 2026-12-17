@@ -209,6 +209,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div id="fallback" hidden>
           <h3>L'envoi n'a pas abouti</h3>
           <p>Envoyez la demande depuis votre messagerie : le bouton ci-dessous ouvre l'e-mail déjà rédigé. Sinon, copiez le texte et envoyez-le à <span class="mono">andrianalisoa@gmail.com</span>.</p>
+          <p class="note" id="why"></p>
         </div>
         <pre id="recap"></pre>
         <div class="row">
@@ -296,24 +297,25 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     const subject = "Précommande D.O.P.E — " + name;
     const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…";
-    let ok = false;
+    let ok = false, why = "";
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
-      const r = await fetch(ENDPOINT, {
-        method: "POST", signal: ctl.signal,
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY, subject: subject, from_name: "Précommande D.O.P.E",
-          name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
-          adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
-          quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
-          message: body,
-        }),
-      });
+      // FormData = simple request (no CORS preflight)
+      const fd = new FormData();
+      Object.entries({
+        access_key: ACCESS_KEY, subject: subject, from_name: "Précommande D.O.P.E",
+        name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
+        adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
+        quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
+        message: body,
+      }).forEach(([k, v]) => fd.append(k, v));
+      const r = await fetch(ENDPOINT, { method: "POST", signal: ctl.signal, body: fd });
       clearTimeout(tm);
       const j = await r.json().catch(() => ({}));
       ok = r.ok && j.success === true;
-    } catch (x) { ok = false; }
+      if (!ok) why = "HTTP " + r.status + (j.message ? " — " + j.message : "");
+    } catch (x) { ok = false; why = x.name === "AbortError" ? "délai dépassé" : (x.message || String(x)); }
+    $("why").textContent = ok ? "" : "Détail technique : " + why;
     busy = false; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
     $("recap").textContent = body;
     $("mail").href = href;

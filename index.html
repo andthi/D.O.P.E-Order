@@ -197,9 +197,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="total"><span>Total à régler</span><b id="total">199 €</b></div>
         <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le règlement se fait uniquement par virement bancaire : le paiement de la totalité confirme la réservation.</span></label></div>
         <p class="err" id="err" hidden></p>
-        <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <input type="checkbox" id="honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn" id="send" type="submit" style="width:100%">Envoyer ma commande</button>
-        <p class="note" id="wait" hidden style="margin-top:10px;text-align:center">L'envoi peut prendre jusqu'à une minute. Merci de ne pas fermer la page.</p>
       </form>
 
       <div class="done" id="done" hidden>
@@ -275,7 +274,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     return lines.join("\n");
   }
 
-  const ENDPOINT = "https://formsubmit.co/ajax/" + TO;
+  const ENDPOINT = "https://api.web3forms.com/submit";
+  const ACCESS_KEY = "0d259041-defa-423d-ba88-f725e6d30789";
   let busy = false;
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -290,21 +290,20 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     if (!$("ok").checked) miss.push("accord sur le paiement");
     if (miss.length) { err.textContent = "À compléter : " + miss.join(", ") + "."; err.hidden = false; return; }
     err.hidden = true;
-    if (busy || $("honey").value) return;
+    if (busy || $("honey").checked) return;
     const body = text();
     const name = $("prenom").value.trim() + " " + $("nom").value.trim();
     const subject = "Précommande D.O.P.E — " + name;
     const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…"; $("wait").hidden = false;
+    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…";
     let ok = false;
     try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 120000);
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
       const r = await fetch(ENDPOINT, {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: subject, _template: "box", _captcha: "false",
-          _autoresponse: "Merci " + $("prenom").value.trim() + ", votre commande D.O.P.E est bien reçue. Vous recevrez par e-mail les coordonnées bancaires pour le virement de " + eur(199 * Number($("qte").value)) + ". Votre commande sera confirmée dès réception du paiement. Livraison prévue en janvier 2027.",
+          access_key: ACCESS_KEY, subject: subject, from_name: "Précommande D.O.P.E",
           name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
           adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
           quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
@@ -313,9 +312,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       });
       clearTimeout(tm);
       const j = await r.json().catch(() => ({}));
-      ok = r.ok && (j.success === true || j.success === "true");
+      ok = r.ok && j.success === true;
     } catch (x) { ok = false; }
-    busy = false; $("wait").hidden = true; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
+    busy = false; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
     $("recap").textContent = body;
     $("mail").href = href;
     $("sent").hidden = !ok; $("fallback").hidden = ok; $("mail").hidden = ok; $("copy").hidden = ok; $("edit").hidden = ok;

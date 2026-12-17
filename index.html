@@ -199,6 +199,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <p class="err" id="err" hidden></p>
         <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn" id="send" type="submit" style="width:100%">Envoyer ma commande</button>
+        <p class="note" id="wait" hidden style="margin-top:10px;text-align:center">L'envoi peut prendre jusqu'à une minute. Merci de ne pas fermer la page.</p>
       </form>
 
       <div class="done" id="done" hidden>
@@ -294,10 +295,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     const name = $("prenom").value.trim() + " " + $("nom").value.trim();
     const subject = "Précommande D.O.P.E — " + name;
     const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…";
+    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…"; $("wait").hidden = false;
     let ok = false;
     try {
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 120000);
       const r = await fetch(ENDPOINT, {
         method: "POST", signal: ctl.signal,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -314,7 +315,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       const j = await r.json().catch(() => ({}));
       ok = r.ok && (j.success === true || j.success === "true");
     } catch (x) { ok = false; }
-    busy = false; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
+    busy = false; $("wait").hidden = true; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
     $("recap").textContent = body;
     $("mail").href = href;
     $("sent").hidden = !ok; $("fallback").hidden = ok; $("mail").hidden = ok; $("copy").hidden = ok; $("edit").hidden = ok;

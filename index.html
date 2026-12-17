@@ -212,14 +212,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div id="sent">
           <h3>Commande envoyée</h3>
           <p id="sent-vir">Merci ! Votre demande est bien transmise. Vous recevrez par e-mail les coordonnées bancaires pour le virement, puis une confirmation dès réception du paiement.</p>
-          <p id="sent-cb" hidden>Merci ! Votre demande est bien transmise. Vous allez être redirigé vers la page de paiement sécurisé Stripe pour régler <b id="cb-amount"></b>.</p>
         </div>
         <div id="fallback" hidden>
           <h3>L'envoi n'a pas abouti</h3>
           <p>Envoyez la demande depuis votre messagerie : le bouton ci-dessous ouvre l'e-mail déjà rédigé. Sinon, copiez le texte et envoyez-le à <span class="mono">andrianalisoa@gmail.com</span>.</p>
           <p class="note" id="why"></p>
         </div>
-        <p id="cb-row" hidden style="margin:14px 0 0"><a class="btn" id="cb-link" href="#">Payer par carte</a></p>
         <pre id="recap"></pre>
         <div class="row">
           <a class="btn" id="mail" href="#" hidden>Ouvrir l'e-mail</a>
@@ -297,6 +295,10 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     return u.toString();
   }
   let busy = false;
+  const label = () => { $("send").textContent = card() ? "Payer par carte" : "Envoyer ma commande"; };
+  form.querySelectorAll("input[name=pay]").forEach(r => r.addEventListener("change", label));
+  // retour arrière depuis Stripe : réactiver le bouton
+  addEventListener("pageshow", () => { busy = false; $("send").disabled = false; label(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const miss = [];
@@ -315,7 +317,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     const name = $("prenom").value.trim() + " " + $("nom").value.trim();
     const subject = "Précommande D.O.P.E — " + name;
     const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…";
+    busy = true; $("send").disabled = true; $("send").textContent = card() ? "Redirection vers Stripe…" : "Envoi en cours…";
     let ok = false, why = "";
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
@@ -335,20 +337,18 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       ok = r.ok && j.success === true;
       if (!ok) why = "HTTP " + r.status + (j.message ? " — " + j.message : "");
     } catch (x) { ok = false; why = x.name === "AbortError" ? "délai dépassé" : (x.message || String(x)); }
+    if (card()) {
+      // paiement par carte : direct vers Stripe, sans écran intermédiaire
+      if (ok) { try { localStorage.removeItem(KEY); } catch (x) {} }
+      location.href = stripeUrl();
+      return;
+    }
     $("why").textContent = ok ? "" : "Détail technique : " + why;
-    busy = false; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
+    busy = false; $("send").disabled = false; label();
     $("recap").textContent = body;
     $("mail").href = href;
     $("sent").hidden = !ok; $("fallback").hidden = ok; $("mail").hidden = ok; $("copy").hidden = ok; $("edit").hidden = ok;
     form.hidden = true; done.hidden = false; $("copied").hidden = true;
-    const cb = card();
-    $("sent-vir").hidden = cb; $("sent-cb").hidden = !cb; $("cb-row").hidden = !cb;
-    if (cb) {
-      const url = stripeUrl();
-      $("cb-link").href = url; $("cb-amount").textContent = eur(199 * Number($("qte").value));
-      if (ok) setTimeout(() => { location.href = url; }, 2500);
-      else { $("cb-row").hidden = false; }
-    }
     if (ok) { try { localStorage.removeItem(KEY); } catch (x) {} }
     done.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });

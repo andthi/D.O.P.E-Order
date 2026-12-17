@@ -177,6 +177,15 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 
     <div id="zone">
       <form id="form" novalidate>
+        <div class="f">
+          <label id="l-pay">Paiement</label>
+          <div class="seg" role="radiogroup" aria-labelledby="l-pay">
+            <label><input type="radio" name="pay" value="virement" checked> Virement bancaire</label>
+            <label><input type="radio" name="pay" value="carte"> Carte bancaire (Stripe)</label>
+          </div>
+        </div>
+        <p class="note" id="cb-note" hidden style="margin:0 0 18px">Vous saisirez vos coordonnées, votre adresse de livraison et la quantité sur la page de paiement sécurisé Stripe.</p>
+        <div id="vir">
         <div class="grid2">
           <div class="f"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
           <div class="f"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" required></div>
@@ -194,15 +203,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="f"><label for="pays">Pays</label><input id="pays" name="pays" autocomplete="country-name" value="France" required></div>
         <div class="f"><label for="qte">Quantité</label>
           <select id="qte" name="qte"><option>1</option><option>2</option><option>3</option></select></div>
-        <div class="f">
-          <label id="l-pay">Paiement</label>
-          <div class="seg" role="radiogroup" aria-labelledby="l-pay">
-            <label><input type="radio" name="pay" value="virement" checked> Virement bancaire</label>
-            <label><input type="radio" name="pay" value="carte"> Carte bancaire (Stripe)</label>
-          </div>
-        </div>
         <div class="total"><span>Total à régler</span><b id="total">199 €</b></div>
         <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
+        </div>
         <p class="err" id="err" hidden></p>
         <input type="checkbox" id="honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn" id="send" type="submit" style="width:100%">Envoyer ma commande</button>
@@ -288,19 +291,24 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   const ACCESS_KEY = "0d259041-defa-423d-ba88-f725e6d30789";
   // Lien de paiement Stripe (Payment Link, prix unitaire 199 €, quantité ajustable)
   const STRIPE_LINK = "https://buy.stripe.com/bJe14pctJ5aU8Gfg6s7wA00";
-  function stripeUrl() {
-    const u = new URL(STRIPE_LINK);
-    u.searchParams.set("prefilled_email", $("email").value.trim());
-    u.searchParams.set("client_reference_id", ("DOPE-" + $("nom").value.trim() + "-" + Date.now()).normalize("NFD").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200));
-    return u.toString();
-  }
   let busy = false;
-  const label = () => { $("send").textContent = card() ? "Payer par carte" : "Envoyer ma commande"; };
+  const label = () => {
+    const cb = card();
+    $("send").textContent = cb ? "Payer par carte" : "Envoyer ma commande";
+    $("vir").hidden = cb; $("cb-note").hidden = !cb; err.hidden = true;
+  };
   form.querySelectorAll("input[name=pay]").forEach(r => r.addEventListener("change", label));
   // retour arrière depuis Stripe : réactiver le bouton
   addEventListener("pageshow", () => { busy = false; $("send").disabled = false; label(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (card()) {
+      // paiement par carte : aucun formulaire, aucun e-mail ; tout se fait sur Stripe
+      if (busy) return;
+      busy = true; $("send").disabled = true; $("send").textContent = "Redirection vers Stripe…";
+      location.href = STRIPE_LINK;
+      return;
+    }
     const miss = [];
     if (!$("prenom").value.trim()) miss.push("prénom");
     if (!$("nom").value.trim()) miss.push("nom");
@@ -313,12 +321,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     if (miss.length) { err.textContent = "À compléter : " + miss.join(", ") + "."; err.hidden = false; return; }
     err.hidden = true;
     if (busy || $("honey").checked) return;
-    if (card()) {
-      // paiement par carte : aucun e-mail ici, Stripe notifie une fois le paiement fait
-      busy = true; $("send").disabled = true; $("send").textContent = "Redirection vers Stripe…";
-      location.href = stripeUrl();
-      return;
-    }
     const body = text();
     const name = $("prenom").value.trim() + " " + $("nom").value.trim();
     const subject = "Précommande D.O.P.E — " + name;

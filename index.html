@@ -36,6 +36,8 @@ a{color:inherit}
 .price span{font-size:14px;color:#55574b}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:4px;background:var(--olive);color:#fff;font:700 17px/1 Archivo,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--olive-d)}
+.btn:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.ghost:focus-visible{outline:3px solid #c9d08a;outline-offset:2px}
 .device{background:#26271f;border-radius:20px;padding:14px 14px 32px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 #44463a}
 .device::after{content:"";position:absolute;left:50%;bottom:10px;width:44px;height:10px;margin-left:-22px;border-radius:6px;background:#191a14}
@@ -169,7 +171,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div><dt>Livraison</dt><dd>Janvier 2027</dd></div>
         <div><dt>Règlement</dt><dd>Virement bancaire</dd></div>
       </dl>
-      <p class="note">Règlement uniquement par virement bancaire. Le formulaire prépare un e-mail de réservation ; les coordonnées bancaires vous sont envoyées en réponse. Votre réservation est confirmée par e-mail dès réception du virement.</p>
+      <p class="note">Règlement uniquement par virement bancaire. Votre commande est transmise en un clic ; les coordonnées bancaires vous sont envoyées en réponse par e-mail. Votre réservation est confirmée par e-mail dès réception du virement.</p>
       <p class="note">Contact : <span class="mono">andrianalisoa@gmail.com</span></p>
     </div>
 
@@ -195,16 +197,22 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="total"><span>Total à régler</span><b id="total">199 €</b></div>
         <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le règlement se fait uniquement par virement bancaire : le paiement de la totalité confirme la réservation.</span></label></div>
         <p class="err" id="err" hidden></p>
-        <button class="btn" type="submit" style="width:100%">Préparer ma réservation</button>
+        <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button class="btn" id="send" type="submit" style="width:100%">Envoyer ma commande</button>
       </form>
 
       <div class="done" id="done" hidden>
-        <h3>Il reste à envoyer l'e-mail</h3>
-        <p>Votre messagerie devrait s'ouvrir avec la demande déjà rédigée. Envoyez-la : vous recevrez en réponse les coordonnées bancaires pour le virement, puis un e-mail de confirmation dès réception du paiement.</p>
-        <p style="margin-top:8px">Si rien ne s'ouvre, copiez le texte ci-dessous et envoyez-le à <span class="mono">andrianalisoa@gmail.com</span>.</p>
+        <div id="sent">
+          <h3>Commande envoyée</h3>
+          <p>Merci ! Votre demande est bien transmise. Vous recevrez par e-mail les coordonnées bancaires pour le virement, puis une confirmation dès réception du paiement.</p>
+        </div>
+        <div id="fallback" hidden>
+          <h3>L'envoi n'a pas abouti</h3>
+          <p>Envoyez la demande depuis votre messagerie : le bouton ci-dessous ouvre l'e-mail déjà rédigé. Sinon, copiez le texte et envoyez-le à <span class="mono">andrianalisoa@gmail.com</span>.</p>
+        </div>
         <pre id="recap"></pre>
         <div class="row">
-          <a class="btn" id="mail" href="#">Ouvrir l'e-mail</a>
+          <a class="btn" id="mail" href="#" hidden>Ouvrir l'e-mail</a>
           <button class="ghost" type="button" id="copy">Copier le texte</button>
           <button class="ghost" type="button" id="edit">Modifier</button>
         </div>
@@ -266,7 +274,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     return lines.join("\n");
   }
 
-  form.addEventListener("submit", e => {
+  const ENDPOINT = "https://formsubmit.co/ajax/" + TO;
+  let busy = false;
+  form.addEventListener("submit", async e => {
     e.preventDefault();
     const miss = [];
     if (!$("prenom").value.trim()) miss.push("prénom");
@@ -279,14 +289,38 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     if (!$("ok").checked) miss.push("accord sur le paiement");
     if (miss.length) { err.textContent = "À compléter : " + miss.join(", ") + "."; err.hidden = false; return; }
     err.hidden = true;
+    if (busy || $("honey").value) return;
     const body = text();
-    const subject = "Précommande D.O.P.E — " + $("prenom").value.trim() + " " + $("nom").value.trim();
+    const name = $("prenom").value.trim() + " " + $("nom").value.trim();
+    const subject = "Précommande D.O.P.E — " + name;
     const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    busy = true; $("send").disabled = true; $("send").textContent = "Envoi en cours…";
+    let ok = false;
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(ENDPOINT, {
+        method: "POST", signal: ctl.signal,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: subject, _template: "box", _captcha: "false",
+          _autoresponse: "Merci " + $("prenom").value.trim() + ", votre commande D.O.P.E est bien reçue. Vous recevrez par e-mail les coordonnées bancaires pour le virement de " + eur(199 * Number($("qte").value)) + ". Votre commande sera confirmée dès réception du paiement. Livraison prévue en janvier 2027.",
+          name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
+          adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
+          quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
+          message: body,
+        }),
+      });
+      clearTimeout(tm);
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && (j.success === true || j.success === "true");
+    } catch (x) { ok = false; }
+    busy = false; $("send").disabled = false; $("send").textContent = "Envoyer ma commande";
     $("recap").textContent = body;
     $("mail").href = href;
+    $("sent").hidden = !ok; $("fallback").hidden = ok; $("mail").hidden = ok; $("copy").hidden = ok; $("edit").hidden = ok;
     form.hidden = true; done.hidden = false; $("copied").hidden = true;
+    if (ok) { try { localStorage.removeItem(KEY); } catch (x) {} }
     done.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    location.href = href;
   });
 
   $("copy").addEventListener("click", async () => {

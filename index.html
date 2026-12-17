@@ -167,6 +167,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
       <p>Réservez votre D.O.P.E pour la première série, livrée en janvier 2027.</p>
       <dl class="terms">
         <div><dt>Prix</dt><dd>199 €</dd></div>
+        <div><dt>Frais de livraison</dt><dd>5 €</dd></div>
         <div><dt>Paiement intégral</dt><dd>À la réservation</dd></div>
         <div><dt>Livraison</dt><dd>Janvier 2027</dd></div>
         <div><dt>Règlement</dt><dd>Virement ou carte</dd></div>
@@ -203,7 +204,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div class="f"><label for="pays">Pays</label><input id="pays" name="pays" autocomplete="country-name" value="France" required></div>
         <div class="f"><label for="qte">Quantité</label>
           <select id="qte" name="qte"><option>1</option><option>2</option><option>3</option></select></div>
-        <div class="total"><span>Total à régler</span><b id="total">199 €</b></div>
+        <div class="total"><span>Total à régler</span><b id="total">204 €</b></div>
         <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
         </div>
         <p class="err" id="err" hidden></p>
@@ -258,7 +259,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     } catch (e) {}
   };
 
-  const upd = () => { $("total").textContent = eur(199 * Number($("qte").value)); };
+  const SHIP = 5;
+  const due = () => 199 * Number($("qte").value) + SHIP;
+  const upd = () => { $("total").textContent = eur(due()); };
   $("qte").addEventListener("change", upd);
   upd();
   form.addEventListener("input", save);
@@ -281,9 +284,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     lines.push(
       "Quantité : " + q,
       "Prix : " + eur(199 * q),
+      "Frais de livraison : " + eur(SHIP),
+      "Total : " + eur(due()),
     );
     lines.push("Paiement : " + (card() ? "carte bancaire (Stripe)" : "virement bancaire"));
-    lines.push("", card() ? "Je règle " + eur(199 * q) + " par carte sur la page de paiement Stripe." : "Merci de m'envoyer vos coordonnées bancaires pour le virement de " + eur(199 * q) + ".");
+    lines.push("", card() ? "Je règle " + eur(due()) + " par carte sur la page de paiement Stripe." : "Merci de m'envoyer vos coordonnées bancaires pour le virement de " + eur(due()) + ".");
     return lines.join("\n");
   }
 
@@ -335,7 +340,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         access_key: ACCESS_KEY, subject: subject, from_name: "Précommande D.O.P.E",
         name: name, email: $("email").value.trim(), telephone: $("tel").value.trim() || "—",
         adresse: [$("adr").value.trim(), $("adr2").value.trim(), $("cp").value.trim() + " " + $("ville").value.trim(), $("pays").value.trim()].filter(Boolean).join(", "),
-        quantite: $("qte").value, total: eur(199 * Number($("qte").value)),
+        quantite: $("qte").value, total: eur(due()),
         paiement: "Virement bancaire",
         message: body,
       }).forEach(([k, v]) => fd.append(k, v));

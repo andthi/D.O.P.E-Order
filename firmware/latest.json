@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.8",
- "size": 1788752,
- "sha256": "4f76e558f83836ea686f6f492ac53cc527ca54fc1a0a3426bec520192a443d98",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.8.bin",
- "notes_fr": "Pas de rayure : le pav\u00e9 affiche D ou G comme le champ.",
- "notes_en": "Twist rate: the keypad shows RH or LH as the field does."
+ "version": "1.1.9",
+ "size": 1789056,
+ "sha256": "f4c5b8e321b99f61440bf1d9dc0f9cb305e7ce17514d6b7ebda5113ade0d1fbf",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.9.bin",
+ "notes_fr": "NRL : apr\u00e8s ENREGISTRER STAGE, les distances sont remises \u00e0 z\u00e9ro pour le stage suivant (le stage enregistr\u00e9 les garde).",
+ "notes_en": "NRL: after SAVE STAGE, the ranges are reset for the next stage (the saved stage keeps them)."
 }

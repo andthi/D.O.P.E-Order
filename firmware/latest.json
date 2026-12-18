@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.5",
- "size": 1788112,
- "sha256": "593dd9a39701fb19da8d687ef2b51fcf58b6b7d504480c34802c030ab68f2a83",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.5.bin",
- "notes_fr": "Plage DOPE jusqu'\u00e0 2500, calcul exact longue distance, nouvelle discipline STAND (s\u00e9ance au stand).",
- "notes_en": "DOPE range up to 2500, exact long-range solution, new STAND discipline (range session)."
+ "version": "1.1.6",
+ "size": 1788160,
+ "sha256": "17ef7108e75d58e3bef6b23dc10b697eda43756fcfcfebe036e286824c9f132c",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.6.bin",
+ "notes_fr": "Le coin VENT RETENU reste toujours affich\u00e9 sur la carte DOPE (plages maximales ajust\u00e9es).",
+ "notes_en": "The wind call corner always stays on the DOPE card (maximum ranges adjusted)."
 }

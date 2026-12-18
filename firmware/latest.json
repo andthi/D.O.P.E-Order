@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.9",
- "size": 1789056,
- "sha256": "f4c5b8e321b99f61440bf1d9dc0f9cb305e7ce17514d6b7ebda5113ade0d1fbf",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.9.bin",
- "notes_fr": "NRL : apr\u00e8s ENREGISTRER STAGE, les distances sont remises \u00e0 z\u00e9ro pour le stage suivant (le stage enregistr\u00e9 les garde).",
- "notes_en": "NRL: after SAVE STAGE, the ranges are reset for the next stage (the saved stage keeps them)."
+ "version": "1.1.10",
+ "size": 1789088,
+ "sha256": "4765e0d61e2e818cb7865ca2db416fd4538e8af58b9613b2dabd526e20ef6eca",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.10.bin",
+ "notes_fr": "Bandeau TEMPS remont\u00e9 de 2 px ; tableau DOPE avec chrono mieux espac\u00e9.",
+ "notes_en": "TIME band 2 px higher; DOPE table with the timer better spaced."
 }

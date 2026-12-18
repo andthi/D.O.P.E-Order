@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.1",
- "size": 1782128,
- "sha256": "00abafae1e0fb0164fd6c503b970d0d73d0379d9f3a5cfa54993b7c99573b55f",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.1.bin",
- "notes_fr": "Chrono de stage aussi sur l'\u00e9cran DOPE : fen\u00eatre \u00e0 l'ouverture et bandeau en haut.",
- "notes_en": "Stage timer on the DOPE screen too: window when the tab opens, band at the top."
+ "version": "1.1.2",
+ "size": 1782208,
+ "sha256": "f7666340a7dfbb83ab823855bec90a9d553f3a5123c90177194e2325b39a2c1d",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.2.bin",
+ "notes_fr": "Plage DOPE : le pas s'adapte tout seul et la carte affiche jusqu'\u00e0 22 lignes par colonne.",
+ "notes_en": "DOPE range: the step adapts by itself and the card shows up to 22 rows per column."
 }

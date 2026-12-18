@@ -1,0 +1,9 @@
+{
+ "board": "x4pro",
+ "version": "1.1.0",
+ "size": 1782000,
+ "sha256": "9073c4968e3d4f6cbed19ad9fb6c9563ccee96f6d5d596aa5e990121dea36c1d",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.0.bin",
+ "notes_fr": "Recherche et installation des mises \u00e0 jour depuis la liseuse. Listes de stages vides par d\u00e9faut. \u00c9diteur NRL : type d'engagement.",
+ "notes_en": "Check for and install updates from the reader. Stage lists empty by default. NRL editor: engagement type."
+}

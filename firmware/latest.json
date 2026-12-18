@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.7",
- "size": 1788432,
- "sha256": "9bea108e500b17eafda05e506c8e8eeb707488eb614ed0b0bd80cf676da80d76",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.7.bin",
- "notes_fr": "Stage NRL \u00e0 4 cibles : seul l'engagement 4 cibles / 1 position est propos\u00e9.",
- "notes_en": "NRL stage with 4 targets: only the 4 targets / 1 position engagement is offered."
+ "version": "1.1.8",
+ "size": 1788752,
+ "sha256": "4f76e558f83836ea686f6f492ac53cc527ca54fc1a0a3426bec520192a443d98",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.8.bin",
+ "notes_fr": "Pas de rayure : le pav\u00e9 affiche D ou G comme le champ.",
+ "notes_en": "Twist rate: the keypad shows RH or LH as the field does."
 }

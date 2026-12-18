@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.2",
- "size": 1782208,
- "sha256": "f7666340a7dfbb83ab823855bec90a9d553f3a5123c90177194e2325b39a2c1d",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.2.bin",
- "notes_fr": "Plage DOPE : le pas s'adapte tout seul et la carte affiche jusqu'\u00e0 22 lignes par colonne.",
- "notes_en": "DOPE range: the step adapts by itself and the card shows up to 22 rows per column."
+ "version": "1.1.5",
+ "size": 1788112,
+ "sha256": "593dd9a39701fb19da8d687ef2b51fcf58b6b7d504480c34802c030ab68f2a83",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.5.bin",
+ "notes_fr": "Plage DOPE jusqu'\u00e0 2500, calcul exact longue distance, nouvelle discipline STAND (s\u00e9ance au stand).",
+ "notes_en": "DOPE range up to 2500, exact long-range solution, new STAND discipline (range session)."
 }

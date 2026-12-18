@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.10",
- "size": 1789088,
- "sha256": "4765e0d61e2e818cb7865ca2db416fd4538e8af58b9613b2dabd526e20ef6eca",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.10.bin",
- "notes_fr": "Bandeau TEMPS remont\u00e9 de 2 px ; tableau DOPE avec chrono mieux espac\u00e9.",
- "notes_en": "TIME band 2 px higher; DOPE table with the timer better spaced."
+ "version": "1.1.11",
+ "size": 1789120,
+ "sha256": "9b58b8f9753869fdeaf37776c0bfbde9fd2137c2d1479f85b37382448be024d5",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.11.bin",
+ "notes_fr": "La fen\u00eatre du chrono ne s'ouvre plus tant que le stage contient des distances (D\u00c9MARRER reste dans le bandeau).",
+ "notes_en": "The timer window no longer opens while the stage still has distances (START stays in the band)."
 }

@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.14",
- "size": 1789120,
- "sha256": "673cdb81de2014e054e99dfdecd5ca912d2450aac9157e9bcac98a5a06da155f",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.14.bin",
- "notes_fr": "L'\u00e9cran \u00e9teint affiche \u00ab \u00c9TEINT \u00bb.",
- "notes_en": "Switched-off screen wording (French: \u00c9TEINT)."
+ "version": "1.1.15",
+ "size": 1789136,
+ "sha256": "6edfa07ba2901bd470e32927ad7ddbdde94266c7c58ac3932dbd6b3aaa184bd5",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.15.bin",
+ "notes_fr": "Les \u00e9crans disent \u00ab appareil \u00bb au lieu de \u00ab liseuse \u00bb.",
+ "notes_en": "Screens say \"device\" instead of \"reader\"."
 }

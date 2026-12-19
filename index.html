@@ -238,7 +238,8 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
       <div class="countdown"><p id="cd-label">Fin des précommandes dans</p><span class="cd" data-cd>9 j 12 h 00 min</span></div>
       <dl class="terms">
         <div><dt>Prix</dt><dd>199 €</dd></div>
-        <div><dt>Frais de livraison</dt><dd>5 €</dd></div>
+        <div><dt>Livraison France</dt><dd>5 €</dd></div>
+        <div><dt>Livraison Union européenne</dt><dd>15 €</dd></div>
         <div><dt>Paiement intégral</dt><dd>À la réservation</dd></div>
         <div><dt>Dimensions</dt><dd>111 × 69 × 5,95&nbsp;mm</dd></div>
         <div><dt>Poids</dt><dd>72 g</dd></div>
@@ -261,7 +262,8 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
             <label><input type="radio" name="pay" value="carte"> Carte bancaire (Stripe)</label>
           </div>
         </div>
-        <p class="note" id="cb-note" hidden style="margin:0 0 18px">Vous saisirez vos coordonnées, votre adresse de livraison et la quantité sur la page de paiement sécurisé Stripe.</p>
+        <div class="f"><label for="pays">Pays de livraison</label><select id="pays" name="pays" autocomplete="country-name"><option value="France">France métropolitaine — livraison 5 €</option><optgroup label="Union européenne — livraison 15 €"><option>Allemagne</option><option>Autriche</option><option>Belgique</option><option>Bulgarie</option><option>Chypre</option><option>Croatie</option><option>Danemark</option><option>Espagne</option><option>Estonie</option><option>Finlande</option><option>Grèce</option><option>Hongrie</option><option>Irlande</option><option>Italie</option><option>Lettonie</option><option>Lituanie</option><option>Luxembourg</option><option>Malte</option><option>Pays-Bas</option><option>Pologne</option><option>Portugal</option><option>République tchèque</option><option>Roumanie</option><option>Slovaquie</option><option>Slovénie</option><option>Suède</option></optgroup></select></div>
+        <p class="note" id="cb-note" hidden style="margin:0 0 18px">Vous saisirez vos coordonnées, votre adresse de livraison et la quantité sur la page de paiement sécurisé Stripe. Les frais de livraison y sont ajoutés.</p>
         <div id="vir">
         <div class="grid2">
           <div class="f"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
@@ -277,13 +279,12 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
           <div class="f"><label for="cp">Code postal</label><input id="cp" name="cp" autocomplete="postal-code" inputmode="numeric" required></div>
           <div class="f"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" required></div>
         </div>
-        <div class="f"><label for="pays">Pays</label><input id="pays" name="pays" autocomplete="country-name" value="France" required></div>
         <div class="f"><label for="qte">Quantité</label>
           <select id="qte" name="qte"><option>1</option><option>2</option><option>3</option></select></div>
         </div>
         <div class="lines">
           <div><span id="l-dope">D.O.P.E</span><b id="p-dope">199 €</b></div>
-          <div><span>Livraison</span><b>5 €</b></div>
+          <div><span>Livraison</span><b id="p-ship">5 €</b></div>
         </div>
         <div class="total"><span>Total à régler</span><b id="total">204 €</b></div>
         <div class="f"><label class="check"><input type="checkbox" id="ok" required> <span>J'ai compris que le paiement de la totalité confirme la réservation.</span></label></div>
@@ -335,6 +336,7 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     const d = JSON.parse(localStorage.getItem(KEY) || "{}");
     fields.forEach(f => { if (d[f]) $(f).value = d[f]; });
   } catch (e) {}
+  if (!$("pays").value) $("pays").value = "France";   // ancien brouillon avec un pays hors liste
   const save = () => {
     try {
       const d = {}; fields.forEach(f => d[f] = $(f).value);
@@ -343,16 +345,20 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
   };
 
   const card = () => form.querySelector("input[name=pay]:checked").value === "carte";
-  const SHIP = 5;
-  const due = () => 199 * Number($("qte").value) + SHIP;
+  // frais de livraison par commande : France 5 €, autres pays de l'UE 15 €
+  const eu = () => $("pays").value !== "France";
+  const ship = () => eu() ? 15 : 5;
+  const due = () => 199 * Number($("qte").value) + ship();
   const upd = () => {
     const q = card() ? 1 : Number($("qte").value);
     $("l-dope").textContent = q > 1 ? "D.O.P.E × " + q : "D.O.P.E";
     $("p-dope").textContent = eur(199 * q);
-    $("total").textContent = eur(199 * q + SHIP);
-    $("due").textContent = eur(199 * q + SHIP);
+    $("p-ship").textContent = eur(ship());
+    $("total").textContent = eur(199 * q + ship());
+    $("due").textContent = eur(199 * q + ship());
   };
   $("qte").addEventListener("change", upd);
+  $("pays").addEventListener("change", upd);
   upd();
   form.addEventListener("input", save);
 
@@ -373,7 +379,7 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     lines.push(
       "Quantité : " + q,
       "Prix : " + eur(199 * q),
-      "Frais de livraison : " + eur(SHIP),
+      "Frais de livraison : " + eur(ship()),
       "Total : " + eur(due()),
     );
     lines.push("Paiement : " + (card() ? "carte bancaire (Stripe)" : "virement bancaire"));
@@ -385,7 +391,8 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
   const ENDPOINT = "https://api.web3forms.com/submit";
   const ACCESS_KEY = "0d259041-defa-423d-ba88-f725e6d30789";
   // Lien de paiement Stripe (Payment Link, prix unitaire 199 €, quantité ajustable)
-  const STRIPE_LINK = "https://buy.stripe.com/bJe14pctJ5aU8Gfg6s7wA00";
+  const STRIPE_LINK = "https://buy.stripe.com/bJe14pctJ5aU8Gfg6s7wA00";   // France, livraison 5 €
+  const STRIPE_LINK_EU = "";   // Union européenne, livraison 15 € : lien à créer dans Stripe
   let busy = false;
   const END = new Date("2026-12-27T07:00:00Z");
   const closed = () => Date.now() >= END;
@@ -428,10 +435,11 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
       // paiement par carte : aucun formulaire, aucun e-mail ; tout se fait sur Stripe
       const m = terms();
       if (m.length) { err.textContent = "À compléter : " + m.join(", ") + "."; err.hidden = false; return; }
+      if (eu() && !STRIPE_LINK_EU) { err.textContent = "Le paiement par carte pour une livraison hors de France n'est pas encore disponible : choisissez le virement bancaire."; err.hidden = false; return; }
       err.hidden = true;
       if (busy) return;
       busy = true; $("send").disabled = true; $("send").textContent = "Redirection vers Stripe…";
-      location.href = STRIPE_LINK;
+      location.href = eu() ? STRIPE_LINK_EU : STRIPE_LINK;
       return;
     }
     const miss = [];
@@ -441,7 +449,6 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     if (!$("adr").value.trim()) miss.push("adresse");
     if (!$("cp").value.trim()) miss.push("code postal");
     if (!$("ville").value.trim()) miss.push("ville");
-    if (!$("pays").value.trim()) miss.push("pays");
     miss.push(...terms());
     if (miss.length) { err.textContent = "À compléter : " + miss.join(", ") + "."; err.hidden = false; return; }
     err.hidden = true;

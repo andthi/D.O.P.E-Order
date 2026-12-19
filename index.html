@@ -114,6 +114,18 @@ select{-webkit-appearance:none;appearance:none;padding-right:48px;cursor:pointer
 .done pre{white-space:pre-wrap;font:14px/1.5 "IBM Plex Mono",monospace;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:14px;margin:14px 0;overflow-x:auto}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+/* manuel */
+.lead2{max-width:40em;color:var(--mute)}
+.manual{margin-top:22px;border-top:2px solid var(--ink)}
+.manual details{border-bottom:1px solid var(--line)}
+.manual summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:800;font-size:19px;position:relative}
+.manual summary::-webkit-details-marker{display:none}
+.manual summary::after{content:"+";position:absolute;right:6px;top:12px;font:700 24px "IBM Plex Mono",monospace;color:var(--olive)}
+.manual details[open] summary::after{content:"−"}
+.manual summary:focus-visible{outline:3px solid #c9d08a;outline-offset:2px}
+.manual ul{margin:0 0 18px;padding-left:22px;max-width:46em}
+.manual li{margin-bottom:8px}
+.manual a{color:var(--olive);font-weight:600}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
 .legal{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--mute);text-align:center}
@@ -317,9 +329,112 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
   </div>
 </section>
 
+<section class="band prs-band" id="manuel">
+  <div class="wrap">
+    <h2>Manuel d'utilisation</h2>
+    <p class="lead2">L'essentiel pour prendre D.O.P.E en main, du premier allumage au match. Touchez un chapitre pour l'ouvrir.</p>
+    <div class="manual">
+      <details>
+        <summary>1. Mise en route</summary>
+        <ul>
+          <li>Appuyez sur le bouton <b>ALLUMER</b>. Au premier démarrage, choisissez la langue (français ou anglais) ; elle se change ensuite dans <b>RÉGLAGES &gt; SYSTÈME</b>.</li>
+          <li>Rechargez l'appareil en USB. Une charge tient plus de 10 jours d'utilisation.</li>
+          <li>L'écran à encre électronique garde son image même éteint et reste lisible en plein soleil. L'éclairage avant, réglable de chaud à froid, sert par faible lumière.</li>
+          <li>Tout se fait au doigt, gants fins compris. Les réglages sont enregistrés automatiquement.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>2. Créer son profil balistique</summary>
+        <ul>
+          <li>Ouvrez <b>PROFIL</b>, puis <b>+ NOUVEAU PROFIL</b>. Vous pouvez partir d'un préréglage (6.5 CM 140 ELD-M, .308 175 SMK, .300 WM 195 ELD-M, 7MM-08, .243, .223, .300 BLK, .22 LR) puis l'ajuster.</li>
+          <li>Touchez un champ pour le modifier : vitesse initiale, poids et diamètre de la balle, coefficient balistique et modèle de traînée, pas de rayure (valeur négative pour un canon à gauche), hauteur de lunette, distance et température du zéro.</li>
+          <li>Le coefficient balistique peut être unique pour tout le vol, ou découpé par vitesse avec <b>+ AJOUTER BANDE</b> (un BC par plage de vitesse).</li>
+          <li>Renseignez les conditions du jour : température de l'air, pression, humidité.</li>
+          <li>Jusqu'à 8 profils. Touchez <b>UTILISER</b> pour rendre un profil actif. La courbe de trajectoire s'affiche dans le profil : touchez-la pour lire la hausse à une distance donnée. La stabilité de la balle (SG) est indiquée.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>3. Carte DOPE</summary>
+        <ul>
+          <li>La carte montre toute la plage, de 200 à 1000 m par défaut, avec la hausse et la dérive pour chaque distance. La plage et le pas se règlent dans <b>RÉGLAGES &gt; MODE &amp; AFFICHAGE</b>.</li>
+          <li>En NRL Hunter, touchez une distance : elle devient la cible suivante, A, B, C puis D.</li>
+          <li>Basculez entre la vue carte et la vue tableau. En option, le tableau affiche aussi la vitesse de la balle et le temps de vol (T = passage en transsonique).</li>
+          <li>Une distance hors de portée du profil est signalée « HORS DE PORTÉE ».</li>
+        </ul>
+      </details>
+      <details>
+        <summary>4. Stage NRL Hunter</summary>
+        <ul>
+          <li>Dans l'onglet <b>STAGE</b>, tapez au pavé numérique les distances lues au télémètre (10 à 1300 m), puis OK. Hausse et dérive s'affichent en grand pour chaque cible.</li>
+          <li>Passez de la vue cartes à la vue tableau (une ligne par cible : distance, hausse, dérive).</li>
+          <li>Le chrono de stage se règle sur NON, 4:00 ou 6:00. Touchez <b>DÉMARRER</b> ; « TEMPS ÉCOULÉ » s'affiche à la fin.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>5. Vent</summary>
+        <ul>
+          <li>Indiquez la vitesse du vent à la touche ou au pavé.</li>
+          <li>Indiquez d'où vient le vent en touchant le cadran, l'appareil tenu face à la cible, ou à l'horloge de 1 à 12 (4.5 = 4 h 30).</li>
+          <li>Après une balle manquée, les touches latérales corrigent la vitesse du vent : toutes les cibles se recalculent aussitôt.</li>
+          <li>La dérive gyroscopique peut être incluse dans la dérive affichée (réglage <b>DÉRIVE GYRO. INCLUSE</b>).</li>
+        </ul>
+      </details>
+      <details>
+        <summary>6. Discipline PRS</summary>
+        <ul>
+          <li>Choisissez la discipline (NRL Hunter, PRS ou STAND) dans <b>RÉGLAGES &gt; MODE &amp; AFFICHAGE</b>.</li>
+          <li>En PRS, un stage compte jusqu'à 10 cibles. Dans l'<b>ÉDITEUR DE STAGE</b>, nommez chaque cible (« Gong », « Barricade »…), réglez sa distance et, si besoin, un vent propre à la cible ; sinon elle reprend le vent du stage.</li>
+          <li>Jusqu'à 6 stages enregistrés. <b>+ NOUVEAU STAGE</b> en crée un vide ; <b>COPIE</b> le duplique.</li>
+          <li>Chrono PRS : NON ou 2:00. En STAND, pas de chrono.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>7. Enregistrer son score</summary>
+        <ul>
+          <li>Sur l'écran STAGE, touchez <b>ENREGISTRER STAGE</b>, saisissez les points (0 à 9999) puis validez.</li>
+          <li>Le stage rejoint la <b>LISTE STAGES</b>, avec les distances et le vent retenu. Vous pouvez le rouvrir ou le copier dans un nouveau stage.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>8. Caler les hausses (trueing)</summary>
+        <ul>
+          <li>Au tir, notez la hausse réellement utilisée à une distance, puis saisissez-la dans le calage du profil : la courbe s'ajuste à vos impacts.</li>
+          <li>Jusqu'à 12 distances calées par profil. Elles apparaissent dans <b>POINTS CALÉS</b> et peuvent être toutes effacées.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>9. Réglages</summary>
+        <ul>
+          <li><b>UNITÉS</b> : MRAD ou MOA, mètres ou yards, vitesse du vent, température et pression. <b>TOUT MÉTRIQUE</b> ou <b>TOUT IMPÉRIAL</b> règle tout d'un coup.</li>
+          <li><b>MODE &amp; AFFICHAGE</b> : discipline, plage et pas de la carte, colonnes vitesse et temps de vol, chrono, dérive gyroscopique, éclairage.</li>
+          <li><b>SYSTÈME</b> : langue, calibrage et test de l'écran tactile, <b>NETTOYER L'ÉCRAN</b> (un flash efface les traces d'images précédentes), mises à jour.</li>
+          <li><b>RÉINITIALISER</b> (en haut à droite) efface tous les profils et stages. Une confirmation est demandée.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>10. Mettre à jour l'appareil</summary>
+        <ul>
+          <li>Les mises à jour sont gratuites. Rechargez d'abord : la batterie doit dépasser 20 %.</li>
+          <li><b>Par Wi-Fi</b> : <b>RÉGLAGES &gt; SYSTÈME &gt; RECHERCHER UNE MISE À JOUR</b>, choisissez votre réseau (box ou partage de connexion du téléphone), saisissez le mot de passe, puis <b>INSTALLER</b>.</li>
+          <li><b>Depuis un téléphone</b> : connectez le téléphone au réseau Wi-Fi affiché par D.O.P.E, ouvrez l'adresse indiquée dans le navigateur et envoyez le fichier <a id="fw" href="firmware/latest.json" download="firmware.bin">firmware.bin</a><span id="fw-v"></span>.</li>
+          <li><b>Par carte SD</b> : copiez firmware.bin à la racine de la carte, puis choisissez <b>DEPUIS LA CARTE SD</b>.</li>
+          <li>Gardez l'appareil allumé jusqu'au redémarrage. Si l'installation échoue, rien n'est modifié : réessayez.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>11. Précautions</summary>
+        <ul>
+          <li>D.O.P.E est une aide au calcul : vérifiez vos réglages et respectez les règles de sécurité au tir.</li>
+          <li>Batterie lithium : ne pas ouvrir, percer ni exposer à la chaleur (pare-brise en plein soleil). Voir les <a href="cgv.html#securite">consignes de sécurité</a>.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
 <footer class="band" style="padding-block:28px">
   <div class="wrap">D.O.P.E · calculateur balistique sur écran à encre électronique · Photos, vidéos et captures d'écran de l'appareil.
-    <nav><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav></div>
+    <nav><a href="#manuel">Manuel d'utilisation</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav></div>
 </footer>
 
 <script>
@@ -515,6 +630,14 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     seen.observe(v);
   });
 }
+</script>
+<script>
+  // lien vers le dernier firmware publié (firmware/latest.json)
+  fetch("firmware/latest.json").then(r => r.json()).then(j => {
+    const a = document.getElementById("fw");
+    a.href = "firmware/" + j.url.split("/").pop();
+    document.getElementById("fw-v").textContent = " (version " + j.version + ")";
+  }).catch(() => {});
 </script>
 </body>
 </html>

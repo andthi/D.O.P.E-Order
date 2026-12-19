@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mode d'emploi D.O.P.E</title>
+<meta name="description" content="Mode d'emploi illustré de D.O.P.E, calculateur balistique sur écran à encre électronique : profils, vent, carte DOPE, calage, stages NRL Hunter et PRS, mises à jour.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/plex-sans.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#111111,#ececec);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f2f2f0,#1d1d1d);--acc:#ff5b1f;--bez:#2a2a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.back{display:inline-block;margin-bottom:22px;color:#f4f4f4;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}footer a{color:#f4f4f4}
+.hero{background:#0d0d0d;color:#f4f4f4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(32px,5vw,64px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0 0 14px;color:#cfcfcf;max-width:34em}
+.hero .warn{border-left:4px solid var(--acc);padding:8px 0 8px 14px;color:#fff;margin-top:20px}
+.device{background:var(--bez);border-radius:22px;padding:16px 16px 34px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 #444;position:relative}
+.device::after{content:"";position:absolute;left:50%;bottom:11px;width:44px;height:10px;margin-left:-22px;border-radius:6px;background:#1b1b1b;box-shadow:inset 0 1px 0 #3a3a3a}
+.device img{display:block;width:100%;border-radius:3px;background:#fff;image-rendering:auto}
+.toc{background:var(--soft);border-bottom:1px solid var(--line)}
+.toc .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 20px}
+.toc a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.toc a b{font-family:"IBM Plex Mono",monospace;color:var(--acc);min-width:1.6em}
+.toc a:hover{color:var(--acc)}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font-family:"IBM Plex Mono",monospace;font-size:.62em;background:var(--ink);color:var(--bg);padding:2px 9px;border-radius:3px;align-self:center}
+h3{font-size:20px;margin:30px 0 8px}
+p,li{max-width:70ch}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+strong{font-weight:700}
+code{font-family:"IBM Plex Mono",monospace;font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+blockquote{margin:16px 0;border-left:4px solid var(--acc);padding:4px 0 4px 16px}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin:18px 0 8px}
+.shots.one{grid-template-columns:minmax(0,640px)}
+figure{margin:0}
+figure img{display:block;width:100%;background:#fff;border:6px solid var(--bez);border-radius:10px}
+figure.portrait{max-width:300px}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+footer{background:#0d0d0d;color:#cfcfcf;font-size:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}td:first-child{white-space:normal}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <a class="back" href="./">← Précommande D.O.P.E</a>
+      <h1>D.O.P.E<br>Mode d'emploi</h1>
+      <p>D.O.P.E transforme la liseuse <strong>Xteink X4 Pro</strong> en calculateur balistique autonome : carte de hausses, appel de vent, stages NRL Hunter et PRS.</p>
+      <p>Il fonctionne sans téléphone, sans réseau et sans télémètre connecté. La radio reste coupée, sauf pendant une mise à jour par Wi-Fi.</p>
+      <p class="warn">D.O.P.E est une aide au tir. Validez toujours vos hausses sur papier, à des distances connues.</p>
+    </div>
+    <div class="device"><img src="manuel/03_dope_carte.png" alt="La carte DOPE sur la liseuse"></div>
+  </div>
+</header>
+
+<nav class="band toc" style="padding-block:22px" aria-label="Sommaire">
+  <div class="wrap">
+<a href="#1-mise-en-route"><b>1</b> Mise en route</a>
+<a href="#2-lecran-et-les-touches"><b>2</b> L&#x27;écran et les touches</a>
+<a href="#3-preparer-son-arme"><b>3</b> Préparer son arme</a>
+<a href="#4-le-vent-et-la-temperature"><b>4</b> Le vent et la température</a>
+<a href="#5-la-carte-dope"><b>5</b> La carte DOPE</a>
+<a href="#6-caler-les-hausses"><b>6</b> Caler les hausses</a>
+<a href="#7-stage-nrl-hunter"><b>7</b> Stage NRL Hunter</a>
+<a href="#8-stage-prs"><b>8</b> Stage PRS</a>
+<a href="#9-gerer-les-stages"><b>9</b> Gérer les stages</a>
+<a href="#10-saisir-une-valeur"><b>10</b> Saisir une valeur</a>
+<a href="#11-systeme-langue-ecran-tactile-mise-a-jour"><b>11</b> Système : langue, écran, tactile, mise à jour</a>
+<a href="#12-fichiers-et-sauvegarde"><b>12</b> Fichiers et sauvegarde</a>
+  </div>
+</nav>
+
+<section class="band"><div class="wrap"><h2 id="1-mise-en-route"><span class="n">1</span>Mise en route</h2>
+<h3 id="allumer-et-eteindre">Allumer et éteindre</h3>
+<p>Le <strong>bouton ALLUMER</strong> se trouve sur le bord haut de la liseuse, à gauche.</p>
+<ul>
+<li><strong>Allumer</strong> : maintenez le bouton environ 1 seconde. Un appui bref ne réveille pas la liseuse, pour éviter les allumages accidentels dans un sac.</li>
+<li><strong>Éteindre</strong> : maintenez le bouton 1 seconde, depuis n'importe quel écran. Tout est enregistré. L'écran « ÉTEINTE » reste affiché, avec un repère qui montre l'emplacement du bouton.</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="Écran d'accueil" src="manuel/01_demarrage.png" /><figcaption>Écran d'accueil</figcaption></figure><figure><img loading="lazy" alt="Écran éteint" src="manuel/41_eteinte.png" /><figcaption>Écran éteint</figcaption></figure></div>
+<p>L'écran d'accueil affiche la version, l'appareil et le profil actif pendant le chargement. Il se ferme seul après 2,5 s, ou dès que vous touchez l'écran.</p>
+<h3 id="premier-demarrage">Premier démarrage</h3>
+<ol>
+<li><strong>Langue</strong> : choisissez <strong>FRANÇAIS</strong> ou <strong>ENGLISH</strong>. Vous pourrez la changer plus tard dans RÉGLAGES → SYSTÈME.</li>
+<li><strong>Calibrage du tactile</strong> : touchez le centre de chacune des 9 croix, avec le bout du doigt (voir <a href="#calibrage-et-test-du-tactile">§ 11</a>). Si un appui est trop loin de sa croix, la liseuse vous demande de recommencer.</li>
+<li>Vérifiez ensuite vos <strong>unités</strong> et votre <strong>profil d'arme</strong> (<a href="#3-preparer-son-arme">§ 3</a>).</li>
+</ol>
+<div class="shots one"><figure><img loading="lazy" alt="Choix de la langue" src="manuel/02_langue.png" /><figcaption>Choix de la langue</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="2-lecran-et-les-touches"><span class="n">2</span>L&#x27;écran et les touches</h2>
+<h3 id="les-onglets">Les onglets</h3>
+<p>La barre du bas donne accès aux quatre onglets :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DOPE</strong></td>
+<td>La carte de hausses complète, comme une carte imprimée</td>
+</tr>
+<tr>
+<td><strong>STAGE</strong></td>
+<td>Les cibles du stage en cours (NRL Hunter ou PRS, selon la discipline)</td>
+</tr>
+<tr>
+<td><strong>VENT</strong></td>
+<td>L'appel de vent (direction, vitesse) et la température de l'air</td>
+</tr>
+<tr>
+<td><strong>RÉGLAGES</strong></td>
+<td>Unités, arme, mode et affichage, système</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="la-barre-de-titre">La barre de titre</h3>
+<p>La barre noire du haut affiche :</p>
+<ul>
+<li>le <strong>titre</strong> de l'écran, à gauche ;</li>
+<li>les <strong>boutons</strong> de l'écran (CARTE | TABLE, EFFACER, RETOUR…) ;</li>
+<li><strong>EFF</strong>, le vent effectif : la composante latérale de l'appel de vent, avec son côté. <code>EFF 10.4D</code> signifie 10,4 mph venant de la droite ;</li>
+<li>les <strong>unités</strong> et la <strong>batterie</strong>, à droite (<code>YD MIL 87%</code> = distances en yards, corrections en milliradians, batterie à 87 %).</li>
+</ul>
+<h3 id="les-touches-physiques">Les touches physiques</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Touches latérales</strong></td>
+<td>Vitesse du vent : gauche = −1 pas, droite = +1 pas, sur tous les écrans. Après une balle manquée, un appui recalcule toutes les cibles.</td>
+</tr>
+<tr>
+<td><strong>Home</strong></td>
+<td>Retour, ou fermer une fenêtre</td>
+</tr>
+<tr>
+<td><strong>ALLUMER</strong> (maintien 1 s)</td>
+<td>Allumer / éteindre</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conventions">Conventions</h3>
+<ul>
+<li><strong>D</strong> / <strong>G</strong> : correction à droite / à gauche. <code>D 0.8</code> = tenir ou cliquer 0,8 à droite. La lettre s'affiche aussi à 0.</li>
+<li>Le <strong>vent</strong> est toujours donné par la direction <strong>d'où il vient</strong>, cible face à vous (12 h = vent de face).</li>
+<li>Les corrections sont arrondies au pas de l'unité : 0,1 MRAD ou 0,25 MOA.</li>
+<li>Toute action qui efface quelque chose demande une confirmation <strong>NON / OUI</strong>.</li>
+</ul>
+<div class="shots one"><figure><img loading="lazy" alt="Confirmation" src="manuel/22_confirmation.png" /><figcaption>Confirmation</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="3-preparer-son-arme"><span class="n">3</span>Préparer son arme</h2>
+<h3 id="unites">Unités</h3>
+<p><strong>RÉGLAGES → UNITÉS</strong>. Les boutons <strong>TOUT IMPÉRIAL</strong> et <strong>TOUT MÉTRIQUE</strong> changent toutes les unités d'un coup. Vous pouvez ensuite ajuster chaque ligne :</p>
+<ul>
+<li>distance : yards ou mètres ;</li>
+<li>angle : MOA ou MRAD ;</li>
+<li>vitesse du vent : mph, ft/s, km/h ou m/s ;</li>
+<li>vitesse de l'ogive : fps ou m/s ;</li>
+<li>hauteur de lunette, température, pression : in / °F / inHg ou cm / °C / hPa ;</li>
+<li>dérive gyroscopique incluse : oui ou non.</li>
+</ul>
+<div class="shots one"><figure><img loading="lazy" alt="Réglages, unités" src="manuel/12_reglages_unites.png" /><figcaption>Réglages, unités</figcaption></figure></div>
+<h3 id="profils-darme">Profils d'arme</h3>
+<p><strong>RÉGLAGES → ARME</strong> liste vos profils (jusqu'à 8). Le triangle ▶ marque le profil <strong>actif</strong>, celui qu'utilisent toutes les cartes. À droite, le résumé du profil sélectionné, avec sa stabilité gyroscopique (SG).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+ NOUVEAU PROFIL</strong></td>
+<td>Crée un profil</td>
+</tr>
+<tr>
+<td><strong>MODIFIER</strong></td>
+<td>Ouvre l'éditeur du profil</td>
+</tr>
+<tr>
+<td><strong>ACTIF</strong></td>
+<td>Rend ce profil actif</td>
+</tr>
+<tr>
+<td><strong>COURBE</strong></td>
+<td>Affiche la trajectoire</td>
+</tr>
+<tr>
+<td><strong>SUPPRIMER</strong></td>
+<td>Supprime le profil (avec confirmation)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots one"><figure><img loading="lazy" alt="Réglages, arme" src="manuel/13_reglages_arme.png" /><figcaption>Réglages, arme</figcaption></figure></div>
+<h3 id="editer-un-profil">Éditer un profil</h3>
+<p>Touchez un champ pour le saisir. Tout est enregistré automatiquement ; <strong>TERMINÉ</strong> ferme l'éditeur.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>À renseigner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom</td>
+<td>Le nom du profil</td>
+</tr>
+<tr>
+<td>Modèle de traînée, coef. balistique</td>
+<td>G1 ou G7, et le BC publié par le fabricant</td>
+</tr>
+<tr>
+<td>Vitesse initiale</td>
+<td>Mesurée au chrono si possible</td>
+</tr>
+<tr>
+<td>Poids, diamètre, longueur de l'ogive, pas de rayure</td>
+<td>Pour la dérive gyroscopique et la stabilité (D = rayure à droite, G = à gauche)</td>
+</tr>
+<tr>
+<td>Hauteur lunette, distance zéro, décalage zéro</td>
+<td>Votre réglage de zéro</td>
+</tr>
+<tr>
+<td>Temp. du zéro, pression stat., humidité</td>
+<td>Les conditions du jour du zéro</td>
+</tr>
+<tr>
+<td>Sensib. poudre</td>
+<td>Variation de vitesse avec la température (fps/°F ou m/s/°C), si vous la connaissez</td>
+</tr>
+<tr>
+<td>Hausses calées</td>
+<td>Le nombre de distances calées (voir <a href="#6-caler-les-hausses">§ 6</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots one"><figure><img loading="lazy" alt="Éditeur de profil" src="manuel/16_profil.png" /><figcaption>Éditeur de profil</figcaption></figure></div>
+<p><strong>Bandes BC</strong> : certains fabricants publient plusieurs BC selon la vitesse. Touchez <strong>COEF. BALISTIQUE</strong> : la fenêtre <strong>BANDES BC</strong> accepte jusqu'à 5 BC, chacun avec son seuil de vitesse. Le calcul change de BC à mesure que l'ogive ralentit. <strong>+ AJOUTER BANDE</strong> ajoute un BC, <strong>SUPPR. DERNIÈRE</strong> retire le dernier.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Bandes BC" src="manuel/19_bandes_bc.png" /><figcaption>Bandes BC</figcaption></figure></div>
+<h3 id="courbe-de-trajectoire">Courbe de trajectoire</h3>
+<p><strong>COURBE</strong> (dans ARME ou dans l'éditeur) trace la chute (trait plein) et la dérive (pointillés) du profil, avec la ligne de visée, le zéro et vos cibles. Touchez la courbe ou utilisez ◄ ► pour déplacer le curseur. En haut, la lecture donne la distance, la chute, la hausse et la vitesse. Pratique pour vérifier un profil juste après l'avoir saisi.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Courbe de trajectoire" src="manuel/14_courbe.png" /><figcaption>Courbe de trajectoire</figcaption></figure></div>
+<h3 id="mode-et-affichage">Mode et affichage</h3>
+<p><strong>RÉGLAGES → MODE &amp; AFFICHAGE</strong> :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Discipline</strong></td>
+<td><strong>NRL HUNTER</strong> (cibles A à D) ou <strong>PRS</strong> (stages jusqu'à 10 cibles). Elle change le contenu de l'onglet STAGE et l'effet d'un toucher sur la carte DOPE.</td>
+</tr>
+<tr>
+<td><strong>Éclairage chaud / froid</strong></td>
+<td>Les deux couleurs d'éclairage frontal, de 0 à 100 % par pas de 10 %</td>
+</tr>
+<tr>
+<td><strong>Plage DOPE</strong></td>
+<td>Première et dernière distance de la carte (de 100 à 1200, au moins 300 d'écart)</td>
+</tr>
+<tr>
+<td><strong>Pas DOPE</strong></td>
+<td>Écart entre deux lignes : 10, 20, 25, 50 ou 100. Le pas de 10 demande une plage de 300 au plus.</td>
+</tr>
+<tr>
+<td><strong>Colonnes VIT./TDV</strong></td>
+<td>Ajoute la vitesse (T = transsonique) et le temps de vol à la vue TABLE</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots one"><figure><img loading="lazy" alt="Mode et affichage" src="manuel/20_reglages_mode.png" /><figcaption>Mode et affichage</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="4-le-vent-et-la-temperature"><span class="n">4</span>Le vent et la température</h2>
+<p><strong>Onglet VENT</strong>.</p>
+<ul>
+<li><strong>Direction</strong> : tenez la liseuse face à la cible (12 h = <strong>CIBLE</strong>) et touchez le cadran à l'endroit <strong>d'où vient</strong> le vent. La direction se cale par crans de 15° (une demi-heure). Affinez avec ◄ ►, ou touchez la valeur pour taper l'heure (4.5 = 4:30).</li>
+<li><strong>Vitesse</strong> : − et +, ou touchez la valeur pour la taper. Les touches latérales la changent aussi depuis n'importe quel écran.</li>
+<li>Le centre du cadran indique la <strong>part latérale</strong> du vent (87 % = presque plein travers ; « PLEINE VALEUR » à 3 h ou 9 h).</li>
+<li><strong>Température de l'air</strong> : touchez-la et tapez la température du jour. Un air plus chaud est moins dense, donc l'ogive chute moins. Si le profil a une sensibilité de poudre, la vitesse initiale suit aussi la température. Tant qu'aucune température n'est saisie, le calcul utilise la température du zéro.</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="Vent" src="manuel/11_vent.png" /><figcaption>Onglet VENT</figcaption></figure><figure><img loading="lazy" alt="Température" src="manuel/39_temperature.png" /><figcaption>Saisie de la température</figcaption></figure></div>
+<p>Toutes les cartes se recalculent aussitôt, et <strong>EFF</strong> suit dans chaque barre de titre.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="5-la-carte-dope"><span class="n">5</span>La carte DOPE</h2>
+<p><strong>Onglet DOPE</strong>. Toute la plage tient sur un seul écran, comme une carte imprimée. Chaque ligne donne :</p>
+<ul>
+<li>la <strong>distance</strong> ;</li>
+<li>la <strong>hausse</strong> ;</li>
+<li>la <strong>dérive</strong> due au vent, avec son côté (D/G).</li>
+</ul>
+<p>Les centaines sont séparées par un trait plein. Le coin libre rappelle le <strong>vent retenu</strong> ; touchez-le pour ouvrir l'onglet VENT.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Carte DOPE" src="manuel/03_dope_carte.png" /><figcaption>Carte DOPE</figcaption></figure></div>
+<h3 id="choisir-les-cibles-dun-toucher">Choisir les cibles d'un toucher</h3>
+<p>Avec <strong>TAP : NRL</strong> (ou <strong>TAP : STAGE</strong> en PRS), touchez une ligne pour en faire la <strong>cible suivante</strong>, dans l'ordre :</p>
+<ul>
+<li><strong>NRL Hunter</strong> : A, puis B, C, D. Une 5ᵉ cible est refusée avec un message.</li>
+<li><strong>PRS</strong> : cibles 1 à 10 du stage actif.</li>
+</ul>
+<p>Touchez à nouveau une ligne pour la retirer. <strong>EFFACER</strong> vide toutes les cibles. Les lignes choisies apparaissent en noir, avec leur lettre.</p>
+<div class="shots"><figure><img loading="lazy" alt="Carte DOPE en PRS" src="manuel/27_dope_carte_prs.png" /><figcaption>Carte DOPE en PRS</figcaption></figure><figure><img loading="lazy" alt="Message" src="manuel/05_message_4_cibles.png" /><figcaption>Message « 4 cibles max »</figcaption></figure></div>
+<h3 id="vue-table">Vue TABLE</h3>
+<p>Le bouton <strong>CARTE | TABLE</strong> passe à un tableau paginé, en plus gros caractères, avec <strong>‹ PRÉC.</strong> et <strong>SUIV. ›</strong>. Le pas se règle dans MODE &amp; AFFICHAGE. Les colonnes vitesse et temps de vol sont en option.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Vue TABLE" src="manuel/23_dope_tableau.png" /><figcaption>Vue TABLE</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="6-caler-les-hausses"><span class="n">6</span>Caler les hausses</h2>
+<p>Quand une hausse réelle diffère du calcul, enregistrez-la : c'est le <strong>calage</strong>.</p>
+<ol>
+<li>Sur la carte DOPE, touchez <strong>TAP : NRL</strong> pour passer en <strong>TAP : CALAGE</strong>.</li>
+<li>Touchez la ligne de la distance concernée.</li>
+<li>Saisissez la hausse qui a touché (−1.0, −0.1, +0.1, +1.0, ou touchez la valeur pour la taper). Le calcul d'origine reste affiché en haut à droite.</li>
+<li><strong>ENREGISTRER</strong>. <strong>EFFACER</strong> supprime le calage de cette distance.</li>
+</ol>
+<div class="shots one"><figure><img loading="lazy" alt="Calage" src="manuel/04_calage.png" /><figcaption>Calage</figcaption></figure></div>
+<p>Jusqu'à 12 distances calées par profil. Les distances entre deux calages sont interpolées. Repassez en <strong>TAP : NRL</strong> (ou <strong>TAP : STAGE</strong>) pour choisir à nouveau des cibles.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="7-stage-nrl-hunter"><span class="n">7</span>Stage NRL Hunter</h2>
+<p>Discipline <strong>NRL HUNTER</strong>, <strong>onglet STAGE</strong> : les 4 cibles A à D occupent tout l'écran.</p>
+<ul>
+<li>Touchez une cible pour <strong>taper la distance exacte</strong> lue au télémètre. <strong>CLR</strong> puis <strong>OK</strong> vide la cible.</li>
+<li><strong>CARTE | TABLE</strong> choisit entre grandes cartes et tableau distance · hausse · dérive.</li>
+<li><strong>EFFACER</strong> (en haut) vide les 4 cibles pour le stage suivant.</li>
+<li><strong>LISTE STAGES</strong> ouvre vos stages enregistrés ; <strong>ENREGISTRER STAGE</strong> enregistre celui-ci (<a href="#9-gerer-les-stages">§ 9</a>).</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="NRL, cartes" src="manuel/06_nrl_cartes.png" /><figcaption>Cartes</figcaption></figure><figure><img loading="lazy" alt="NRL, tableau" src="manuel/07_nrl_tableau.png" /><figcaption>Tableau</figcaption></figure></div>
+<div class="shots one"><figure><img loading="lazy" alt="Saisie d'une distance" src="manuel/08_nrl_saisie_distance.png" /><figcaption>Saisie d'une distance</figcaption></figure></div>
+<p>Les cibles sont conservées quand la liseuse est éteinte.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="8-stage-prs"><span class="n">8</span>Stage PRS</h2>
+<p>Discipline <strong>PRS</strong>, <strong>onglet STAGE</strong> : les cibles du stage actif, jusqu'à 10.</p>
+<ul>
+<li><strong>Vue CARTE</strong> (par défaut) : deux rangées de cartes. Au-delà de 6 cibles, les cartes deviennent plus compactes.</li>
+<li><strong>Vue TABLE</strong> : l'écran passe en <strong>portrait</strong>, une ligne par cible. Tournez la liseuse d'un quart de tour.</li>
+<li>◄ ► : stage précédent / suivant.</li>
+<li>Toucher une carte ouvre la cible dans l'éditeur de stage.</li>
+<li><strong>MODIFIER</strong> ouvre l'éditeur de stage.</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="PRS, 5 cibles" src="manuel/28_prs_cartes.png" /><figcaption>5 cibles</figcaption></figure><figure><img loading="lazy" alt="PRS, 8 cibles" src="manuel/33_prs_8_cibles.png" /><figcaption>8 cibles</figcaption></figure></div>
+<div class="shots one"><figure class="portrait"><img loading="lazy" src="manuel/34_prs_tableau.png" alt="PRS, vue tableau en portrait"><figcaption>PRS, vue tableau en portrait</figcaption></figure></div>
+<h3 id="lediteur-de-stage">L'éditeur de stage</h3>
+<p>À gauche : le nom du stage (touchez-le pour le renommer) et la liste des cibles. À droite, pour la cible sélectionnée :</p>
+<ul>
+<li><strong>NOM</strong> : l'étiquette de la cible (« Gong », « Barricade »…) ;</li>
+<li>la <strong>distance</strong> : touchez-la pour la taper, ou utilisez −25, −5, +5, +25 ;</li>
+<li><strong>VENT DE LA CIBLE</strong> : un vent propre à cette cible (− + pour la vitesse, ◄ ► pour la direction). Sur les cartes, la cible affiche alors son vent. <strong>= VENT DU STAGE</strong> revient à l'appel général ;</li>
+<li><strong>AJOUTER</strong>, <strong>SUPPR.</strong>, <strong>MONTER</strong> : ajouter une cible, la supprimer, la remonter d'un rang.</li>
+</ul>
+<p>En bas : <strong>NOUVEAU STAGE</strong>, <strong>SUPPR. STAGE</strong>, et <strong>TERMINÉ</strong> pour revenir.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Éditeur de stage PRS" src="manuel/31_prs_editeur.png" /><figcaption>Éditeur de stage PRS</figcaption></figure></div>
+<p>En NRL Hunter, le même éditeur gère les 4 cibles A à D :</p>
+<div class="shots one"><figure><img loading="lazy" alt="Éditeur de stage NRL" src="manuel/10_nrl_editeur.png" /><figcaption>Éditeur de stage NRL</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="9-gerer-les-stages"><span class="n">9</span>Gérer les stages</h2>
+<p>Chaque discipline a ses propres stages : jusqu'à 6, de 4 cibles en NRL Hunter et de 10 en PRS.</p>
+<h3 id="enregistrer-un-stage">Enregistrer un stage</h3>
+<p><strong>ENREGISTRER STAGE</strong> (onglet STAGE en NRL Hunter) enregistre les cibles et les points dans un <strong>nouveau stage</strong>, puis l'ouvre.</p>
+<ul>
+<li>Le nom proposé est le <strong>suivant libre</strong> : si « Stage 1 » existe, la liseuse propose « Stage 2 » ; après « Stage 9 », elle propose « Stage 10 ».</li>
+<li>Un stage existant n'est <strong>jamais écrasé</strong> : si vous tapez un nom déjà pris, le nouveau stage reçoit le numéro suivant (« Falaise » devient « Falaise 2 ») et un message vous le signale.</li>
+<li><strong>POINTS</strong> : − et +, ou touchez la valeur pour la taper.</li>
+</ul>
+<div class="shots one"><figure><img loading="lazy" alt="Enregistrer un stage" src="manuel/38_enregistrer_stage.png" /><figcaption>Enregistrer un stage</figcaption></figure></div>
+<h3 id="la-liste-des-stages">La liste des stages</h3>
+<p><strong>LISTE STAGES</strong> : à gauche, vos stages (▶ = stage ouvert), avec leurs points et leur nombre de cibles. À droite, le détail du stage sélectionné.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bouton</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OUVRIR</strong></td>
+<td>Affiche ce stage dans l'onglet STAGE</td>
+</tr>
+<tr>
+<td><strong>RENOMMER</strong></td>
+<td>Change son nom</td>
+</tr>
+<tr>
+<td><strong>MODIFIER</strong></td>
+<td>Ouvre l'éditeur de stage</td>
+</tr>
+<tr>
+<td><strong>SUPPRIMER</strong></td>
+<td>Supprime le stage (avec confirmation)</td>
+</tr>
+<tr>
+<td><strong>POINTS</strong></td>
+<td>Modifie les points du stage</td>
+</tr>
+<tr>
+<td><strong>+ NOUVEAU STAGE</strong></td>
+<td>Crée un stage vide, numéroté à la suite</td>
+</tr>
+<tr>
+<td><strong>TOUT EFFACER</strong></td>
+<td>Supprime tous les stages de la discipline (avec confirmation)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots"><figure><img loading="lazy" alt="Stages NRL" src="manuel/09_nrl_liste_stages.png" /><figcaption>Stages NRL Hunter</figcaption></figure><figure><img loading="lazy" alt="Stages PRS" src="manuel/30_prs_liste_stages.png" /><figcaption>Stages PRS</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="10-saisir-une-valeur"><span class="n">10</span>Saisir une valeur</h2>
+<h3 id="pave-numerique">Pavé numérique</h3>
+<p>La valeur actuelle s'affiche <strong>en surbrillance</strong> :</p>
+<ul>
+<li>tapez un chiffre : il <strong>remplace</strong> la valeur ;</li>
+<li><strong>&lt;</strong> efface le dernier caractère et permet de corriger la valeur proposée ;</li>
+<li><strong>-</strong> change le signe ;</li>
+<li><strong>OK</strong> sans rien taper garde la valeur ;</li>
+<li><strong>CLR</strong> vide le champ, <strong>ANNULER</strong> ferme sans rien changer.</li>
+</ul>
+<h3 id="clavier">Clavier</h3>
+<p>Même principe pour les noms : taper remplace le nom proposé. Touchez le texte pour placer un <strong>curseur</strong> à l'endroit voulu : les touches insèrent là, ← et SUPPR. effacent le caractère avant le curseur.</p>
+<div class="shots"><figure><img loading="lazy" alt="Pavé numérique" src="manuel/17_pave_numerique.png" /><figcaption>Pavé numérique</figcaption></figure><figure><img loading="lazy" alt="Clavier" src="manuel/18_clavier.png" /><figcaption>Clavier</figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="11-systeme-langue-ecran-tactile-mise-a-jour"><span class="n">11</span>Système : langue, écran, tactile, mise à jour</h2>
+<p><strong>RÉGLAGES → SYSTÈME</strong>.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Réglages, système" src="manuel/21_reglages_systeme.png" /><figcaption>Réglages, système</figcaption></figure></div>
+<h3 id="langue">Langue</h3>
+<p><strong>ENGLISH</strong> ou <strong>FRANÇAIS</strong>. La langue est conservée même après une réinitialisation.</p>
+<h3 id="nettoyer-lecran">Nettoyer l'écran</h3>
+<p>L'encre électronique peut garder des traces légères des écrans précédents (rémanence). L'écran ne clignote jamais de lui-même pendant l'utilisation. <strong>NETTOYER L'ÉCRAN</strong> fait un rafraîchissement complet : l'écran clignote une fois en noir, puis les traces disparaissent.</p>
+<h3 id="calibrage-et-test-du-tactile">Calibrage et test du tactile</h3>
+<p><strong>TACTILE → CALIBRER</strong> relance le calibrage à 9 croix : touchez le centre de chaque croix avec le bout du doigt. <strong>TESTER</strong> affiche les 9 cibles et marque l'endroit où chaque appui est détecté, avec son écart par rapport à la cible la plus proche. Refaites le calibrage si les appuis tombent à côté des boutons.</p>
+<div class="shots"><figure><img loading="lazy" alt="Calibrage du tactile" src="manuel/43_calibrage_tactile.png" /><figcaption>Calibrage</figcaption></figure><figure><img loading="lazy" alt="Test du tactile" src="manuel/42_test_tactile.png" /><figcaption>Test</figcaption></figure></div>
+<h3 id="mise-a-jour-du-firmware">Mise à jour du firmware</h3>
+<p><strong>Par Wi-Fi</strong> (sans box ni Internet) :</p>
+<ol>
+<li><strong>METTRE À JOUR PAR WI-FI</strong>. La liseuse crée son propre réseau Wi-Fi ; son nom (<code>DOPE-xxxx</code>) et son mot de passe s'affichent.</li>
+<li>Connectez votre téléphone ou votre ordinateur à ce réseau.</li>
+<li>Ouvrez <code>http://192.168.4.1</code> dans le navigateur.</li>
+<li>Choisissez le fichier <code>firmware.bin</code>, puis <strong>ENVOYER</strong>.</li>
+<li>La progression s'affiche sur les deux écrans. Gardez la liseuse allumée jusqu'au redémarrage.</li>
+</ol>
+<div class="shots one"><figure><img loading="lazy" alt="Mise à jour par Wi-Fi" src="manuel/40_wifi.png" /><figcaption>Mise à jour par Wi-Fi</figcaption></figure></div>
+<p><strong>Par carte SD</strong> : copiez <code>firmware.bin</code> à la racine de la carte, puis <strong>METTRE À JOUR DEPUIS LA SD (FIRMWARE.BIN)</strong>.</p>
+<p>Dans les deux cas, le fichier est vérifié avant l'installation. Un fichier invalide ou un envoi interrompu laisse la version en place intacte.</p>
+<h3 id="reinitialiser">Réinitialiser</h3>
+<p><strong>RÉINITIALISER</strong> (en haut à droite) efface les profils et les stages et remet les réglages d'usine, après confirmation. La langue est conservée.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="12-fichiers-et-sauvegarde"><span class="n">12</span>Fichiers et sauvegarde</h2>
+<p>Tout est enregistré automatiquement sur la carte SD (ou dans la mémoire interne s'il n'y a pas de carte), dans le dossier <code>BALLISTIC</code> :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATE.TXT</code></td>
+<td>Unités, appel de vent, éclairage, profil et stage actifs, dernier écran, langue</td>
+</tr>
+<tr>
+<td><code>PROFILES.TXT</code></td>
+<td>Jusqu'à 8 profils d'arme, avec leurs hausses calées</td>
+</tr>
+<tr>
+<td><code>STAGES.TXT</code></td>
+<td>Les stages NRL Hunter et PRS</td>
+</tr>
+<tr>
+<td><code>COMEUPS.TXT</code></td>
+<td>Une carte de hausses imprimable pour le profil et le vent actifs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ce sont des fichiers texte (<code>clé=valeur</code>) : vous pouvez préparer ou sauvegarder vos profils depuis un ordinateur.</p></div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">D.O.P.E — calculateur balistique pour Xteink X4 Pro. Captures d'écran tirées du simulateur de l'application.
+<nav><a href="./">Précommande</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav></div></footer>
+
+</body>
+</html>

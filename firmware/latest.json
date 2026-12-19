@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.12",
- "size": 1789232,
- "sha256": "31851761dcca4663c68d45ffb1751ae79295eb5e31955486aefbf97ef31004de",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.12.bin",
- "notes_fr": "Chrono par discipline : NRL NON/4:00/6:00, PRS NON/2:00, STAND sans chrono.",
- "notes_en": "Timer per discipline: NRL OFF/4:00/6:00, PRS OFF/2:00, STAND no timer."
+ "version": "1.1.13",
+ "size": 1789136,
+ "sha256": "07ac66b38d1e55b82e5d2fa093b512840e0e6dcf0e24a3073075f3d626176c6a",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.13.bin",
+ "notes_fr": "NRL : la mention transsonique (TRANS / T) n'est plus affich\u00e9e sur les cartes et le tableau.",
+ "notes_en": "NRL: the transonic mark (TRANS / T) is no longer shown on the cards and table."
 }

@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.13",
- "size": 1789136,
- "sha256": "07ac66b38d1e55b82e5d2fa093b512840e0e6dcf0e24a3073075f3d626176c6a",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.13.bin",
- "notes_fr": "NRL : la mention transsonique (TRANS / T) n'est plus affich\u00e9e sur les cartes et le tableau.",
- "notes_en": "NRL: the transonic mark (TRANS / T) is no longer shown on the cards and table."
+ "version": "1.1.14",
+ "size": 1789120,
+ "sha256": "673cdb81de2014e054e99dfdecd5ca912d2450aac9157e9bcac98a5a06da155f",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.14.bin",
+ "notes_fr": "L'\u00e9cran \u00e9teint affiche \u00ab \u00c9TEINT \u00bb.",
+ "notes_en": "Switched-off screen wording (French: \u00c9TEINT)."
 }

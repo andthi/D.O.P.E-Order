@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.11",
- "size": 1789120,
- "sha256": "9b58b8f9753869fdeaf37776c0bfbde9fd2137c2d1479f85b37382448be024d5",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.11.bin",
- "notes_fr": "La fen\u00eatre du chrono ne s'ouvre plus tant que le stage contient des distances (D\u00c9MARRER reste dans le bandeau).",
- "notes_en": "The timer window no longer opens while the stage still has distances (START stays in the band)."
+ "version": "1.1.12",
+ "size": 1789232,
+ "sha256": "31851761dcca4663c68d45ffb1751ae79295eb5e31955486aefbf97ef31004de",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.12.bin",
+ "notes_fr": "Chrono par discipline : NRL NON/4:00/6:00, PRS NON/2:00, STAND sans chrono.",
+ "notes_en": "Timer per discipline: NRL OFF/4:00/6:00, PRS OFF/2:00, STAND no timer."
 }

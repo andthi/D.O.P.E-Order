@@ -92,7 +92,7 @@ footer{background:#0d0d0d;color:#cfcfcf;font-size:14px}
 <p>Le <strong>bouton ALLUMER</strong> se trouve sur le bord haut de l'appareil, à gauche.</p>
 <ul>
 <li><strong>Allumer</strong> : maintenez le bouton environ 1 seconde. Un appui bref ne réveille pas l'appareil, pour éviter les allumages accidentels dans un sac.</li>
-<li><strong>Éteindre</strong> : maintenez le bouton 1 seconde, depuis n'importe quel écran. Tout est enregistré. L'écran « ÉTEINTE » reste affiché, avec un repère qui montre l'emplacement du bouton.</li>
+<li><strong>Éteindre</strong> : maintenez le bouton 1 seconde, depuis n'importe quel écran. Tout est enregistré. L'écran « ÉTEINT » reste affiché, avec un repère qui montre l'emplacement du bouton.</li>
 </ul>
 <div class="shots"><figure><img loading="lazy" alt="Écran d'accueil" src="manuel/01_demarrage.png" /><figcaption>Écran d'accueil</figcaption></figure><figure><img loading="lazy" alt="Écran éteint" src="manuel/41_eteinte.png" /><figcaption>Écran éteint</figcaption></figure></div>
 <p>L'écran d'accueil affiche la version, l'appareil et le profil actif pendant le chargement. Il se ferme seul après 2,5 s, ou dès que vous touchez l'écran.</p>
@@ -458,17 +458,21 @@ footer{background:#0d0d0d;color:#cfcfcf;font-size:14px}
 <p><strong>TACTILE → CALIBRER</strong> relance le calibrage à 9 croix : touchez le centre de chaque croix avec le bout du doigt. <strong>TESTER</strong> affiche les 9 cibles et marque l'endroit où chaque appui est détecté, avec son écart par rapport à la cible la plus proche. Refaites le calibrage si les appuis tombent à côté des boutons.</p>
 <div class="shots"><figure><img loading="lazy" alt="Calibrage du tactile" src="manuel/43_calibrage_tactile.png" /><figcaption>Calibrage</figcaption></figure><figure><img loading="lazy" alt="Test du tactile" src="manuel/42_test_tactile.png" /><figcaption>Test</figcaption></figure></div>
 <h3 id="mise-a-jour-du-firmware">Mise à jour du firmware</h3>
-<p><strong>Par Wi-Fi</strong> (sans box ni Internet) :</p>
+<p>Les mises à jour sont gratuites. Chargez d'abord l'appareil : la mise à jour est refusée sous 20&nbsp;% de batterie. Gardez-le allumé jusqu'au redémarrage.</p>
+<p><strong>Rechercher une mise à jour</strong> (recommandé, avec un accès à Internet) :</p>
 <ol>
-<li><strong>METTRE À JOUR PAR WI-FI</strong>. L'appareil crée son propre réseau Wi-Fi ; son nom (<code>DOPE-xxxx</code>) et son mot de passe s'affichent.</li>
-<li>Connectez votre téléphone ou votre ordinateur à ce réseau.</li>
-<li>Ouvrez <code>http://192.168.4.1</code> dans le navigateur.</li>
-<li>Choisissez le fichier <code>firmware.bin</code>, puis <strong>ENVOYER</strong>.</li>
-<li>La progression s'affiche sur les deux écrans. Gardez l'appareil allumé jusqu'au redémarrage.</li>
+<li><strong>RÉGLAGES → SYSTÈME → RECHERCHER UNE MISE À JOUR</strong>. L'appareil cherche les réseaux Wi-Fi à proximité.</li>
+<li>Choisissez votre réseau : la box de la maison, ou le partage de connexion de votre téléphone. Saisissez le mot de passe Wi-Fi. <strong>AUTRE RÉSEAU</strong> permet d'en choisir un autre, <strong>RELANCER</strong> refait la recherche.</li>
+<li>L'appareil vérifie s'il existe une version plus récente. S'il affiche « D.O.P.E est à jour », il n'y a rien à faire.</li>
+<li>Sinon, « Nouvelle version disponible » s'affiche : touchez <strong>INSTALLER</strong> (ou <strong>PLUS TARD</strong>). Le téléchargement et l'installation se font seuls, puis l'appareil redémarre.</li>
 </ol>
-<div class="shots one"><figure><img loading="lazy" alt="Mise à jour par Wi-Fi" src="manuel/40_wifi.png" /><figcaption>Mise à jour par Wi-Fi</figcaption></figure></div>
-<p><strong>Par carte SD</strong> : copiez <code>firmware.bin</code> à la racine de la carte, puis <strong>METTRE À JOUR DEPUIS LA SD (FIRMWARE.BIN)</strong>.</p>
-<p>Dans les deux cas, le fichier est vérifié avant l'installation. Un fichier invalide ou un envoi interrompu laisse la version en place intacte.</p>
+<p><strong>Avec un fichier</strong> (sans Internet sur l'appareil) : téléchargez d'abord le fichier <a id="fw" href="firmware/latest.json" download="firmware.bin">firmware.bin</a><span id="fw-v"></span>, puis <strong>RÉGLAGES → SYSTÈME → AVEC UN FICHIER</strong> :</p>
+<ul>
+<li><strong>DEPUIS UN TÉLÉPHONE</strong> : l'appareil crée son propre réseau Wi-Fi et affiche son nom (<code>DOPE-xxxx</code>) et son mot de passe. Connectez-y votre téléphone ou votre ordinateur, ouvrez <code>http://192.168.4.1</code> dans le navigateur, choisissez <code>firmware.bin</code> puis <strong>ENVOYER</strong>. La progression s'affiche sur les deux écrans.</li>
+<li><strong>DEPUIS LA CARTE SD</strong> : copiez <code>firmware.bin</code> à la racine de la carte SD, puis confirmez l'installation.</li>
+</ul>
+<div class="shots one"><figure><img loading="lazy" alt="Mise à jour depuis un téléphone" src="manuel/40_wifi.png" /><figcaption>Mise à jour depuis un téléphone</figcaption></figure></div>
+<p>Dans tous les cas, le fichier est vérifié avant l'installation. Un fichier invalide, un téléchargement ou un envoi interrompu laisse la version en place intacte.</p>
 <h3 id="reinitialiser">Réinitialiser</h3>
 <p><strong>RÉINITIALISER</strong> (en haut à droite) efface les profils et les stages et remet les réglages d'usine, après confirmation. La langue est conservée.</p>
 </div></section>
@@ -505,5 +509,12 @@ footer{background:#0d0d0d;color:#cfcfcf;font-size:14px}
 <footer class="band" style="padding-block:28px"><div class="wrap">D.O.P.E — calculateur balistique sur écran à encre électronique. Captures d'écran tirées du simulateur de l'application.
 <nav><a href="./">Précommande</a><a href="cgv.html">Conditions générales de vente</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav></div></footer>
 
+<script>
+  // lien vers le dernier firmware publié (firmware/latest.json)
+  fetch("firmware/latest.json").then(r => r.json()).then(j => {
+    document.getElementById("fw").href = "firmware/" + j.url.split("/").pop();
+    document.getElementById("fw-v").textContent = " (version " + j.version + ")";
+  }).catch(() => {});
+</script>
 </body>
 </html>

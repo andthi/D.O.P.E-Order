@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.16",
- "size": 1789104,
- "sha256": "e92f3f5e58a5385625f7b440c897ea3f799377d554801a9628df9c60e54e5dfe",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.16.bin",
- "notes_fr": "L'\u00e9cran de d\u00e9marrage n'affiche plus de marque d'appareil.",
- "notes_en": "The splash screen no longer shows a device brand."
+ "version": "1.1.17",
+ "size": 1795840,
+ "sha256": "bacec238f7f18a861c63ac803cc417836f642e0474265d757a5c56b542abf4be",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.17.bin",
+ "notes_fr": "\u00c9diteur PRS : vent par cible avec horloge (toggle VENT DU STAGE / VENT DE LA CIBLE), + AJOUTER UNE CIBLE dans la liste, SUPPR. / MONTER / DESCENDRE, liste vide repens\u00e9e.",
+ "notes_en": "PRS editor: per-target wind with a clock dial (STAGE CALL / TARGET WIND switch), + ADD TARGET in the list, DEL / MOVE UP / MOVE DOWN, new empty stage list."
 }

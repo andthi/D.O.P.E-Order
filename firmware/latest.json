@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.19",
- "size": 1802464,
- "sha256": "688e1eef7ea01fc033516b870e06afbdfefb18e3000ba8313d0d1b8814e9d932",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.19.bin",
- "notes_fr": "Vent MIN / MAX en NRL : d\u00e9rives au MIN et au MAX sur les cartes et le tableau, milieu tenu sur la carte DOPE.",
- "notes_en": "NRL wind MIN / MAX: drift at MIN and at MAX on the cards and table, the middle held on the DOPE card."
+ "version": "1.1.20",
+ "size": 1802640,
+ "sha256": "2b1227ad2159a9a4bcad630160074309d9d6465b7413b03fd593419583f7e8c6",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.20.bin",
+ "notes_fr": "Tableau NRL : distance plus petite, distance et hausse d\u00e9cal\u00e9es vers la gauche pour une d\u00e9rive plus lisible.",
+ "notes_en": "NRL table: smaller range, range and elevation moved left for a more readable drift."
 }

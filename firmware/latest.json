@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.18",
- "size": 1796160,
- "sha256": "206bd8a556a4b0a5ffa3ac41f315d0f795cc2946231416cb488b99a419e444f7",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.18.bin",
- "notes_fr": "\u00c9diteur PRS : \u00e9tiquette CIBLE de l'horloge du vent effectif agrandie.",
- "notes_en": "PRS editor: bigger TARGET tag on the effective wind dial."
+ "version": "1.1.19",
+ "size": 1802464,
+ "sha256": "688e1eef7ea01fc033516b870e06afbdfefb18e3000ba8313d0d1b8814e9d932",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.19.bin",
+ "notes_fr": "Vent MIN / MAX en NRL : d\u00e9rives au MIN et au MAX sur les cartes et le tableau, milieu tenu sur la carte DOPE.",
+ "notes_en": "NRL wind MIN / MAX: drift at MIN and at MAX on the cards and table, the middle held on the DOPE card."
 }

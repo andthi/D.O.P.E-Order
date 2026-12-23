@@ -251,8 +251,9 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 **NRL HUNTER** discipline, **STAGE tab**: the 4 targets A to D fill the screen.
 
 - Touch a target to **type the exact range** read on the rangefinder. **CLR** then **CONFIRM** empties the target.
+- With the **NEAR → FAR** or **FAR → NEAR** order, the keypad opens by itself: when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range: type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when the 4 targets are set. With LEFT / RIGHT or no order, touch the slot to fill.
 - **CARD | TABLE** chooses between big cards and a range · come-up · drift table.
-- **CLEAR** (at the top) empties the 4 targets for the next stage.
+- **CLEAR** (at the top) empties the 4 targets for the next stage. Without the timer, it also opens the **NEW STAGE** window (engagement order, below).
 - **STAGES LIST** opens your saved stages; **SAVE STAGE** saves this one ([§ 9](#9-managing-stages)).
 
 | Cards | Table |
@@ -262,6 +263,23 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 ![Entering a range](manuel/08_nrl_saisie_distance.png)
 
 Targets are kept when the device is switched off.
+
+### Engagement order
+
+In NRL Hunter, a stage often sets an order of fire: **LEFT → RIGHT**, **RIGHT → LEFT**, **NEAR → FAR** or **FAR → NEAR**. D.O.P.E keeps it with the stage, and **A is always the first target to shoot**.
+
+- **Where to pick it:** on the **stage timer** window ([§ 9](#stage-timer)) or, when the timer is off, on the **NEW STAGE** window. That window opens on an empty stage and after **CLEAR**. Touch an order to pick it, touch it again to remove it, then **START** (or the cross).
+- **NEAR → FAR and FAR → NEAR:** the ranges sort themselves. Type them in any slot: A gets the nearest (or the farthest), B the next one, and so on. Changing the order sorts the targets already typed again. A named target keeps its name when it changes slot.
+- **LEFT → RIGHT and RIGHT → LEFT:** D.O.P.E does not know where the targets are. Type the left (or right) target in A, and so on.
+- **Reminder:** the order is shown in a black banner above the targets. With the timer, it takes the place of the word TIME. Without the timer, touching the banner reopens the window to change it. With no order picked, there is no banner.
+
+| Timer window | No timer: NEW STAGE |
+|---|---|
+| ![Order on the timer window](manuel/54_chrono_ordre.png) | ![NEW STAGE window](manuel/55_nouveau_stage.png) |
+
+| Banner, no timer | Banner, with the timer |
+|---|---|
+| ![Order banner](manuel/56_bandeau_ordre.png) | ![Order in the timer banner](manuel/57_bandeau_ordre_chrono.png) |
 
 ---
 
@@ -320,7 +338,8 @@ Turn it on in **SETUP → MODE & DISPLAY → STAGE TIMER**: 4:00 or 6:00 in NRL 
 - Once started, the timer is shown in a banner **above the targets**, to the second. It keeps running if you change tab, and the window does not come back while it runs.
 - The same banner is shown at the top of the **DOPE** screen (CARD and TABLE views): you keep the time in sight while reading the come-ups. The timer window also opens when the DOPE tab opens, as long as the timer is not running and the stage has no ranges.
 - **RESET** puts it back to the chosen duration and reopens the window. After the window is closed, **START** in the banner reopens it too.
-- The banner is black and shows **TIME** and the time left. At **0:00**, it shows **TIME UP**.
+- The banner is black and shows **TIME** and the time left. In NRL Hunter, when an engagement order is picked, it takes the place of TIME. At **0:00**, it shows **TIME UP**.
+- In NRL Hunter, the window also offers the **engagement order** ([§ 7](#engagement-order)).
 
 ![Timer window](manuel/44_chrono_fenetre.png)
 

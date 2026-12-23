@@ -286,13 +286,24 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>Discipline <strong>NRL HUNTER</strong>, <strong>onglet STAGE</strong> : les 4 cibles A à D occupent tout l'écran.</p>
 <ul>
 <li>Touchez une cible pour <strong>taper la distance exacte</strong> lue au télémètre. <strong>CLR</strong> puis <strong>VALIDER</strong> vide la cible.</li>
+<li>Avec l'ordre <strong>PROCHE → LOIN</strong> ou <strong>LOIN → PROCHE</strong>, le pavé de saisie s'ouvre directement : en ouvrant l'onglet <strong>STAGE</strong>, ou après <strong>DÉMARRER</strong> dans la fenêtre du chrono ou NOUVEAU STAGE. Après chaque <strong>VALIDER</strong>, il se rouvre pour la distance suivante : tapez les distances d'affilée, dans n'importe quel ordre. <strong>ANNULER</strong> arrête. Rien ne s'ouvre quand les 4 cibles sont remplies. Avec GAUCHE / DROITE ou sans ordre, touchez la case à remplir.</li>
 <li><strong>CARTE | TABLE</strong> choisit entre grandes cartes et tableau distance · hausse · dérive.</li>
-<li><strong>EFFACER</strong> (en haut) vide les 4 cibles pour le stage suivant.</li>
+<li><strong>EFFACER</strong> (en haut) vide les 4 cibles pour le stage suivant. Sans chrono, il ouvre aussi la fenêtre <strong>NOUVEAU STAGE</strong> (ordre d'engagement, ci-dessous).</li>
 <li><strong>LISTE STAGES</strong> ouvre vos stages enregistrés ; <strong>ENREGISTRER STAGE</strong> enregistre celui-ci (<a href="#9-gerer-les-stages">§ 9</a>).</li>
 </ul>
 <div class="shots"><figure><img loading="lazy" alt="NRL, cartes" src="manuel/06_nrl_cartes.png"><figcaption>Cartes</figcaption></figure><figure><img loading="lazy" alt="NRL, tableau" src="manuel/07_nrl_tableau.png"><figcaption>Tableau</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Saisie d&#x27;une distance" src="manuel/08_nrl_saisie_distance.png"><figcaption>Saisie d'une distance</figcaption></figure></div>
 <p>Les cibles sont conservées quand l'appareil est éteint.</p>
+<h3 id="ordre-dengagement">Ordre d'engagement</h3>
+<p>En NRL Hunter, le stage impose souvent un ordre de tir : <strong>GAUCHE → DROITE</strong>, <strong>DROITE → GAUCHE</strong>, <strong>PROCHE → LOIN</strong> ou <strong>LOIN → PROCHE</strong>. D.O.P.E le garde avec le stage, et <strong>A est toujours la première cible à tirer</strong>.</p>
+<ul>
+<li><strong>Où le choisir :</strong> sur la fenêtre du <strong>chrono de stage</strong> (<a href="#chrono-de-stage">§ 9</a>), ou, si le chrono est désactivé, sur la fenêtre <strong>NOUVEAU STAGE</strong>. Elle s'ouvre sur un stage vide et après <strong>EFFACER</strong>. Touchez un ordre pour le choisir, touchez-le à nouveau pour l'enlever, puis <strong>DÉMARRER</strong> (ou la croix).</li>
+<li><strong>PROCHE → LOIN et LOIN → PROCHE :</strong> les distances se rangent toutes seules. Tapez-les dans n'importe quelle case : A reçoit la plus proche (ou la plus lointaine), B la suivante, etc. Changer d'ordre range à nouveau les cibles déjà saisies. Une cible nommée garde son nom en changeant de case.</li>
+<li><strong>GAUCHE → DROITE et DROITE → GAUCHE :</strong> D.O.P.E ne connaît pas la position des cibles. Tapez la cible de gauche (ou de droite) en A, et ainsi de suite.</li>
+<li><strong>Rappel :</strong> l'ordre s'affiche dans un bandeau noir au-dessus des cibles. Avec le chrono, il remplace le mot TEMPS. Sans chrono, toucher le bandeau rouvre la fenêtre pour le changer. Sans ordre choisi, pas de bandeau.</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="Ordre sur la fenêtre du chrono" src="manuel/54_chrono_ordre.png"><figcaption>Fenêtre du chrono</figcaption></figure><figure><img loading="lazy" alt="Fenêtre NOUVEAU STAGE" src="manuel/55_nouveau_stage.png"><figcaption>Sans chrono : NOUVEAU STAGE</figcaption></figure></div>
+<div class="shots"><figure><img loading="lazy" alt="Bandeau de l&#x27;ordre" src="manuel/56_bandeau_ordre.png"><figcaption>Bandeau, sans chrono</figcaption></figure><figure><img loading="lazy" alt="Ordre dans le bandeau du chrono" src="manuel/57_bandeau_ordre_chrono.png"><figcaption>Bandeau, avec chrono</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="8-stage-prs"><span class="n">8</span>Stage PRS</h2>
 <p>Discipline <strong>PRS</strong>, <strong>onglet STAGE</strong> : les cibles du stage actif, jusqu'à 10.</p>
@@ -334,7 +345,8 @@ h4{font-size:17px;margin:24px 0 6px}
 <li>Une fois démarré, le chrono s'affiche dans un bandeau <strong>au-dessus des cibles</strong>, à la seconde près. Il continue de tourner si vous changez d'onglet, et la fenêtre ne réapparaît pas tant qu'il tourne.</li>
 <li>Le même bandeau s'affiche en haut de l'écran <strong>DOPE</strong> (vues CARTE et TABLEAU) : vous gardez le temps sous les yeux en lisant les hausses. La fenêtre du chrono s'ouvre aussi à l'ouverture de l'onglet DOPE, tant que le chrono ne tourne pas et que le stage n'a pas de distances.</li>
 <li><strong>RÉINIT.</strong> le remet à la durée choisie et rouvre la fenêtre. Après fermeture de la fenêtre, <strong>DÉMARRER</strong> dans le bandeau la rouvre aussi.</li>
-<li>Le bandeau est noir et affiche <strong>TEMPS</strong> et le temps restant. À <strong>0:00</strong>, il affiche <strong>TEMPS ÉCOULÉ</strong>.</li>
+<li>Le bandeau est noir et affiche <strong>TEMPS</strong> et le temps restant. En NRL Hunter, si un ordre d'engagement est choisi, il prend la place de TEMPS. À <strong>0:00</strong>, il affiche <strong>TEMPS ÉCOULÉ</strong>.</li>
+<li>En NRL Hunter, la fenêtre propose aussi l'<strong>ordre d'engagement</strong> (<a href="#ordre-dengagement">§ 7</a>).</li>
 </ul>
 <div class="shots one"><figure><img loading="lazy" alt="Fenêtre du chrono" src="manuel/44_chrono_fenetre.png"><figcaption>Fenêtre du chrono</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Chrono au-dessus des cibles" src="manuel/45_chrono.png"><figcaption>Chrono au-dessus des cibles</figcaption></figure></div>

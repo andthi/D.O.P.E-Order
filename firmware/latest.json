@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.20",
- "size": 1802640,
- "sha256": "2b1227ad2159a9a4bcad630160074309d9d6465b7413b03fd593419583f7e8c6",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.20.bin",
- "notes_fr": "Tableau NRL : distance plus petite, distance et hausse d\u00e9cal\u00e9es vers la gauche pour une d\u00e9rive plus lisible.",
- "notes_en": "NRL table: smaller range, range and elevation moved left for a more readable drift."
+ "version": "1.1.21",
+ "size": 1804672,
+ "sha256": "fec4720c859e42a53e8c453f62246cfbc5ab6e4c24acf2051c48771d1e20020d",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.21.bin",
+ "notes_fr": "Ordre d'engagement NRL (gauche/droite, proche/loin), choisi sur la fen\u00eatre du chrono ou NOUVEAU STAGE. Proche/loin : distances rang\u00e9es seules, A tir\u00e9e en premier.",
+ "notes_en": "NRL engagement order (left/right, near/far), picked on the timer or NEW STAGE window. Near/far: ranges sort themselves, A is shot first."
 }

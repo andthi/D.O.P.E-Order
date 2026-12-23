@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.21",
- "size": 1804672,
- "sha256": "fec4720c859e42a53e8c453f62246cfbc5ab6e4c24acf2051c48771d1e20020d",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.21.bin",
- "notes_fr": "Ordre d'engagement NRL (gauche/droite, proche/loin), choisi sur la fen\u00eatre du chrono ou NOUVEAU STAGE. Proche/loin : distances rang\u00e9es seules, A tir\u00e9e en premier.",
- "notes_en": "NRL engagement order (left/right, near/far), picked on the timer or NEW STAGE window. Near/far: ranges sort themselves, A is shot first."
+ "version": "1.1.22",
+ "size": 1805296,
+ "sha256": "cd93b12d84df5c1e46ac1e9a501378afd342dbdcf1c8b37b75de2c9f3783d0ac",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.22.bin",
+ "notes_fr": "Pav\u00e9 de distance encha\u00een\u00e9 en ordre proche/loin. Bouton D\u00c9MARRER sur NOUVEAU STAGE. Frappe rapide : plus de touchers perdus.",
+ "notes_en": "Range keypad chained with the near/far order. START button on NEW STAGE. Fast typing: no more lost taps."
 }

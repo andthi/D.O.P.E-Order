@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.22",
- "size": 1805296,
- "sha256": "cd93b12d84df5c1e46ac1e9a501378afd342dbdcf1c8b37b75de2c9f3783d0ac",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.22.bin",
- "notes_fr": "Pav\u00e9 de distance encha\u00een\u00e9 en ordre proche/loin. Bouton D\u00c9MARRER sur NOUVEAU STAGE. Frappe rapide : plus de touchers perdus.",
- "notes_en": "Range keypad chained with the near/far order. START button on NEW STAGE. Fast typing: no more lost taps."
+ "version": "1.1.23",
+ "size": 1819200,
+ "sha256": "61be206053814fb0e5fce087f2f7fbc36828c4f1fafe68746a0946c0cb0bdb6a",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.23.bin",
+ "notes_fr": "NRL : format du stage (1, 2 ou 4 cibles), onglet R\u00c9GLAGES \u2192 STAGE (r\u00e8gles d'engagement, saisie assist\u00e9e), fen\u00eatre NOUVEAU STAGE sur DOPE, flash du pav\u00e9 \u00e0 la cible suivante.",
+ "notes_en": "NRL: stage format (1, 2 or 4 targets), SETUP \u2192 STAGE tab (engagement rules, assisted range entry), NEW STAGE window on DOPE, keypad flash on the next target."
 }

@@ -42,7 +42,7 @@ The bottom bar opens the four tabs:
 | **DOPE** | The full come-up card, like a printed card |
 | **STAGE** | The targets of the current stage (NRL Hunter or PRS, depending on the discipline). Not shown in the STAND discipline. |
 | **WIND** | The wind call (direction, speed) and the air temperature |
-| **SETUP** | Units, gun, mode and display, system |
+| **SETUP** | Units, gun, stage, display, system |
 
 ### The title bar
 
@@ -147,20 +147,31 @@ Touch a field to enter it. Everything is saved automatically; **DONE** closes th
 
 ![Trajectory curve](manuel/14_courbe.png)
 
-### Mode and display
+### Stage
 
-**SETUP → MODE & DISPLAY**:
+**SETUP → STAGE**: the discipline, then the settings of its stages.
 
 | Setting | Effect |
 |---|---|
 | **Discipline** | **NRL HUNTER** (targets A to D), **PRS** (stages of up to 10 targets) or **STAND** (practice session at the range). It changes the content of the STAGE tab and what a tap on the DOPE card does. In **STAND**: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). NRL and PRS stages stay saved. |
+| **Stage timer** | Depending on the discipline: in **NRL HUNTER**, **OFF**, **4:00** or **6:00**; in **PRS**, **OFF** or **2:00**; in **STAND**, no timer (the line is greyed out). Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see *Stage timer*) |
+| **Engagement rules** | NRL HUNTER. **ON** (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them ([§ 7](#stage-format)). **OFF**: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only. |
+| **Range entry** | NRL HUNTER (greyed out in PRS and STAND, like Engagement rules). **ASSISTED** (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). **MANUAL**: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain. |
+
+![Stage settings](manuel/20b_reglages_stage.png)
+
+### Display
+
+**SETUP → DISPLAY**:
+
+| Setting | Effect |
+|---|---|
 | **Front light warm · cold** | The two front-light colours on one line, from 0 to 100% in steps of 10% |
-| **Stage timer** | Depending on the discipline: in **NRL HUNTER**, **OFF**, **4:00** or **6:00**; in **PRS**, **OFF** or **2:00**; in **STAND**, no timer (the line is not shown). Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see *Stage timer*) |
 | **DOPE range** | First and last range of the card. The start goes from **50** to 100, 200, 300… The card shows as many lines per column as the screen can hold legibly: 22, or 19 when the timer banner is shown, keeping the WIND CALL corner free under the last column, up to 2500. Beyond the load's maximum reach (a slow load, a .22 LR for example), lines show "--". If the chosen range does not fit at the current step, **the step moves by itself to the next one that fits** (10 → 20 → 25 → 50 → 100): for example, at a step of 10, 300 to 600 fits; moving the end to 700 selects the step of 20. Turning the timer on can also move to the next step, because its banner takes room. Making the range smaller again does not go back to the finer step: touch it if you want it. |
 | **DOPE step** | Gap between two lines: 10, 20, 25, 50 or 100. Changing the step shortens the end if the card can no longer show it all. Under the buttons, the current maximum end is shown. Examples starting from 50, without timer: step 10 → 300, step 20 or 25 → 1100, step 50 → 2300, step 100 → 2500. The text under the buttons reminds you that the step widens by itself when the range needs it. |
 | **Table VEL/TOF cols** | Adds the velocity (T = transonic) and the time of flight to the TABLE view |
 
-![Mode and display](manuel/20_reglages_mode.png)
+![Display](manuel/20_reglages_mode.png)
 
 ---
 
@@ -225,7 +236,7 @@ Touch a line again to remove it. **CLEAR** empties every target. Picked lines ar
 
 ### TABLE view
 
-The **CARD | TABLE** button switches to a table in bigger characters. At a step of 10, a bar at the bottom jumps straight to a hundred (300, 400, 500…); at other steps, **< PREV** and **NEXT >** turn the pages. The step is set in MODE & DISPLAY. The velocity and time-of-flight columns are optional. When the timer is on, its banner is shown above the table.
+The **CARD | TABLE** button switches to a table in bigger characters. At a step of 10, a bar at the bottom jumps straight to a hundred (300, 400, 500…); at other steps, **< PREV** and **NEXT >** turn the pages. The step is set in SETUP → DISPLAY. The velocity and time-of-flight columns are optional. When the timer is on, its banner is shown above the table.
 
 ![TABLE view](manuel/23_dope_tableau.png)
 
@@ -248,12 +259,12 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 
 ## 7. NRL Hunter stage
 
-**NRL HUNTER** discipline, **STAGE tab**: the 4 targets A to D fill the screen.
+**NRL HUNTER** discipline, **STAGE tab**: the targets A to D fill the screen (4, 2 or 1 depending on the stage format, below).
 
 - Touch a target to **type the exact range** read on the rangefinder. **CLR** then **CONFIRM** empties the target.
-- With the **NEAR → FAR** or **FAR → NEAR** order, the keypad opens by itself: when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range: type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when the 4 targets are set. With LEFT / RIGHT or no order, touch the slot to fill.
+- With the **NEAR → FAR** or **FAR → NEAR** order, or in the **1 TARGET** format, the keypad opens by itself (**ASSISTED** entry, the default in SETUP → STAGE): when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range (the window flashes once, in negative for half a second, to mark the move to the next target): type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.
 - **CARD | TABLE** chooses between big cards and a range · come-up · drift table.
-- **CLEAR** (at the top) empties the 4 targets for the next stage. Without the timer, it also opens the **NEW STAGE** window (engagement order, below).
+- **CLEAR** (at the top) empties the targets for the next stage. Without the timer, it also opens the **NEW STAGE** window (format and engagement order, below).
 - **STAGES LIST** opens your saved stages; **SAVE STAGE** saves this one ([§ 9](#9-managing-stages)).
 
 | Cards | Table |
@@ -264,14 +275,32 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 
 Targets are kept when the device is switched off.
 
+### Stage format
+
+An NRL Hunter stage is shot as **1 TARGET · 4 POSITIONS**, **2 TARGETS · 2 POSITIONS** or **4 TARGETS · 1 POSITION** (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need **ENGAGEMENT RULES: ON** (SETUP → STAGE, the default).
+
+- **The number of targets** sets the number of slots: A to D, A and B, or A alone. The 4 slots stay in place, from the top; those outside the format (B to D, or C and D) are greyed out and do not respond, in the card and the table view.
+- **In 1 TARGET · 4 POSITIONS**, the range only changes by a few metres from one position to the next: one slot is enough. There is no order to pick (the order buttons are greyed out), and the keypad opens by itself.
+- **A stage can have fewer targets than its format**: 0, 1 or 2 in 2 TARGETS, 0 to 4 in 4 TARGETS. Empty slots are filled later, on the STAGE tab or in the builder.
+- **Moving to a smaller format** keeps the first targets (A, then B) and clears the others.
+- On the DOPE card, you cannot pick more targets than the format holds.
+
+| No timer: NEW STAGE | Timer window |
+|---|---|
+| ![Format on the NEW STAGE window](manuel/58_format_nouveau_stage.png) | ![Format on the timer window](manuel/59_format_chrono.png) |
+
+| 2 targets · 2 positions | 1 target · 4 positions |
+|---|---|
+| ![Two targets](manuel/60_format_2_cibles.png) | ![One target](manuel/61_format_1_cible.png) |
+
 ### Engagement order
 
 In NRL Hunter, a stage often sets an order of fire: **LEFT → RIGHT**, **RIGHT → LEFT**, **NEAR → FAR** or **FAR → NEAR**. D.O.P.E keeps it with the stage, and **A is always the first target to shoot**.
 
-- **Where to pick it:** on the **stage timer** window ([§ 9](#stage-timer)) or, when the timer is off, on the **NEW STAGE** window. That window opens on an empty stage and after **CLEAR**. Touch an order to pick it, touch it again to remove it, then **START** (or the cross).
+- **Where to pick it:** on the **stage timer** window ([§ 9](#stage-timer)) or, when the timer is off, on the **NEW STAGE** window. That window opens on an empty stage, when the STAGE or DOPE tab opens, and after **CLEAR**. Touch an order to pick it, touch it again to remove it, then **START** (or the cross).
 - **NEAR → FAR and FAR → NEAR:** the ranges sort themselves. Type them in any slot: A gets the nearest (or the farthest), B the next one, and so on. Changing the order sorts the targets already typed again. A named target keeps its name when it changes slot.
 - **LEFT → RIGHT and RIGHT → LEFT:** D.O.P.E does not know where the targets are. Type the left (or right) target in A, and so on.
-- **Reminder:** the order is shown in a black banner above the targets. With the timer, it takes the place of the word TIME. Without the timer, touching the banner reopens the window to change it. With no order picked, there is no banner.
+- **Reminder:** the format and the order are shown in a black banner above the targets ("2 TARGETS · 2 POS.  NEAR → FAR"). With the timer, they take the place of the word TIME, on the DOPE tab too. Without the timer, touching the banner reopens the window to change them; with no format or order picked, there is no banner.
 
 | Timer window | No timer: NEW STAGE |
 |---|---|
@@ -317,9 +346,9 @@ At the bottom: **NEW STAGE**, **DEL STAGE**, and **DONE** to go back.
 
 ![Target wind entry](manuel/32_prs_vent_cible.png)
 
-In NRL Hunter, the same builder handles the 4 targets A to D, without wind or angle per target (they all take the wind call, flat). The letter follows the target's position; **LABEL** adds your name to it ("GONG", up to 23 characters; a name that is too long is cut on screen, before the range): the NRL screen then shows "A · GONG" on the card, or the name under the letter in the table view. Instead of wind and angle:
+In NRL Hunter, the same builder handles the targets A to D (as per the format), without wind or angle per target (they all take the wind call, flat). The letter follows the target's position; **LABEL** adds your name to it ("GONG", up to 23 characters; a name that is too long is cut on screen, before the range): the NRL screen then shows "A · GONG" on the card, or the name under the letter in the table view. Instead of wind and angle:
 
-- **ENGAGEMENT**: 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. With 4 targets, only 4 TARGETS / 1 POSITION is possible: the other two are greyed out. This is information kept with the stage, and shown in the stages list;
+- **ENGAGEMENT**: the stage format ([§ 7](#stage-format)), 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. A format with fewer slots than the targets set is greyed out. It can be set on an empty stage too. It is kept with the stage, and shown in the stages list;
 - **SAVED WIND**: the wind call (speed @ clock) at the moment of **SAVE STAGE** on the NRL screen. It is shown here and in the stages list; reopening the stage does not change the active wind.
 
 ![NRL stage editor](manuel/10_nrl_editeur.png)
@@ -332,14 +361,14 @@ Each discipline has its own stages: up to 6, of 4 targets in NRL Hunter and of 1
 
 ### Stage timer
 
-Turn it on in **SETUP → MODE & DISPLAY → STAGE TIMER**: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).
+Turn it on in **SETUP → STAGE → STAGE TIMER**: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).
 
 - Each time the **STAGE** tab opens, a window shows the stage name, the time in big (MIN : SEC) and **▶ START**. The cross at the top right closes it without starting the timer. The duration is changed in the settings. If the stage still holds ranges, the window does not open: the banner shows **START** (clear the ranges or save the stage to get it back).
 - Once started, the timer is shown in a banner **above the targets**, to the second. It keeps running if you change tab, and the window does not come back while it runs.
 - The same banner is shown at the top of the **DOPE** screen (CARD and TABLE views): you keep the time in sight while reading the come-ups. The timer window also opens when the DOPE tab opens, as long as the timer is not running and the stage has no ranges.
 - **RESET** puts it back to the chosen duration and reopens the window. After the window is closed, **START** in the banner reopens it too.
-- The banner is black and shows **TIME** and the time left. In NRL Hunter, when an engagement order is picked, it takes the place of TIME. At **0:00**, it shows **TIME UP**.
-- In NRL Hunter, the window also offers the **engagement order** ([§ 7](#engagement-order)).
+- The banner is black and shows **TIME** and the time left. In NRL Hunter, the format and the engagement order take the place of TIME. At **0:00**, it shows **TIME UP**.
+- In NRL Hunter, the window also offers the **format** and the **engagement order** ([§ 7](#stage-format)).
 
 ![Timer window](manuel/44_chrono_fenetre.png)
 
@@ -352,7 +381,7 @@ Turn it on in **SETUP → MODE & DISPLAY → STAGE TIMER**: 4:00 or 6:00 in NRL 
 - The suggested name is the **next free one**: if "Stage 1" exists, the device suggests "Stage 2"; after "Stage 9", it suggests "Stage 10".
 - An existing stage is **never overwritten**: if you type a name already in use, the new stage gets the next number ("Cliff" becomes "Cliff 2") and a message tells you so.
 - **POINTS**: − and +, or touch the value to type it.
-- **ENGAGEMENT**: 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. With 2 to 4 ranges, 4 TARGETS / 1 POSITION is selected by default; with 4 targets, the other two choices are greyed out.
+- **ENGAGEMENT**: the format picked before the stage is already selected. A format with fewer slots than the ranges set is greyed out.
 - The **wind call** (speed @ clock) is kept with the stage.
 
 ![Saving a stage](manuel/38_enregistrer_stage.png)

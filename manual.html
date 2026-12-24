@@ -125,7 +125,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <tr><td><strong>DOPE</strong></td><td>The full come-up card, like a printed card</td></tr>
 <tr><td><strong>STAGE</strong></td><td>The targets of the current stage (NRL Hunter or PRS, depending on the discipline). Not shown in the STAND discipline.</td></tr>
 <tr><td><strong>WIND</strong></td><td>The wind call (direction, speed) and the air temperature</td></tr>
-<tr><td><strong>SETUP</strong></td><td>Units, gun, mode and display, system</td></tr>
+<tr><td><strong>SETUP</strong></td><td>Units, gun, stage, display, system</td></tr>
 </tbody></table></div>
 <h3 id="the-title-bar">The title bar</h3>
 <p>The black bar at the top shows:</p>
@@ -212,19 +212,28 @@ h4{font-size:17px;margin:24px 0 6px}
 <h3 id="trajectory-curve">Trajectory curve</h3>
 <p><strong>CURVE</strong> (in GUN or in the editor) draws the drop (solid line) and the drift (dotted line) of the profile, with the line of sight, the zero and your targets. Touch the curve or use ◄ ► to move the cursor. At the top, the readout gives the range, drop, come-up and velocity. Handy to check a profile right after entering it.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Trajectory curve" src="manuel/en/14_courbe.png"><figcaption>Trajectory curve</figcaption></figure></div>
-<h3 id="mode-and-display">Mode and display</h3>
-<p><strong>SETUP → MODE &amp; DISPLAY</strong>:</p>
+<h3 id="stage">Stage</h3>
+<p><strong>SETUP → STAGE</strong>: the discipline, then the settings of its stages.</p>
 <div class="scroll"><table>
 <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
 <tbody>
 <tr><td><strong>Discipline</strong></td><td><strong>NRL HUNTER</strong> (targets A to D), <strong>PRS</strong> (stages of up to 10 targets) or <strong>STAND</strong> (practice session at the range). It changes the content of the STAGE tab and what a tap on the DOPE card does. In <strong>STAND</strong>: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). NRL and PRS stages stay saved.</td></tr>
+<tr><td><strong>Stage timer</strong></td><td>Depending on the discipline: in <strong>NRL HUNTER</strong>, <strong>OFF</strong>, <strong>4:00</strong> or <strong>6:00</strong>; in <strong>PRS</strong>, <strong>OFF</strong> or <strong>2:00</strong>; in <strong>STAND</strong>, no timer (the line is greyed out). Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see <em>Stage timer</em>)</td></tr>
+<tr><td><strong>Engagement rules</strong></td><td>NRL HUNTER. <strong>ON</strong> (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them (<a href="#stage-format">§ 7</a>). <strong>OFF</strong>: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only.</td></tr>
+<tr><td><strong>Range entry</strong></td><td>NRL HUNTER (greyed out in PRS and STAND, like Engagement rules). <strong>ASSISTED</strong> (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). <strong>MANUAL</strong>: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain.</td></tr>
+</tbody></table></div>
+<div class="shots one"><figure><img loading="lazy" alt="Stage settings" src="manuel/en/20b_reglages_stage.png"><figcaption>Stage settings</figcaption></figure></div>
+<h3 id="display">Display</h3>
+<p><strong>SETUP → DISPLAY</strong>:</p>
+<div class="scroll"><table>
+<thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+<tbody>
 <tr><td><strong>Front light warm · cold</strong></td><td>The two front-light colours on one line, from 0 to 100% in steps of 10%</td></tr>
-<tr><td><strong>Stage timer</strong></td><td>Depending on the discipline: in <strong>NRL HUNTER</strong>, <strong>OFF</strong>, <strong>4:00</strong> or <strong>6:00</strong>; in <strong>PRS</strong>, <strong>OFF</strong> or <strong>2:00</strong>; in <strong>STAND</strong>, no timer (the line is not shown). Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see <em>Stage timer</em>)</td></tr>
 <tr><td><strong>DOPE range</strong></td><td>First and last range of the card. The start goes from <strong>50</strong> to 100, 200, 300… The card shows as many lines per column as the screen can hold legibly: 22, or 19 when the timer banner is shown, keeping the WIND CALL corner free under the last column, up to 2500. Beyond the load's maximum reach (a slow load, a .22 LR for example), lines show "--". If the chosen range does not fit at the current step, <strong>the step moves by itself to the next one that fits</strong> (10 → 20 → 25 → 50 → 100): for example, at a step of 10, 300 to 600 fits; moving the end to 700 selects the step of 20. Turning the timer on can also move to the next step, because its banner takes room. Making the range smaller again does not go back to the finer step: touch it if you want it.</td></tr>
 <tr><td><strong>DOPE step</strong></td><td>Gap between two lines: 10, 20, 25, 50 or 100. Changing the step shortens the end if the card can no longer show it all. Under the buttons, the current maximum end is shown. Examples starting from 50, without timer: step 10 → 300, step 20 or 25 → 1100, step 50 → 2300, step 100 → 2500. The text under the buttons reminds you that the step widens by itself when the range needs it.</td></tr>
 <tr><td><strong>Table VEL/TOF cols</strong></td><td>Adds the velocity (T = transonic) and the time of flight to the TABLE view</td></tr>
 </tbody></table></div>
-<div class="shots one"><figure><img loading="lazy" alt="Mode and display" src="manuel/en/20_reglages_mode.png"><figcaption>Mode and display</figcaption></figure></div>
+<div class="shots one"><figure><img loading="lazy" alt="Display" src="manuel/en/20_reglages_mode.png"><figcaption>Display</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="4-wind-and-temperature"><span class="n">4</span>Wind and temperature</h2>
 <p><strong>WIND tab</strong>.</p>
@@ -268,7 +277,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>Touch a line again to remove it. <strong>CLEAR</strong> empties every target. Picked lines are shown in black, with their letter.</p>
 <div class="shots"><figure><img loading="lazy" alt="DOPE card in PRS" src="manuel/en/27_dope_carte_prs.png"><figcaption>DOPE card in PRS</figcaption></figure><figure><img loading="lazy" alt="Message" src="manuel/en/05_message_4_cibles.png"><figcaption>"4 targets max" message</figcaption></figure></div>
 <h3 id="table-view">TABLE view</h3>
-<p>The <strong>CARD | TABLE</strong> button switches to a table in bigger characters. At a step of 10, a bar at the bottom jumps straight to a hundred (300, 400, 500…); at other steps, <strong>&lt; PREV</strong> and <strong>NEXT &gt;</strong> turn the pages. The step is set in MODE &amp; DISPLAY. The velocity and time-of-flight columns are optional. When the timer is on, its banner is shown above the table.</p>
+<p>The <strong>CARD | TABLE</strong> button switches to a table in bigger characters. At a step of 10, a bar at the bottom jumps straight to a hundred (300, 400, 500…); at other steps, <strong>&lt; PREV</strong> and <strong>NEXT &gt;</strong> turn the pages. The step is set in SETUP → DISPLAY. The velocity and time-of-flight columns are optional. When the timer is on, its banner is shown above the table.</p>
 <div class="shots one"><figure><img loading="lazy" alt="TABLE view" src="manuel/en/23_dope_tableau.png"><figcaption>TABLE view</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="6-truing-the-come-ups"><span class="n">6</span>Truing the come-ups</h2>
@@ -283,24 +292,35 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>Up to 12 trued ranges per profile. Ranges between two trued points are interpolated. Switch back to <strong>TAP: NRL</strong> (or <strong>TAP: STAGE</strong>) to pick targets again.</p>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="7-nrl-hunter-stage"><span class="n">7</span>NRL Hunter stage</h2>
-<p><strong>NRL HUNTER</strong> discipline, <strong>STAGE tab</strong>: the 4 targets A to D fill the screen.</p>
+<p><strong>NRL HUNTER</strong> discipline, <strong>STAGE tab</strong>: the targets A to D fill the screen (4, 2 or 1 depending on the stage format, below).</p>
 <ul>
 <li>Touch a target to <strong>type the exact range</strong> read on the rangefinder. <strong>CLR</strong> then <strong>CONFIRM</strong> empties the target.</li>
-<li>With the <strong>NEAR → FAR</strong> or <strong>FAR → NEAR</strong> order, the keypad opens by itself: when the <strong>STAGE</strong> tab opens, or after <strong>START</strong> on the timer or NEW STAGE window. After each <strong>CONFIRM</strong>, it opens again for the next range: type the ranges one after the other, in any order. <strong>CANCEL</strong> stops. Nothing opens when the 4 targets are set. With LEFT / RIGHT or no order, touch the slot to fill.</li>
+<li>With the <strong>NEAR → FAR</strong> or <strong>FAR → NEAR</strong> order, or in the <strong>1 TARGET</strong> format, the keypad opens by itself (<strong>ASSISTED</strong> entry, the default in SETUP → STAGE): when the <strong>STAGE</strong> tab opens, or after <strong>START</strong> on the timer or NEW STAGE window. After each <strong>CONFIRM</strong>, it opens again for the next range (the window flashes once, in negative for half a second, to mark the move to the next target): type the ranges one after the other, in any order. <strong>CANCEL</strong> stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.</li>
 <li><strong>CARD | TABLE</strong> chooses between big cards and a range · come-up · drift table.</li>
-<li><strong>CLEAR</strong> (at the top) empties the 4 targets for the next stage. Without the timer, it also opens the <strong>NEW STAGE</strong> window (engagement order, below).</li>
+<li><strong>CLEAR</strong> (at the top) empties the targets for the next stage. Without the timer, it also opens the <strong>NEW STAGE</strong> window (format and engagement order, below).</li>
 <li><strong>STAGES LIST</strong> opens your saved stages; <strong>SAVE STAGE</strong> saves this one (<a href="#9-managing-stages">§ 9</a>).</li>
 </ul>
 <div class="shots"><figure><img loading="lazy" alt="NRL, cards" src="manuel/en/06_nrl_cartes.png"><figcaption>Cards</figcaption></figure><figure><img loading="lazy" alt="NRL, table" src="manuel/en/07_nrl_tableau.png"><figcaption>Table</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Entering a range" src="manuel/en/08_nrl_saisie_distance.png"><figcaption>Entering a range</figcaption></figure></div>
 <p>Targets are kept when the device is switched off.</p>
+<h3 id="stage-format">Stage format</h3>
+<p>An NRL Hunter stage is shot as <strong>1 TARGET · 4 POSITIONS</strong>, <strong>2 TARGETS · 2 POSITIONS</strong> or <strong>4 TARGETS · 1 POSITION</strong> (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need <strong>ENGAGEMENT RULES: ON</strong> (SETUP → STAGE, the default).</p>
+<ul>
+<li><strong>The number of targets</strong> sets the number of slots: A to D, A and B, or A alone. The 4 slots stay in place, from the top; those outside the format (B to D, or C and D) are greyed out and do not respond, in the card and the table view.</li>
+<li><strong>In 1 TARGET · 4 POSITIONS</strong>, the range only changes by a few metres from one position to the next: one slot is enough. There is no order to pick (the order buttons are greyed out), and the keypad opens by itself.</li>
+<li><strong>A stage can have fewer targets than its format</strong>: 0, 1 or 2 in 2 TARGETS, 0 to 4 in 4 TARGETS. Empty slots are filled later, on the STAGE tab or in the builder.</li>
+<li><strong>Moving to a smaller format</strong> keeps the first targets (A, then B) and clears the others.</li>
+<li>On the DOPE card, you cannot pick more targets than the format holds.</li>
+</ul>
+<div class="shots"><figure><img loading="lazy" alt="Format on the NEW STAGE window" src="manuel/en/58_format_nouveau_stage.png"><figcaption>No timer: NEW STAGE</figcaption></figure><figure><img loading="lazy" alt="Format on the timer window" src="manuel/en/59_format_chrono.png"><figcaption>Timer window</figcaption></figure></div>
+<div class="shots"><figure><img loading="lazy" alt="Two targets" src="manuel/en/60_format_2_cibles.png"><figcaption>2 targets · 2 positions</figcaption></figure><figure><img loading="lazy" alt="One target" src="manuel/en/61_format_1_cible.png"><figcaption>1 target · 4 positions</figcaption></figure></div>
 <h3 id="engagement-order">Engagement order</h3>
 <p>In NRL Hunter, a stage often sets an order of fire: <strong>LEFT → RIGHT</strong>, <strong>RIGHT → LEFT</strong>, <strong>NEAR → FAR</strong> or <strong>FAR → NEAR</strong>. D.O.P.E keeps it with the stage, and <strong>A is always the first target to shoot</strong>.</p>
 <ul>
-<li><strong>Where to pick it:</strong> on the <strong>stage timer</strong> window (<a href="#stage-timer">§ 9</a>) or, when the timer is off, on the <strong>NEW STAGE</strong> window. That window opens on an empty stage and after <strong>CLEAR</strong>. Touch an order to pick it, touch it again to remove it, then <strong>START</strong> (or the cross).</li>
+<li><strong>Where to pick it:</strong> on the <strong>stage timer</strong> window (<a href="#stage-timer">§ 9</a>) or, when the timer is off, on the <strong>NEW STAGE</strong> window. That window opens on an empty stage, when the STAGE or DOPE tab opens, and after <strong>CLEAR</strong>. Touch an order to pick it, touch it again to remove it, then <strong>START</strong> (or the cross).</li>
 <li><strong>NEAR → FAR and FAR → NEAR:</strong> the ranges sort themselves. Type them in any slot: A gets the nearest (or the farthest), B the next one, and so on. Changing the order sorts the targets already typed again. A named target keeps its name when it changes slot.</li>
 <li><strong>LEFT → RIGHT and RIGHT → LEFT:</strong> D.O.P.E does not know where the targets are. Type the left (or right) target in A, and so on.</li>
-<li><strong>Reminder:</strong> the order is shown in a black banner above the targets. With the timer, it takes the place of the word TIME. Without the timer, touching the banner reopens the window to change it. With no order picked, there is no banner.</li>
+<li><strong>Reminder:</strong> the format and the order are shown in a black banner above the targets ("2 TARGETS · 2 POS.  NEAR → FAR"). With the timer, they take the place of the word TIME, on the DOPE tab too. Without the timer, touching the banner reopens the window to change them; with no format or order picked, there is no banner.</li>
 </ul>
 <div class="shots"><figure><img loading="lazy" alt="Order on the timer window" src="manuel/en/54_chrono_ordre.png"><figcaption>Timer window</figcaption></figure><figure><img loading="lazy" alt="NEW STAGE window" src="manuel/en/55_nouveau_stage.png"><figcaption>No timer: NEW STAGE</figcaption></figure></div>
 <div class="shots"><figure><img loading="lazy" alt="Order banner" src="manuel/en/56_bandeau_ordre.png"><figcaption>Banner, no timer</figcaption></figure><figure><img loading="lazy" alt="Order in the timer banner" src="manuel/en/57_bandeau_ordre_chrono.png"><figcaption>Banner, with the timer</figcaption></figure></div>
@@ -329,9 +349,9 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>At the bottom: <strong>NEW STAGE</strong>, <strong>DEL STAGE</strong>, and <strong>DONE</strong> to go back.</p>
 <div class="shots one"><figure><img loading="lazy" alt="PRS stage builder" src="manuel/en/31_prs_editeur.png"><figcaption>PRS stage builder</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Target wind entry" src="manuel/en/32_prs_vent_cible.png"><figcaption>Target wind entry</figcaption></figure></div>
-<p>In NRL Hunter, the same builder handles the 4 targets A to D, without wind or angle per target (they all take the wind call, flat). The letter follows the target's position; <strong>LABEL</strong> adds your name to it ("GONG", up to 23 characters; a name that is too long is cut on screen, before the range): the NRL screen then shows "A · GONG" on the card, or the name under the letter in the table view. Instead of wind and angle:</p>
+<p>In NRL Hunter, the same builder handles the targets A to D (as per the format), without wind or angle per target (they all take the wind call, flat). The letter follows the target's position; <strong>LABEL</strong> adds your name to it ("GONG", up to 23 characters; a name that is too long is cut on screen, before the range): the NRL screen then shows "A · GONG" on the card, or the name under the letter in the table view. Instead of wind and angle:</p>
 <ul>
-<li><strong>ENGAGEMENT</strong>: 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. With 4 targets, only 4 TARGETS / 1 POSITION is possible: the other two are greyed out. This is information kept with the stage, and shown in the stages list;</li>
+<li><strong>ENGAGEMENT</strong>: the stage format (<a href="#stage-format">§ 7</a>), 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. A format with fewer slots than the targets set is greyed out. It can be set on an empty stage too. It is kept with the stage, and shown in the stages list;</li>
 <li><strong>SAVED WIND</strong>: the wind call (speed @ clock) at the moment of <strong>SAVE STAGE</strong> on the NRL screen. It is shown here and in the stages list; reopening the stage does not change the active wind.</li>
 </ul>
 <div class="shots one"><figure><img loading="lazy" alt="NRL stage editor" src="manuel/en/10_nrl_editeur.png"><figcaption>NRL stage editor</figcaption></figure></div>
@@ -339,14 +359,14 @@ h4{font-size:17px;margin:24px 0 6px}
 <section class="band"><div class="wrap"><h2 id="9-managing-stages"><span class="n">9</span>Managing stages</h2>
 <p>Each discipline has its own stages: up to 6, of 4 targets in NRL Hunter and of 10 in PRS.</p>
 <h3 id="stage-timer">Stage timer</h3>
-<p>Turn it on in <strong>SETUP → MODE &amp; DISPLAY → STAGE TIMER</strong>: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).</p>
+<p>Turn it on in <strong>SETUP → STAGE → STAGE TIMER</strong>: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).</p>
 <ul>
 <li>Each time the <strong>STAGE</strong> tab opens, a window shows the stage name, the time in big (MIN : SEC) and <strong>▶ START</strong>. The cross at the top right closes it without starting the timer. The duration is changed in the settings. If the stage still holds ranges, the window does not open: the banner shows <strong>START</strong> (clear the ranges or save the stage to get it back).</li>
 <li>Once started, the timer is shown in a banner <strong>above the targets</strong>, to the second. It keeps running if you change tab, and the window does not come back while it runs.</li>
 <li>The same banner is shown at the top of the <strong>DOPE</strong> screen (CARD and TABLE views): you keep the time in sight while reading the come-ups. The timer window also opens when the DOPE tab opens, as long as the timer is not running and the stage has no ranges.</li>
 <li><strong>RESET</strong> puts it back to the chosen duration and reopens the window. After the window is closed, <strong>START</strong> in the banner reopens it too.</li>
-<li>The banner is black and shows <strong>TIME</strong> and the time left. In NRL Hunter, when an engagement order is picked, it takes the place of TIME. At <strong>0:00</strong>, it shows <strong>TIME UP</strong>.</li>
-<li>In NRL Hunter, the window also offers the <strong>engagement order</strong> (<a href="#engagement-order">§ 7</a>).</li>
+<li>The banner is black and shows <strong>TIME</strong> and the time left. In NRL Hunter, the format and the engagement order take the place of TIME. At <strong>0:00</strong>, it shows <strong>TIME UP</strong>.</li>
+<li>In NRL Hunter, the window also offers the <strong>format</strong> and the <strong>engagement order</strong> (<a href="#stage-format">§ 7</a>).</li>
 </ul>
 <div class="shots one"><figure><img loading="lazy" alt="Timer window" src="manuel/en/44_chrono_fenetre.png"><figcaption>Timer window</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Timer above the targets" src="manuel/en/45_chrono.png"><figcaption>Timer above the targets</figcaption></figure></div>
@@ -356,7 +376,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <li>The suggested name is the <strong>next free one</strong>: if "Stage 1" exists, the device suggests "Stage 2"; after "Stage 9", it suggests "Stage 10".</li>
 <li>An existing stage is <strong>never overwritten</strong>: if you type a name already in use, the new stage gets the next number ("Cliff" becomes "Cliff 2") and a message tells you so.</li>
 <li><strong>POINTS</strong>: − and +, or touch the value to type it.</li>
-<li><strong>ENGAGEMENT</strong>: 4 TARGETS / 1 POSITION, 2 TARGETS / 2 POSITIONS or 1 TARGET / 4 POSITIONS. With 2 to 4 ranges, 4 TARGETS / 1 POSITION is selected by default; with 4 targets, the other two choices are greyed out.</li>
+<li><strong>ENGAGEMENT</strong>: the format picked before the stage is already selected. A format with fewer slots than the ranges set is greyed out.</li>
 <li>The <strong>wind call</strong> (speed @ clock) is kept with the stage.</li>
 </ul>
 <div class="shots one"><figure><img loading="lazy" alt="Saving a stage" src="manuel/en/38_enregistrer_stage.png"><figcaption>Saving a stage</figcaption></figure></div>

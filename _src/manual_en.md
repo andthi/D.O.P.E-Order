@@ -23,7 +23,7 @@ The splash screen shows the version, the screen and the active profile while loa
 
 ### First start
 
-1. **Language**: choose **ENGLISH** or **FRANÇAIS**. You can change it later in SETUP → SYSTEM.
+1. **Language**: choose **ENGLISH**, **FRANÇAIS** or **ITALIANO**. You can change it later in SETUP → SYSTEM.
 2. **Touch calibration**: touch the centre of each of the 9 crosses with your fingertip (see [§ 11](#calibration-and-touch-test)). If a tap lands too far from its cross, the device asks you to do it again.
 3. Then check your **units** and your **gun profile** ([§ 3](#3-preparing-your-rifle)).
 
@@ -154,9 +154,9 @@ Touch a field to enter it. Everything is saved automatically; **DONE** closes th
 | Setting | Effect |
 |---|---|
 | **Discipline** | **NRL HUNTER** (targets A to D), **PRS** (stages of up to 10 targets) or **STAND** (practice session at the range). It changes the content of the STAGE tab and what a tap on the DOPE card does. In **STAND**: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). NRL and PRS stages stay saved. |
-| **Stage timer** | Depending on the discipline: in **NRL HUNTER**, **OFF**, **4:00** or **6:00**; in **PRS**, **OFF** or **2:00**; in **STAND**, no timer (the line is greyed out). Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see *Stage timer*) |
-| **Engagement rules** | NRL HUNTER. **ON** (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them ([§ 7](#stage-format)). **OFF**: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only. |
-| **Range entry** | NRL HUNTER (greyed out in PRS and STAND, like Engagement rules). **ASSISTED** (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). **MANUAL**: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain. |
+| **Stage timer** | Depending on the discipline: in **NRL HUNTER**, **OFF**, **4:00** or **6:00**; in **PRS**, **OFF** or **2:00**; in **STAND**, no timer. The tab only shows the settings of the chosen discipline: in **PRS**, the timer alone; in **STAND**, no setting. Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see *Stage timer*) |
+| **Engagement rules** | NRL HUNTER only. **ON** (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them ([§ 7](#stage-format)). **OFF**: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only. |
+| **Range entry** | NRL HUNTER only. **ASSISTED** (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). **MANUAL**: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain. |
 
 ![Stage settings](manuel/20b_reglages_stage.png)
 
@@ -262,7 +262,7 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 **NRL HUNTER** discipline, **STAGE tab**: the targets A to D fill the screen (4, 2 or 1 depending on the stage format, below).
 
 - Touch a target to **type the exact range** read on the rangefinder. **CLR** then **CONFIRM** empties the target.
-- With the **NEAR → FAR** or **FAR → NEAR** order, or in the **1 TARGET** format, the keypad opens by itself (**ASSISTED** entry, the default in SETUP → STAGE): when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range (the window flashes once, in negative for half a second, to mark the move to the next target): type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.
+- With the **NEAR → FAR** or **FAR → NEAR** order, or in the **1 TARGET** format, the keypad opens by itself (**ASSISTED** entry, the default in SETUP → STAGE): when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range (the name of the next target, TARGET B for instance, turns white on black for one second to mark the change of target): type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.
 - **CARD | TABLE** chooses between big cards and a range · come-up · drift table.
 - **CLEAR** (at the top) empties the targets for the next stage. Without the timer, it also opens the **NEW STAGE** window (format and engagement order, below).
 - **STAGES LIST** opens your saved stages; **SAVE STAGE** saves this one ([§ 9](#9-managing-stages)).
@@ -446,7 +446,7 @@ Same idea for names: typing replaces the suggested name. Touch the text to place
 
 ### Language
 
-**ENGLISH** or **FRANÇAIS**. The language is kept even after a factory reset.
+**ENGLISH**, **FRANÇAIS** or **ITALIANO**. The language is kept even after a factory reset.
 
 ### Cleaning the screen
 
@@ -495,7 +495,7 @@ If it fails (password, no Internet, download cut off), a message says why: **TRY
 
 **From the SD card**: copy `firmware.bin` to the root of the card, then **FROM THE SD CARD**.
 
-In every case, the file is checked before installation. An invalid file or an interrupted transfer leaves the installed version untouched. If the new version does not start, the device goes back to the previous one at the next restart.
+In every case, the file is checked before installation. Only official D.O.P.E update files (encrypted) are accepted. An invalid file or an interrupted transfer leaves the installed version untouched. If the new version does not start, the device goes back to the previous one at the next restart.
 
 ### Factory reset
 

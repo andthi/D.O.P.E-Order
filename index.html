@@ -110,6 +110,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:48px;cursor:pointer
 .lines b{font:500 16px "IBM Plex Mono",monospace;color:var(--ink)}
 .lines + .total{border-top:0;padding-top:6px;margin-top:0}
 .done{border:2px solid var(--olive);border-radius:8px;padding:clamp(18px,3vw,28px);background:var(--soft)}
+.wl-h{font-size:22px;font-weight:800;margin:0 0 8px}
 .done h3{font-size:22px;font-weight:800;margin-bottom:8px}
 .done pre{white-space:pre-wrap;font:14px/1.5 "IBM Plex Mono",monospace;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:14px;margin:14px 0;overflow-x:auto}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -135,7 +136,13 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
   .grid2{grid-template-columns:minmax(0,1fr)}
   .grid3{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 }
+.closed .open-only{display:none!important}
+html:not(.closed) .closed-only{display:none!important}
 </style>
+<script>
+  // fin des précommandes : 28/12/2026 00:00 (heure de Paris) ; la page passe d'elle-même en mode « précommandes closes »
+  if (Date.now() >= Date.parse("2026-12-27T23:00:00Z")) document.documentElement.classList.add("closed");
+</script>
 </head>
 <body>
 
@@ -148,9 +155,11 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
       <p class="lead">Toute la carte de hausses sur un écran à encre électronique, lisible en plein soleil. Tapez les distances du télémètre, indiquez le vent : hausse et dérive s'affichent en grand pour A, B, C et D.</p>
       <div class="offer">
         <div class="price"><b>199 €</b></div>
-        <a class="btn" href="#precommande">Commander</a>
+        <a class="btn open-only" href="#precommande">Commander</a>
+        <a class="btn closed-only" href="#precommande">Être prévenu</a>
       </div>
-      <p class="deadline">Précommandes ouvertes jusqu'au <b>27 décembre 2026 à minuit</b> · fin dans <span class="cd" data-cd>9 j 12 h 00 min</span></p>
+      <p class="deadline closed-only">Précommandes closes · la première série est livrée en <b>janvier 2027</b></p>
+      <p class="deadline open-only">Précommandes ouvertes jusqu'au <b>27 décembre 2026 à minuit</b> · fin dans <span class="cd" data-cd>9 j 12 h 00 min</span></p>
     </div>
     <div class="device"><img src="img/nrl_cartes.png" alt="Stage NRL Hunter : quatre cibles A à D avec hausse et dérive"></div>
   </div>
@@ -235,28 +244,31 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
 <section class="band order" id="precommande">
   <div class="wrap">
     <div>
-      <h2>Précommande</h2>
-      <p>Réservez votre D.O.P.E pour la première série, livrée au plus tard le 31 janvier 2027. Les précommandes sont ouvertes pendant une durée limitée, jusqu'au 27 décembre 2026 à minuit (heure de Paris).</p>
-      <div class="countdown"><p id="cd-label">Fin des précommandes dans</p><span class="cd" data-cd>9 j 12 h 00 min</span></div>
+      <h2 class="open-only">Précommande</h2>
+      <h2 class="closed-only">Précommandes closes</h2>
+      <p class="closed-only">Les précommandes de la première série sont closes : merci à tous ! Les appareils réservés seront livrés au plus tard le 31 janvier 2027.</p>
+      <p class="closed-only">Vous n'avez pas pu commander ? Laissez votre e-mail pour être prévenu à l'ouverture de la prochaine série.</p>
+      <p class="open-only">Réservez votre D.O.P.E pour la première série, livrée au plus tard le 31 janvier 2027. Les précommandes sont ouvertes pendant une durée limitée, jusqu'au 27 décembre 2026 à minuit (heure de Paris).</p>
+      <div class="countdown open-only"><p id="cd-label">Fin des précommandes dans</p><span class="cd" data-cd>9 j 12 h 00 min</span></div>
       <dl class="terms">
         <div><dt>Prix</dt><dd>199 €</dd></div>
-        <div><dt>Livraison France</dt><dd>5 €</dd></div>
-        <div><dt>Livraison Union européenne</dt><dd>15 €</dd></div>
-        <div><dt>Paiement intégral</dt><dd>À la réservation</dd></div>
+        <div class="open-only"><dt>Livraison France</dt><dd>5 €</dd></div>
+        <div class="open-only"><dt>Livraison Union européenne</dt><dd>15 €</dd></div>
+        <div class="open-only"><dt>Paiement intégral</dt><dd>À la réservation</dd></div>
         <div><dt>Dimensions</dt><dd>111 × 69 × 5,95&nbsp;mm</dd></div>
         <div><dt>Poids</dt><dd>72 g</dd></div>
-        <div><dt>Fin des précommandes</dt><dd>27/12/2026 à minuit</dd></div>
-        <div><dt>Livraison</dt><dd>Au plus tard le 31/01/2027</dd></div>
-        <div><dt>Règlement</dt><dd>Virement ou carte</dd></div>
+        <div class="open-only"><dt>Fin des précommandes</dt><dd>27/12/2026 à minuit</dd></div>
+        <div class="open-only"><dt>Livraison</dt><dd>Au plus tard le 31/01/2027</dd></div>
+        <div class="open-only"><dt>Règlement</dt><dd>Virement ou carte</dd></div>
       </dl>
-      <p class="note">Règlement par virement bancaire ou par carte (paiement sécurisé Stripe). Par virement, les coordonnées bancaires vous sont envoyées par e-mail et la réservation est confirmée dès réception. Par carte, vous êtes dirigé vers la page de paiement et la réservation est confirmée immédiatement.</p>
-      <p class="note">Droit de rétractation de 14 jours après réception, garantie légale de conformité de 2 ans. Détails dans les <a href="cgv.html">conditions générales de vente</a>.</p>
+      <p class="note open-only">Règlement par virement bancaire ou par carte (paiement sécurisé Stripe). Par virement, les coordonnées bancaires vous sont envoyées par e-mail et la réservation est confirmée dès réception. Par carte, vous êtes dirigé vers la page de paiement et la réservation est confirmée immédiatement.</p>
+      <p class="note open-only">Droit de rétractation de 14 jours après réception, garantie légale de conformité de 2 ans. Détails dans les <a href="cgv.html">conditions générales de vente</a>.</p>
       <p class="note">Vendu et fabriqué par U.S.E, 50 rue Sainte-Geneviève, 77940 Blennes · <a href="cgv.html#securite">consignes de sécurité</a></p>
       <p class="note">Contact : <span class="mono">andrianalisoa@gmail.com</span></p>
     </div>
 
     <div id="zone">
-      <form id="form" novalidate>
+      <form id="form" class="open-only" novalidate>
         <div class="f">
           <label id="l-pay">Paiement</label>
           <div class="seg" role="radiogroup" aria-labelledby="l-pay">
@@ -297,7 +309,7 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
         <p class="legal">En cliquant sur «&nbsp;Commander&nbsp;», vous passez une commande avec obligation de paiement de <b id="due">204 €</b>.</p>
       </form>
 
-      <div class="done" id="done" hidden>
+      <div class="done open-only" id="done" hidden>
         <div id="sent">
           <h3>Commande envoyée</h3>
           <p id="sent-vir">Merci ! Votre demande est bien transmise. Vous recevrez par e-mail les coordonnées bancaires pour le virement, puis une confirmation dès réception du paiement.</p>
@@ -314,6 +326,23 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
           <button class="ghost" type="button" id="edit">Modifier</button>
         </div>
         <p class="note" id="copied" hidden>Texte copié.</p>
+      </div>
+
+      <form id="wl" class="closed-only" novalidate>
+        <h3 class="wl-h">Prochaine série</h3>
+        <p class="note" style="margin:0 0 18px">Recevez un e-mail dès que la prochaine série de D.O.P.E est ouverte à la commande. Pas de publicité, pas d'autre envoi.</p>
+        <div class="grid2">
+          <div class="f"><label for="wl-prenom">Prénom <small>(facultatif)</small></label><input id="wl-prenom" name="prenom" autocomplete="given-name"></div>
+          <div class="f"><label for="wl-email">E-mail</label><input id="wl-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="f"><label class="check"><input type="checkbox" id="wl-ok" required> <span>J'accepte d'être contacté par e-mail au sujet de la prochaine série. Je peux me désinscrire à tout moment (<a href="confidentialite.html" target="_blank">confidentialité</a>).</span></label></div>
+        <p class="err" id="wl-err" hidden></p>
+        <input type="checkbox" id="wl-honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button class="btn" id="wl-send" type="submit" style="width:100%">Me prévenir</button>
+      </form>
+      <div class="done closed-only" id="wl-done" hidden>
+        <h3>C'est noté</h3>
+        <p>Merci ! Vous recevrez un e-mail à l'ouverture de la prochaine série.</p>
       </div>
     </div>
   </div>
@@ -405,7 +434,7 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
   const STRIPE_LINK = "https://buy.stripe.com/bJe14pctJ5aU8Gfg6s7wA00";   // France, livraison 5 €
   const STRIPE_LINK_EU = "https://buy.stripe.com/dRm4gB79pbzi8GfdYk7wA01";   // Union européenne, livraison 15 €
   let busy = false;
-  const END = new Date("2026-12-27T23:00:00Z")  // 28/12/2026 00:00, heure de Paris;
+  const END = new Date("2026-12-27T23:00:00Z");   // 28/12/2026 00:00, heure de Paris (même date dans <head>)
   const closed = () => Date.now() >= END;
   const pad = n => String(n).padStart(2, "0");
   const tick = () => {
@@ -418,6 +447,7 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     if (ms <= 0) {
       $("cd-label").textContent = "Précommandes terminées";
       $("send").disabled = true; $("send").textContent = "Précommandes terminées";
+      document.documentElement.classList.add("closed");
       clearInterval(timer);
     }
   };
@@ -505,6 +535,39 @@ mark.todo{background:#ffe066;color:#17180f;padding:0 3px;border-radius:2px;font-
     $("copied").hidden = false;
   });
   $("edit").addEventListener("click", () => { done.hidden = true; form.hidden = false; $("prenom").focus(); });
+
+  // liste d'attente pour la prochaine série (après la fin des précommandes)
+  const wl = $("wl"), wlErr = $("wl-err");
+  let wlBusy = false;
+  wl.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("wl-email").value.trim(), prenom = $("wl-prenom").value.trim();
+    const miss = [];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) miss.push("e-mail valide");
+    if (!$("wl-ok").checked) miss.push("accord pour être contacté");
+    if (miss.length) { wlErr.textContent = "À compléter : " + miss.join(", ") + "."; wlErr.hidden = false; return; }
+    wlErr.hidden = true;
+    if (wlBusy || $("wl-honey").checked) return;
+    wlBusy = true; $("wl-send").disabled = true; $("wl-send").textContent = "Envoi en cours…";
+    const subject = "Liste d'attente D.O.P.E — " + email;
+    const body = "Merci de me prévenir à l'ouverture de la prochaine série de D.O.P.E.\n\n" + (prenom ? "Prénom : " + prenom + "\n" : "") + "E-mail : " + email + "\nAccord pour être contacté : oui";
+    let ok = false;
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+      const fd = new FormData();
+      Object.entries({ access_key: ACCESS_KEY, subject: subject, from_name: "Liste d'attente D.O.P.E",
+        name: prenom || "—", email: email, consentement: "Oui", message: body }).forEach(([k, v]) => fd.append(k, v));
+      const r = await fetch(ENDPOINT, { method: "POST", signal: ctl.signal, body: fd });
+      clearTimeout(tm);
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && j.success === true;
+    } catch (x) { ok = false; }
+    wlBusy = false; $("wl-send").disabled = false; $("wl-send").textContent = "Me prévenir";
+    if (ok) { wl.hidden = true; $("wl-done").hidden = false; return; }
+    const href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    wlErr.innerHTML = "L'envoi n'a pas abouti. <a href=\"" + href + "\">Envoyez la demande par e-mail</a> à <span class=\"mono\">" + TO + "</span>.";
+    wlErr.hidden = false;
+  });
 }
 </script>
 <script>

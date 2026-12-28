@@ -1,6 +1,6 @@
 # D.O.P.E — User manual
 
-D.O.P.E is a stand-alone ballistic calculator on an e-paper screen: come-up card, wind call, NRL Hunter and PRS stages. It works without a phone, without a network and without a connected rangefinder. The radio stays off, except during an update.
+D.O.P.E is a stand-alone ballistic calculator on an e-paper screen: come-up card, wind call, NRL Hunter and PRS stages, mountain hunting. It works without a phone, without a network and without a connected rangefinder. The radio stays off, except during an update.
 
 > ⚠️ D.O.P.E is a shooting aid. Always confirm your come-ups on paper, at known distances.
 
@@ -24,7 +24,7 @@ The splash screen shows the version, the screen and the active profile while loa
 ### First start
 
 1. **Language**: choose **ENGLISH**, **FRANÇAIS** or **ITALIANO**. You can change it later in SETUP → SYSTEM.
-2. **Touch calibration**: touch the centre of each of the 9 crosses with your fingertip (see [§ 11](#calibration-and-touch-test)). If a tap lands too far from its cross, the device asks you to do it again.
+2. **Touch calibration**: touch the centre of each of the 9 crosses with your fingertip (see [§ 12](#calibration-and-touch-test)). If a tap lands too far from its cross, the device asks you to do it again.
 3. Then check your **units** and your **gun profile** ([§ 3](#3-preparing-your-rifle)).
 
 ![Language choice](manuel/02_langue.png)
@@ -76,10 +76,11 @@ The black bar at the top shows:
 
 ### Units
 
-**SETUP → UNITS**. The **ALL IMPERIAL** and **ALL METRIC** buttons change every unit at once. You can then adjust each line:
+**SETUP → UNITS**:
 
 - range: yards or meters;
 - angle: MOA or MRAD;
+- correction unit: clicks or the angle unit (click value in SETUP → GUN);
 - wind speed: mph, ft/s, km/h or m/s;
 - bullet velocity: fps or m/s;
 - sight height, temperature, pressure: in / °F / inHg or cm / °C / hPa;
@@ -93,7 +94,7 @@ The black bar at the top shows:
 
 | Button | Action |
 |---|---|
-| **+ NEW PROFILE** | Creates a profile: a copy of the selected profile, or one of the 8 factory loads (see below) |
+| **NEW PROFILE** | Creates a profile: a copy of the selected profile, or one of the 8 factory loads (see below) |
 | **EDIT** | Opens the profile editor |
 | **ACTIVE** | Makes this profile active |
 | **CURVE** | Shows the trajectory |
@@ -103,7 +104,7 @@ The black bar at the top shows:
 
 #### Factory loads
 
-**+ NEW PROFILE** opens a window: **COPY** (in black) duplicates the selected profile; the 8 other boxes create a profile filled in from the manufacturer's published data. The cross closes without creating anything.
+**NEW PROFILE** opens a window: **COPY** (in black) duplicates the selected profile; the 8 other boxes create a profile filled in from the manufacturer's published data. The cross closes without creating anything.
 
 | Profile | Load | BC | MV | Twist | Zero |
 |---|---|---|---|---|---|
@@ -128,16 +129,18 @@ Touch a field to enter it. Everything is saved automatically; **DONE** closes th
 |---|---|
 | Name | The profile name |
 | Drag model, ballistic coef. | G1 or G7, and the BC published by the manufacturer |
-| Muzzle velocity | Measured with a chronograph if possible |
+| Muzzle velocity | Measured with a chronograph if possible. Entering a new velocity clears the trued velocity. |
+| Trued velocity | The one found by truing (see [§ 6](#6-truing-the-come-ups)), used instead of the muzzle velocity. Touch to clear it and go back to the muzzle velocity. "none" if the profile is not trued. |
 | Bullet weight, diameter, bullet length, twist | For spin drift and stability (RH = right-hand twist, LH = left-hand). For a left-hand twist, type the rate with a "-" in front: the keypad shows RH or LH depending on what is typed. |
 | Sight height, zero range, zero offset | Your zero setting |
 | Zero temp, station pressure, humidity | The conditions on the day of the zero |
 | Powder sens. | Velocity change with temperature (fps/°F or m/s/°C), if you know it |
-| Trued come-ups | The number of trued ranges (see [§ 6](#6-truing-the-come-ups)) |
+| Click value | Your turret's click (touch to change) |
+| Trued come-ups | Range-by-range truing from earlier versions: still applied. Touch to clear them. |
 
 ![Profile editor](manuel/16_profil.png)
 
-**BC bands**: some manufacturers publish several BCs by velocity. Touch **BALLISTIC COEF.**: the **BC BANDS** window takes up to 5 BCs, each with its velocity threshold. The solver switches BC as the bullet slows down. **+ ADD BAND** adds a BC, **REMOVE LAST** removes the last one.
+**BC bands**: some manufacturers publish several BCs by velocity. Touch **BALLISTIC COEF.**: the **BC BANDS** window takes up to 5 BCs, each with its velocity threshold. The solver switches BC as the bullet slows down. **ADD BAND** adds a BC, **DELETE LAST** removes the last one.
 
 ![BC bands](manuel/19_bandes_bc.png)
 
@@ -149,11 +152,11 @@ Touch a field to enter it. Everything is saved automatically; **DONE** closes th
 
 ### Stage
 
-**SETUP → STAGE**: the discipline, then the settings of its stages.
+**SETUP → DISCIPLINE**: the discipline, then the settings of its stages.
 
 | Setting | Effect |
 |---|---|
-| **Discipline** | **NRL HUNTER** (targets A to D), **PRS** (stages of up to 10 targets) or **STAND** (practice session at the range). It changes the content of the STAGE tab and what a tap on the DOPE card does. In **STAND**: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). NRL and PRS stages stay saved. |
+| **Discipline** | **NRL HUNTER** (targets A to D), **PRS** (stages of up to 10 targets), **STAND** (practice session at the range) or **HUNT** (mountain hunting: **SHOT** tab, see [§ 10](#10-mountain-hunting-shot-tab)). It changes the content of the STAGE tab and what a tap on the DOPE card does. In **STAND**: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). In **HUNT**, as in STAND: no timer, and touching a line of the DOPE card opens truing. NRL and PRS stages stay saved. |
 | **Stage timer** | Depending on the discipline: in **NRL HUNTER**, **OFF**, **4:00** or **6:00**; in **PRS**, **OFF** or **2:00**; in **STAND**, no timer. The tab only shows the settings of the chosen discipline: in **PRS**, the timer alone; in **STAND**, no setting. Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see *Stage timer*) |
 | **Engagement rules** | NRL HUNTER only. **ON** (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them ([§ 7](#stage-format)). **OFF**: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only. |
 | **Range entry** | NRL HUNTER only. **ASSISTED** (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). **MANUAL**: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain. |
@@ -244,16 +247,18 @@ The **CARD | TABLE** button switches to a table in bigger characters. At a step 
 
 ## 6. Truing the come-ups
 
-When a real come-up differs from the solver, save it: this is **truing**.
+When the shot does not hit where the solver says, tell the device where it hit: this is **truing**. It adjusts the profile's **velocity** so that the solver lands on your impact, and **every range follows**.
 
-1. On the DOPE card, touch **TAP: NRL** to switch to **TAP: TRUEING**.
-2. Touch the line of the range concerned.
-3. Enter the come-up that hit (−1.0, −0.1, +0.1, +1.0, or touch the value to type it). The original solution stays shown at the top right.
-4. **SAVE**. **CLEAR** removes the truing at this range.
+1. On the DOPE card, **long press** (0.7 s) the line of the range you shot. A plain tap also works in **TAP: TRUEING** and in STAND.
+2. Say where the impact was from the point of aim: **LOW 1.0**, **LOW 0.1**, **HIGH 0.1**, **HIGH 1.0** (in MIL or MOA). The come-up that would have hit is shown below, the original solution at the top right.
+3. **SAVE**. A message gives the new velocity, for instance "Velocity trued: 2710 -> 2649 fps".
 
 ![Truing](manuel/04_calage.png)
 
-Up to 12 trued ranges per profile. Ranges between two trued points are interpolated. Switch back to **TAP: NRL** (or **TAP: STAGE**) to pick targets again.
+- **One far shot is enough**, ideally where the bullet has already slowed down a lot (600 m and beyond). At short range the velocity changes the come-up too little: the device asks you to true farther.
+- **True again whenever you like**: a new truing starts from the trued velocity.
+- The trued velocity shows in the profile (**TRUED VEL.**). Touch it to go back to the measured velocity. A new velocity typed from the chronograph or the load test also clears the trued velocity.
+- Set the chronograph velocity, sight height and zero first: truing corrects what is left.
 
 ---
 
@@ -262,7 +267,7 @@ Up to 12 trued ranges per profile. Ranges between two trued points are interpola
 **NRL HUNTER** discipline, **STAGE tab**: the targets A to D fill the screen (4, 2 or 1 depending on the stage format, below).
 
 - Touch a target to **type the exact range** read on the rangefinder. **CLR** then **CONFIRM** empties the target.
-- With the **NEAR → FAR** or **FAR → NEAR** order, or in the **1 TARGET** format, the keypad opens by itself (**ASSISTED** entry, the default in SETUP → STAGE): when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range (the name of the next target, TARGET B for instance, turns white on black for one second to mark the change of target): type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.
+- With the **NEAR → FAR** or **FAR → NEAR** order, or in the **1 TARGET** format, the keypad opens by itself (**ASSISTED** entry, the default in SETUP → DISCIPLINE): when the **STAGE** tab opens, or after **START** on the timer or NEW STAGE window. After each **CONFIRM**, it opens again for the next range (the name of the next target, TARGET B for instance, turns white on black for one second to mark the change of target): type the ranges one after the other, in any order. **CANCEL** stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.
 - **CARD | TABLE** chooses between big cards and a range · come-up · drift table.
 - **CLEAR** (at the top) empties the targets for the next stage. Without the timer, it also opens the **NEW STAGE** window (format and engagement order, below).
 - **STAGES LIST** opens your saved stages; **SAVE STAGE** saves this one ([§ 9](#9-managing-stages)).
@@ -277,7 +282,7 @@ Targets are kept when the device is switched off.
 
 ### Stage format
 
-An NRL Hunter stage is shot as **1 TARGET · 4 POSITIONS**, **2 TARGETS · 2 POSITIONS** or **4 TARGETS · 1 POSITION** (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need **ENGAGEMENT RULES: ON** (SETUP → STAGE, the default).
+An NRL Hunter stage is shot as **1 TARGET · 4 POSITIONS**, **2 TARGETS · 2 POSITIONS** or **4 TARGETS · 1 POSITION** (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need **ENGAGEMENT RULES: ON** (SETUP → DISCIPLINE, the default).
 
 - **The number of targets** sets the number of slots: A to D, A and B, or A alone. The 4 slots stay in place, from the top; those outside the format (B to D, or C and D) are greyed out and do not respond, in the card and the table view.
 - **In 1 TARGET · 4 POSITIONS**, the range only changes by a few metres from one position to the next: one slot is enough. There is no order to pick (the order buttons are greyed out), and the keypad opens by itself.
@@ -336,11 +341,11 @@ On the left: the stage name (touch it to rename) and the list of targets. On the
 - the **range**: touch it to type it, or use −25, −5, +5, +25;
 - **STAGE CALL / TARGET WIND**: the switch picks the target's wind. **STAGE CALL**: it takes the general call. **TARGET WIND**: it keeps its own wind (starting from the general call). Below, the **EFFECTIVE WIND** box shows the wind used, like the wind call of the DOPE tab: the speed in big with its unit, and the small clock. Touch it to open the target wind window, like the WIND tab: touch the clock at the hour the wind comes from (or ◄ ►), set the speed with − +, then **CONFIRM** (or the ✕ cross at the top right, or the Back button). A change in the window switches the target to TARGET WIND; the cards then show its wind;
 - **ANGLE**: the shooting angle to the target, in degrees (−5, −1, +1, +5; positive uphill, negative downhill, up to ±45°). The range to enter is the rangefinder's, along the line of sight. The come-up is corrected; the angle is shown under ELEV on the cards. 0° = flat;
-- **DEL**, **▲ MOVE UP**, **▼ MOVE DOWN**: delete the target, move it up one place, move it down one place.
+- **DELETE**, **▲ MOVE UP**, **▼ MOVE DOWN**: delete the target, move it up one place, move it down one place.
 
 To add a target, touch **+ ADD TARGET**, the free line under the last target of the list.
 
-At the bottom: **NEW STAGE**, **DEL STAGE**, and **DONE** to go back.
+At the bottom: **NEW STAGE**, **DELETE STAGE**, and **DONE** to go back.
 
 ![PRS stage builder](manuel/31_prs_editeur.png)
 
@@ -361,7 +366,7 @@ Each discipline has its own stages: up to 6, of 4 targets in NRL Hunter and of 1
 
 ### Stage timer
 
-Turn it on in **SETUP → STAGE → STAGE TIMER**: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).
+Turn it on in **SETUP → DISCIPLINE → STAGE TIMER**: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).
 
 - Each time the **STAGE** tab opens, a window shows the stage name, the time in big (MIN : SEC) and **▶ START**. The cross at the top right closes it without starting the timer. The duration is changed in the settings. If the stage still holds ranges, the window does not open: the banner shows **START** (clear the ranges or save the stage to get it back).
 - Once started, the timer is shown in a banner **above the targets**, to the second. It keeps running if you change tab, and the window does not come back while it runs.
@@ -401,10 +406,10 @@ After **SAVE**, the confirmation window recalls what was saved: name, points, en
 | **EDIT** | Opens the stage builder |
 | **REMOVE** | Deletes the stage (with confirmation) |
 | **POINTS** | Changes the stage's points |
-| **+ NEW STAGE** | Creates an empty stage, numbered next |
+| **NEW STAGE** | Creates an empty stage, numbered next |
 | **CLEAR ALL** | Deletes every stage of the discipline (with confirmation) |
 
-The list is **empty at first**, and empty again after **CLEAR ALL** or deleting the last stage: it shows an empty box with "No saved stage", then says below that you can add your stages from the STAGE tab or with the **+ NEW STAGE** button. The STAGE tab stays usable: the ranges you type go into an unsaved working stage, which **SAVE STAGE** adds to the list (a new empty stage is then opened for what comes next).
+The list is **empty at first**, and empty again after **CLEAR ALL** or deleting the last stage: it shows an empty box with "No saved stage", then says below that you can add your stages from the STAGE tab or with the **NEW STAGE** button. The STAGE tab stays usable: the ranges you type go into an unsaved working stage, which **SAVE STAGE** adds to the list (a new empty stage is then opened for what comes next).
 
 In NRL Hunter, there is no OPEN or RENAME: touch a stage to make it active (▶), then **BACK** shows it in the STAGE tab; the name is changed in the builder (**EDIT**).
 
@@ -414,7 +419,33 @@ In NRL Hunter, there is no OPEN or RENAME: touch a stage to make it active (▶)
 
 ---
 
-## 10. Entering a value
+## 10. Mountain hunting (SHOT tab)
+
+Pick **SETUP → DISCIPLINE → HUNT**. The STAGE tab becomes **SHOT**: the range read on the rangefinder gives the come-up and the drift at once, in big.
+
+![SHOT tab](manuel/62_chasse_tir.png)
+
+**The shot**
+1. At the bottom of the screen, touch **ENTER RANGE** and type the rangefinder range. The button stays black and then shows "RANGE  420 m": touch it to correct.
+2. Set the shot **ANGLE** (on the right, above TEMPERATURE · AIR and ALTITUDE) with **−** and **+**, one degree at a time, or touch the angle to type it (negative downhill). If the rangefinder shows an already compensated range, leave the angle at 0°: the slope would be counted twice. In the mountains the angle changes the come-up a lot: a 400 m shot at −25° needs clearly less come-up than on the flat.
+3. Read the **COME-UP** and the **DRIFT**, with an arrow for the direction (▲ up, ◄ ► left, right). Under each value: its size at the shot range (cm, or inches in imperial units); in clicks mode, also the value in MIL or MOA. In the same card, under the line: the energy, the velocity and the time of flight at the game, and "TRANSONIC" if the bullet drops below the speed of sound.
+
+**Landmarks** (right column): while waiting, range up to 4 landmarks in advance (a rock, a forest edge, a gully), each with its angle. Their come-up and drift are always shown. When the game shows up near a landmark, touch its line: it goes big. Touching the line already picked, or an empty line, opens the range keypad. **CLEAR** (title bar) empties the shot and the landmarks.
+
+**Conditions**
+- **TEMPERATURE · AIR**: the current temperature (the same as in the WIND tab).
+- **ALTITUDE**: the altitude of the shot. The device derives the pressure from it (standard atmosphere): the thinner air at altitude reduces the come-up at long range. As long as no altitude is entered ("--"), the zero pressure (profile) is used. The altitude only applies in HUNT.
+- The wind is set in the **WIND** tab, as in the other disciplines.
+
+**Ethical range**: in **SETUP → DISCIPLINE**, pick the **MINIMUM ENERGY** you require on the game (in joules, or ft-lb with imperial units). The SHOT tab then shows, at the top, the **ETHICAL RANGE** of your load: the range where the energy drops below that threshold. A bar shows the shot range against that limit (◆ MAX), and a label says **ETHICAL SHOT**, or **TOO FAR** in black beyond. The right threshold depends on the game and the regulations: it is yours to set.
+
+![Hunting settings](manuel/63_chasse_reglages.png)
+
+The DOPE card stays available for the overview, and truing (§ 6) works as elsewhere.
+
+---
+
+## 11. Entering a value
 
 ### Keypad
 
@@ -438,7 +469,7 @@ Same idea for names: typing replaces the suggested name. Touch the text to place
 
 ---
 
-## 11. System: language, screen, touch, update
+## 12. System: language, screen, touch, update
 
 **SETUP → SYSTEM**.
 
@@ -503,14 +534,14 @@ In every case, the file is checked before installation. Only official D.O.P.E up
 
 ---
 
-## 12. Files and backup
+## 13. Files and backup
 
 Everything is saved automatically on the SD card (or in the internal memory if there is no card), in the `BALLISTIC` folder:
 
 | File | Content |
 |---|---|
 | `STATE.TXT` | Units, wind call, front light, active profile and stage, last screen, language |
-| `PROFILES.TXT` | Up to 8 gun profiles, with their trued come-ups |
+| `PROFILES.TXT` | Up to 8 gun profiles, with their trued velocity |
 | `STAGES.TXT` | The NRL Hunter and PRS stages |
 | `COMEUPS.TXT` | A printable come-up card for the active profile and wind |
 
@@ -518,7 +549,7 @@ These are text files (`key=value`): you can prepare or back up your profiles on 
 
 ---
 
-## 13. How reliable is the solver
+## 14. How reliable is the solver
 
 The D.O.P.E ballistic engine was developed for the device and runs on it directly. It relies on the reference methods of long-range shooting:
 

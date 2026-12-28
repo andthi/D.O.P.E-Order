@@ -92,10 +92,11 @@ h4{font-size:17px;margin:24px 0 6px}
 <a href="#7-stage-nrl-hunter"><b>7</b> Stage NRL Hunter</a>
 <a href="#8-stage-prs"><b>8</b> Stage PRS</a>
 <a href="#9-gerer-les-stages"><b>9</b> Gérer les stages</a>
-<a href="#10-saisir-une-valeur"><b>10</b> Saisir une valeur</a>
-<a href="#11-systeme-langue-ecran-tactile-mise-a-jour"><b>11</b> Système : langue, écran, tactile, mise à jour</a>
-<a href="#12-fichiers-et-sauvegarde"><b>12</b> Fichiers et sauvegarde</a>
-<a href="#13-fiabilite-du-calcul"><b>13</b> Fiabilité du calcul</a>
+<a href="#10-chasse-en-montagne-onglet-tir"><b>10</b> Chasse en montagne (onglet TIR)</a>
+<a href="#11-saisir-une-valeur"><b>11</b> Saisir une valeur</a>
+<a href="#12-systeme-langue-ecran-tactile-mise-a-jour"><b>12</b> Système : langue, écran, tactile, mise à jour</a>
+<a href="#13-fichiers-et-sauvegarde"><b>13</b> Fichiers et sauvegarde</a>
+<a href="#14-fiabilite-du-calcul"><b>14</b> Fiabilité du calcul</a>
   </div>
 </nav>
 
@@ -111,7 +112,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <h3 id="premier-demarrage">Premier démarrage</h3>
 <ol>
 <li><strong>Langue</strong> : choisissez <strong>FRANÇAIS</strong>, <strong>ENGLISH</strong> ou <strong>ITALIANO</strong>. Vous pourrez la changer plus tard dans RÉGLAGES → SYSTÈME.</li>
-<li><strong>Calibrage du tactile</strong> : touchez le centre de chacune des 9 croix, avec le bout du doigt (voir <a href="#calibrage-et-test-du-tactile">§ 11</a>). Si un appui est trop loin de sa croix, l'appareil vous demande de recommencer.</li>
+<li><strong>Calibrage du tactile</strong> : touchez le centre de chacune des 9 croix, avec le bout du doigt (voir <a href="#calibrage-et-test-du-tactile">§ 12</a>). Si un appui est trop loin de sa croix, l'appareil vous demande de recommencer.</li>
 <li>Vérifiez ensuite vos <strong>unités</strong> et votre <strong>profil d'arme</strong> (<a href="#3-preparer-son-arme">§ 3</a>).</li>
 </ol>
 <div class="shots one"><figure><img loading="lazy" alt="Choix de la langue" src="manuel/02_langue.png"><figcaption>Choix de la langue</figcaption></figure></div>
@@ -154,10 +155,11 @@ h4{font-size:17px;margin:24px 0 6px}
 </div></section>
 <section class="band"><div class="wrap"><h2 id="3-preparer-son-arme"><span class="n">3</span>Préparer son arme</h2>
 <h3 id="unites">Unités</h3>
-<p><strong>RÉGLAGES → UNITÉS</strong>. Les boutons <strong>TOUT IMPÉRIAL</strong> et <strong>TOUT MÉTRIQUE</strong> changent toutes les unités d'un coup. Vous pouvez ensuite ajuster chaque ligne :</p>
+<p><strong>RÉGLAGES → UNITÉS</strong> :</p>
 <ul>
 <li>distance : yards ou mètres ;</li>
 <li>angle : MOA ou MRAD ;</li>
+<li>unité des corrections : clics ou l'unité d'angle (valeur du clic dans RÉGLAGES → ARME) ;</li>
 <li>vitesse du vent : mph, ft/s, km/h ou m/s ;</li>
 <li>vitesse de l'ogive : fps ou m/s ;</li>
 <li>hauteur de lunette, température, pression : in / °F / inHg ou cm / °C / hPa ;</li>
@@ -169,7 +171,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="scroll"><table>
 <thead><tr><th>Bouton</th><th>Action</th></tr></thead>
 <tbody>
-<tr><td><strong>+ NOUVEAU PROFIL</strong></td><td>Crée un profil : copie du profil sélectionné, ou une des 8 munitions d'usine (voir plus bas)</td></tr>
+<tr><td><strong>NOUVEAU PROFIL</strong></td><td>Crée un profil : copie du profil sélectionné, ou une des 8 munitions d'usine (voir plus bas)</td></tr>
 <tr><td><strong>MODIFIER</strong></td><td>Ouvre l'éditeur du profil</td></tr>
 <tr><td><strong>ACTIF</strong></td><td>Rend ce profil actif</td></tr>
 <tr><td><strong>COURBE</strong></td><td>Affiche la trajectoire</td></tr>
@@ -177,7 +179,7 @@ h4{font-size:17px;margin:24px 0 6px}
 </tbody></table></div>
 <div class="shots one"><figure><img loading="lazy" alt="Réglages, arme" src="manuel/13_reglages_arme.png"><figcaption>Réglages, arme</figcaption></figure></div>
 <h4 id="munitions-dusine">Munitions d'usine</h4>
-<p><strong>+ NOUVEAU PROFIL</strong> ouvre une fenêtre : <strong>COPIE</strong> (en noir) duplique le profil sélectionné ; les 8 autres cases créent un profil prérempli à partir des données publiées par le fabricant. La croix ferme sans rien créer.</p>
+<p><strong>NOUVEAU PROFIL</strong> ouvre une fenêtre : <strong>COPIE</strong> (en noir) duplique le profil sélectionné ; les 8 autres cases créent un profil prérempli à partir des données publiées par le fabricant. La croix ferme sans rien créer.</p>
 <div class="scroll"><table>
 <thead><tr><th>Profil</th><th>Munition</th><th>BC</th><th>V0</th><th>Rayure</th><th>Zéro</th></tr></thead>
 <tbody>
@@ -199,25 +201,27 @@ h4{font-size:17px;margin:24px 0 6px}
 <tbody>
 <tr><td>Nom</td><td>Le nom du profil</td></tr>
 <tr><td>Modèle de traînée, coef. balistique</td><td>G1 ou G7, et le BC publié par le fabricant</td></tr>
-<tr><td>Vitesse initiale</td><td>Mesurée au chrono si possible</td></tr>
+<tr><td>Vitesse initiale</td><td>Mesurée au chrono si possible. Saisir une nouvelle vitesse efface la vitesse calée.</td></tr>
+<tr><td>Vitesse calée</td><td>Celle trouvée par le calage (voir <a href="#6-caler-les-hausses">§ 6</a>), utilisée à la place de la vitesse initiale. Touchez pour l'effacer et revenir à la vitesse initiale. « aucune » si le profil n'est pas calé.</td></tr>
 <tr><td>Poids, diamètre, longueur de l'ogive, pas de rayure</td><td>Pour la dérive gyroscopique et la stabilité (D = rayure à droite, G = à gauche). Pour un pas à gauche, tapez le pas précédé de « - » : le pavé affiche D ou G selon ce qui est tapé.</td></tr>
 <tr><td>Hauteur lunette, distance zéro, décalage zéro</td><td>Votre réglage de zéro</td></tr>
 <tr><td>Temp. du zéro, pression stat., humidité</td><td>Les conditions du jour du zéro</td></tr>
 <tr><td>Sensib. poudre</td><td>Variation de vitesse avec la température (fps/°F ou m/s/°C), si vous la connaissez</td></tr>
-<tr><td>Hausses calées</td><td>Le nombre de distances calées (voir <a href="#6-caler-les-hausses">§ 6</a>)</td></tr>
+<tr><td>Valeur du clic</td><td>Le clic de votre tourelle (toucher pour changer)</td></tr>
+<tr><td>Hausses calées</td><td>Anciens calages distance par distance (versions précédentes) : toujours appliqués. Touchez pour les effacer.</td></tr>
 </tbody></table></div>
 <div class="shots one"><figure><img loading="lazy" alt="Éditeur de profil" src="manuel/16_profil.png"><figcaption>Éditeur de profil</figcaption></figure></div>
-<p><strong>Bandes BC</strong> : certains fabricants publient plusieurs BC selon la vitesse. Touchez <strong>COEF. BALISTIQUE</strong> : la fenêtre <strong>BANDES BC</strong> accepte jusqu'à 5 BC, chacun avec son seuil de vitesse. Le calcul change de BC à mesure que l'ogive ralentit. <strong>+ AJOUTER BANDE</strong> ajoute un BC, <strong>SUPPR. DERNIÈRE</strong> retire le dernier.</p>
+<p><strong>Bandes BC</strong> : certains fabricants publient plusieurs BC selon la vitesse. Touchez <strong>COEF. BALISTIQUE</strong> : la fenêtre <strong>BANDES BC</strong> accepte jusqu'à 5 BC, chacun avec son seuil de vitesse. Le calcul change de BC à mesure que l'ogive ralentit. <strong>AJOUTER BANDE</strong> ajoute un BC, <strong>SUPPR. DERNIÈRE</strong> retire le dernier.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Bandes BC" src="manuel/19_bandes_bc.png"><figcaption>Bandes BC</figcaption></figure></div>
 <h3 id="courbe-de-trajectoire">Courbe de trajectoire</h3>
 <p><strong>COURBE</strong> (dans ARME ou dans l'éditeur) trace la chute (trait plein) et la dérive (pointillés) du profil, avec la ligne de visée, le zéro et vos cibles. Touchez la courbe ou utilisez ◄ ► pour déplacer le curseur. En haut, la lecture donne la distance, la chute, la hausse et la vitesse. Pratique pour vérifier un profil juste après l'avoir saisi.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Courbe de trajectoire" src="manuel/14_courbe.png"><figcaption>Courbe de trajectoire</figcaption></figure></div>
 <h3 id="stage">Stage</h3>
-<p><strong>RÉGLAGES → STAGE</strong> : la discipline, puis les réglages de ses stages.</p>
+<p><strong>RÉGLAGES → DISCIPLINE</strong> : la discipline, puis les réglages de ses stages.</p>
 <div class="scroll"><table>
 <thead><tr><th>Réglage</th><th>Effet</th></tr></thead>
 <tbody>
-<tr><td><strong>Discipline</strong></td><td><strong>NRL HUNTER</strong> (cibles A à D), <strong>PRS</strong> (stages jusqu'à 10 cibles) ou <strong>STAND</strong> (séance d'entraînement au stand). Elle change le contenu de l'onglet STAGE et l'effet d'un toucher sur la carte DOPE. En <strong>STAND</strong> : pas d'onglet STAGE (DOPE · VENT · RÉGLAGES), pas de chrono, et toucher une ligne de la carte DOPE ouvre toujours le calage (l'en-tête affiche TAP : CALAGE, sans EFFACER). Les stages NRL et PRS restent enregistrés.</td></tr>
+<tr><td><strong>Discipline</strong></td><td><strong>NRL HUNTER</strong> (cibles A à D), <strong>PRS</strong> (stages jusqu'à 10 cibles), <strong>STAND</strong> (séance d'entraînement au stand) ou <strong>CHASSE</strong> (chasse en montagne : onglet <strong>TIR</strong>, voir <a href="#10-chasse-en-montagne-onglet-tir">§ 10</a>). Elle change le contenu de l'onglet STAGE et l'effet d'un toucher sur la carte DOPE. En <strong>STAND</strong> : pas d'onglet STAGE (DOPE · VENT · RÉGLAGES), pas de chrono, et toucher une ligne de la carte DOPE ouvre toujours le calage (l'en-tête affiche TAP : CALAGE, sans EFFACER). En <strong>CHASSE</strong>, comme en STAND : pas de chrono, et toucher une ligne de la carte DOPE ouvre le calage. Les stages NRL et PRS restent enregistrés.</td></tr>
 <tr><td><strong>Chrono stage</strong></td><td>Selon la discipline : en <strong>NRL HUNTER</strong>, <strong>NON</strong>, <strong>4:00</strong> ou <strong>6:00</strong> ; en <strong>PRS</strong>, <strong>NON</strong> ou <strong>2:00</strong> ; en <strong>STAND</strong>, pas de chrono. L'onglet n'affiche que les réglages de la discipline choisie : en <strong>PRS</strong>, le chrono seul ; en <strong>STAND</strong>, aucun réglage. Chaque discipline garde son propre réglage. Un compte à rebours dans les onglets STAGE et DOPE (voir <em>Chrono de stage</em>)</td></tr>
 <tr><td><strong>Règles d'engagement</strong></td><td>NRL HUNTER uniquement. <strong>OUI</strong> (par défaut) : le format du stage et l'ordre de tir se choisissent avant le stage, sur la fenêtre du chrono ou NOUVEAU STAGE, et le bandeau les rappelle (<a href="#format-du-stage">§ 7</a>). <strong>NON</strong> : ni format ni ordre, pas de fenêtre NOUVEAU STAGE ni de bandeau ; les 4 cases A à D se remplissent comme vous voulez, sans tri, et la fenêtre du chrono n'affiche que le temps.</td></tr>
 <tr><td><strong>Saisie des distances</strong></td><td>NRL HUNTER uniquement. <strong>ASSISTÉE</strong> (par défaut) : le pavé de saisie s'ouvre seul et s'enchaîne quand la case n'a pas d'importance (ordre PROCHE / LOIN, ou 1 cible). <strong>MANUELLE</strong> : il ne s'ouvre jamais seul, touchez la case à remplir ; le tri PROCHE / LOIN reste actif. Grisé avec RÈGLES D'ENGAGEMENT : NON, car sans ordre le pavé ne s'enchaîne pas.</td></tr>
@@ -281,21 +285,25 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="shots one"><figure><img loading="lazy" alt="Vue TABLE" src="manuel/23_dope_tableau.png"><figcaption>Vue TABLE</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="6-caler-les-hausses"><span class="n">6</span>Caler les hausses</h2>
-<p>Quand une hausse réelle diffère du calcul, enregistrez-la : c'est le <strong>calage</strong>.</p>
+<p>Quand le tir ne touche pas là où le calcul l'annonce, dites à l'appareil où il a touché : c'est le <strong>calage</strong>. Il ajuste la <strong>vitesse</strong> du profil pour que le calcul tombe sur votre impact, et <strong>toutes les distances suivent</strong>.</p>
 <ol>
-<li>Sur la carte DOPE, touchez <strong>TAP : NRL</strong> pour passer en <strong>TAP : CALAGE</strong>.</li>
-<li>Touchez la ligne de la distance concernée.</li>
-<li>Saisissez la hausse qui a touché (−1.0, −0.1, +0.1, +1.0, ou touchez la valeur pour la taper). Le calcul d'origine reste affiché en haut à droite.</li>
-<li><strong>ENREGISTRER</strong>. <strong>EFFACER</strong> supprime le calage de cette distance.</li>
+<li>Sur la carte DOPE, faites un <strong>appui long</strong> (0,7 s) sur la ligne de la distance tirée. Un toucher simple marche aussi en <strong>TAP : CALAGE</strong> et en STAND.</li>
+<li>Indiquez où était l'impact par rapport au point visé : <strong>BAS 1.0</strong>, <strong>BAS 0.1</strong>, <strong>HAUT 0.1</strong>, <strong>HAUT 1.0</strong> (en MIL ou MOA). La hausse qui aurait touché s'affiche dessous, le calcul d'origine en haut à droite.</li>
+<li><strong>ENREGISTRER</strong>. Un message donne la nouvelle vitesse, par exemple « Vitesse calée : 2710 → 2649 fps ».</li>
 </ol>
 <div class="shots one"><figure><img loading="lazy" alt="Calage" src="manuel/04_calage.png"><figcaption>Calage</figcaption></figure></div>
-<p>Jusqu'à 12 distances calées par profil. Les distances entre deux calages sont interpolées. Repassez en <strong>TAP : NRL</strong> (ou <strong>TAP : STAGE</strong>) pour choisir à nouveau des cibles.</p>
+<ul>
+<li><strong>Un tir lointain suffit</strong>, de préférence là où l'ogive a déjà bien ralenti (600 m et plus). À courte distance, la vitesse change trop peu la hausse : l'appareil demande de caler plus loin.</li>
+<li><strong>Recalez quand vous voulez</strong> : un nouveau calage part de la vitesse calée.</li>
+<li>La vitesse calée apparaît dans le profil (<strong>VITESSE CALÉE</strong>). Touchez-la pour revenir à la vitesse mesurée. Une nouvelle vitesse saisie au chrono ou par le test de charge efface aussi la vitesse calée.</li>
+<li>Réglez d'abord la vitesse au chrono, la hauteur de lunette et le zéro : le calage corrige ce qui reste.</li>
+</ul>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="7-stage-nrl-hunter"><span class="n">7</span>Stage NRL Hunter</h2>
 <p>Discipline <strong>NRL HUNTER</strong>, <strong>onglet STAGE</strong> : les cibles A à D occupent tout l'écran (4, 2 ou 1 selon le format du stage, ci-dessous).</p>
 <ul>
 <li>Touchez une cible pour <strong>taper la distance exacte</strong> lue au télémètre. <strong>CLR</strong> puis <strong>VALIDER</strong> vide la cible.</li>
-<li>Avec l'ordre <strong>PROCHE → LOIN</strong> ou <strong>LOIN → PROCHE</strong>, ou en format <strong>1 CIBLE</strong>, le pavé de saisie s'ouvre directement (saisie <strong>ASSISTÉE</strong>, réglage par défaut dans RÉGLAGES → STAGE) : en ouvrant l'onglet <strong>STAGE</strong>, ou après <strong>DÉMARRER</strong> dans la fenêtre du chrono ou NOUVEAU STAGE. Après chaque <strong>VALIDER</strong>, il se rouvre pour la distance suivante (le nom de la cible suivante, CIBLE B par exemple, passe en blanc sur noir pendant une seconde pour signaler le changement de cible) : tapez les distances d'affilée, dans n'importe quel ordre. <strong>ANNULER</strong> arrête. Rien ne s'ouvre quand toutes les cibles du format sont remplies. Avec GAUCHE / DROITE ou sans ordre, touchez la case à remplir.</li>
+<li>Avec l'ordre <strong>PROCHE → LOIN</strong> ou <strong>LOIN → PROCHE</strong>, ou en format <strong>1 CIBLE</strong>, le pavé de saisie s'ouvre directement (saisie <strong>ASSISTÉE</strong>, réglage par défaut dans RÉGLAGES → DISCIPLINE) : en ouvrant l'onglet <strong>STAGE</strong>, ou après <strong>DÉMARRER</strong> dans la fenêtre du chrono ou NOUVEAU STAGE. Après chaque <strong>VALIDER</strong>, il se rouvre pour la distance suivante (le nom de la cible suivante, CIBLE B par exemple, passe en blanc sur noir pendant une seconde pour signaler le changement de cible) : tapez les distances d'affilée, dans n'importe quel ordre. <strong>ANNULER</strong> arrête. Rien ne s'ouvre quand toutes les cibles du format sont remplies. Avec GAUCHE / DROITE ou sans ordre, touchez la case à remplir.</li>
 <li><strong>CARTE | TABLE</strong> choisit entre grandes cartes et tableau distance · hausse · dérive.</li>
 <li><strong>EFFACER</strong> (en haut) vide les cibles pour le stage suivant. Sans chrono, il ouvre aussi la fenêtre <strong>NOUVEAU STAGE</strong> (format et ordre d'engagement, ci-dessous).</li>
 <li><strong>LISTE STAGES</strong> ouvre vos stages enregistrés ; <strong>ENREGISTRER STAGE</strong> enregistre celui-ci (<a href="#9-gerer-les-stages">§ 9</a>).</li>
@@ -304,7 +312,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="shots one"><figure><img loading="lazy" alt="Saisie d&#x27;une distance" src="manuel/08_nrl_saisie_distance.png"><figcaption>Saisie d'une distance</figcaption></figure></div>
 <p>Les cibles sont conservées quand l'appareil est éteint.</p>
 <h3 id="format-du-stage">Format du stage</h3>
-<p>Un stage NRL Hunter se tire en <strong>1 CIBLE · 4 POSITIONS</strong>, <strong>2 CIBLES · 2 POSITIONS</strong> ou <strong>4 CIBLES · 1 POSITION</strong> (par défaut). Le format se choisit au même endroit que l'ordre d'engagement (ci-dessous), avant le stage, et il est gardé avec lui. Format et ordre demandent <strong>RÈGLES D'ENGAGEMENT : OUI</strong> (RÉGLAGES → STAGE, par défaut).</p>
+<p>Un stage NRL Hunter se tire en <strong>1 CIBLE · 4 POSITIONS</strong>, <strong>2 CIBLES · 2 POSITIONS</strong> ou <strong>4 CIBLES · 1 POSITION</strong> (par défaut). Le format se choisit au même endroit que l'ordre d'engagement (ci-dessous), avant le stage, et il est gardé avec lui. Format et ordre demandent <strong>RÈGLES D'ENGAGEMENT : OUI</strong> (RÉGLAGES → DISCIPLINE, par défaut).</p>
 <ul>
 <li><strong>Le nombre de cibles</strong> fixe le nombre de cases : A à D, A et B, ou A seule. Les 4 cases restent à leur place, en haut ; celles hors du format (B à D, ou C et D) sont grisées et ne réagissent pas, en carte comme en tableau.</li>
 <li><strong>En 1 CIBLE · 4 POSITIONS</strong>, la distance ne change que de quelques mètres d'une position à l'autre : une seule case suffit. Il n'y a pas d'ordre à choisir (les boutons d'ordre sont grisés), et le pavé de saisie s'ouvre directement.</li>
@@ -343,10 +351,10 @@ h4{font-size:17px;margin:24px 0 6px}
 <li>la <strong>distance</strong> : touchez-la pour la taper, ou utilisez −25, −5, +5, +25 ;</li>
 <li><strong>VENT DU STAGE / VENT DE LA CIBLE</strong> : l'interrupteur choisit le vent de la cible. <strong>VENT DU STAGE</strong> : elle prend l'appel général. <strong>VENT DE LA CIBLE</strong> : elle garde son vent propre (il part de l'appel général). Dessous, le cadre <strong>VENT EFFECTIF</strong> montre le vent utilisé, comme le vent retenu de l'onglet DOPE : la vitesse en grand avec son unité, et la petite horloge. Touchez-le pour ouvrir la fenêtre de vent de la cible, comme l'onglet VENT : touchez l'horloge à l'heure d'où vient le vent (ou ◄ ►), réglez la vitesse avec − +, puis <strong>VALIDER</strong> (ou la croix ✕ en haut à droite, ou la touche Retour). Un réglage dans la fenêtre passe la cible en VENT DE LA CIBLE ; sur les cartes, elle affiche alors son vent ;</li>
 <li><strong>ANGLE</strong> : l'angle de tir vers la cible, en degrés (−5, −1, +1, +5 ; positif en montée, négatif en descente, jusqu'à ±45°). La distance à saisir est celle du télémètre, le long de la ligne de visée. La hausse est corrigée ; l'angle s'affiche sous HAUSSE sur les cartes. 0° = tir à plat ;</li>
-<li><strong>SUPPR.</strong>, <strong>▲ MONTER</strong>, <strong>▼ DESCENDRE</strong> : supprimer la cible, la remonter d'un rang, la descendre d'un rang.</li>
+<li><strong>SUPPRIMER</strong>, <strong>▲ MONTER</strong>, <strong>▼ DESCENDRE</strong> : supprimer la cible, la remonter d'un rang, la descendre d'un rang.</li>
 </ul>
-<p>Pour ajouter une cible, touchez <strong>+ AJOUTER UNE CIBLE</strong>, la ligne libre sous la dernière cible de la liste.</p>
-<p>En bas : <strong>NOUVEAU STAGE</strong>, <strong>SUPPR. STAGE</strong>, et <strong>TERMINÉ</strong> pour revenir.</p>
+<p>Pour ajouter une cible, touchez <strong>AJOUTER UNE CIBLE</strong>, la ligne libre sous la dernière cible de la liste.</p>
+<p>En bas : <strong>NOUVEAU STAGE</strong>, <strong>SUPPRIMER STAGE</strong>, et <strong>TERMINÉ</strong> pour revenir.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Éditeur de stage PRS" src="manuel/31_prs_editeur.png"><figcaption>Éditeur de stage PRS</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Saisie du vent d&#x27;une cible" src="manuel/32_prs_vent_cible.png"><figcaption>Saisie du vent d'une cible</figcaption></figure></div>
 <p>En NRL Hunter, le même éditeur gère les cibles A à D (selon le format), sans vent ni angle par cible (toutes prennent le vent retenu, à plat). La lettre suit la position de la cible ; <strong>NOM</strong> lui ajoute votre nom (« GONG », jusqu'à 23 caractères ; un nom trop long est coupé à l'écran, avant la distance) : l'écran NRL affiche alors « A · GONG » sur la carte, ou le nom sous la lettre dans la vue table. À la place du vent et de l'angle :</p>
@@ -359,7 +367,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <section class="band"><div class="wrap"><h2 id="9-gerer-les-stages"><span class="n">9</span>Gérer les stages</h2>
 <p>Chaque discipline a ses propres stages : jusqu'à 6, de 4 cibles en NRL Hunter et de 10 en PRS.</p>
 <h3 id="chrono-de-stage">Chrono de stage</h3>
-<p>Activez-le dans <strong>RÉGLAGES → STAGE → CHRONO STAGE</strong> : 4:00 ou 6:00 en NRL Hunter, 2:00 en PRS (pas de chrono en STAND).</p>
+<p>Activez-le dans <strong>RÉGLAGES → DISCIPLINE → CHRONO STAGE</strong> : 4:00 ou 6:00 en NRL Hunter, 2:00 en PRS (pas de chrono en STAND).</p>
 <ul>
 <li>À chaque ouverture de l'onglet <strong>STAGE</strong>, une fenêtre affiche le nom du stage, le temps en grand (MIN : SEC) et <strong>▶ DÉMARRER</strong>. La croix en haut à droite la referme sans lancer le chrono. La durée se change dans les réglages. Si le stage contient encore des distances, la fenêtre ne s'ouvre pas : le bandeau affiche <strong>DÉMARRER</strong> (effacez les distances ou enregistrez le stage pour la retrouver).</li>
 <li>Une fois démarré, le chrono s'affiche dans un bandeau <strong>au-dessus des cibles</strong>, à la seconde près. Il continue de tourner si vous changez d'onglet, et la fenêtre ne réapparaît pas tant qu'il tourne.</li>
@@ -392,14 +400,29 @@ h4{font-size:17px;margin:24px 0 6px}
 <tr><td><strong>MODIFIER</strong></td><td>Ouvre l'éditeur de stage</td></tr>
 <tr><td><strong>SUPPRIMER</strong></td><td>Supprime le stage (avec confirmation)</td></tr>
 <tr><td><strong>POINTS</strong></td><td>Modifie les points du stage</td></tr>
-<tr><td><strong>+ NOUVEAU STAGE</strong></td><td>Crée un stage vide, numéroté à la suite</td></tr>
+<tr><td><strong>NOUVEAU STAGE</strong></td><td>Crée un stage vide, numéroté à la suite</td></tr>
 <tr><td><strong>TOUT EFFACER</strong></td><td>Supprime tous les stages de la discipline (avec confirmation)</td></tr>
 </tbody></table></div>
-<p>La liste est <strong>vide au départ</strong>, et de nouveau vide après <strong>TOUT EFFACER</strong> ou la suppression du dernier stage : elle affiche une boîte vide avec « Aucun stage enregistré », puis indique dessous que vous pouvez ajouter vos stages à partir de l'onglet STAGE ou à partir du bouton <strong>+ NOUVEAU STAGE</strong>. L'onglet STAGE reste utilisable : les distances tapées vont dans un stage de travail non enregistré, que <strong>ENREGISTRER STAGE</strong> ajoute à la liste (un nouveau stage vide est alors ouvert pour la suite).</p>
+<p>La liste est <strong>vide au départ</strong>, et de nouveau vide après <strong>TOUT EFFACER</strong> ou la suppression du dernier stage : elle affiche une boîte vide avec « Aucun stage enregistré », puis indique dessous que vous pouvez ajouter vos stages à partir de l'onglet STAGE ou à partir du bouton <strong>NOUVEAU STAGE</strong>. L'onglet STAGE reste utilisable : les distances tapées vont dans un stage de travail non enregistré, que <strong>ENREGISTRER STAGE</strong> ajoute à la liste (un nouveau stage vide est alors ouvert pour la suite).</p>
 <p>En NRL Hunter, il n'y a ni OUVRIR ni RENOMMER : touchez un stage pour le rendre actif (▶), puis <strong>RETOUR</strong> l'affiche dans l'onglet STAGE ; le nom se change dans l'éditeur (<strong>MODIFIER</strong>).</p>
 <div class="shots"><figure><img loading="lazy" alt="Stages NRL" src="manuel/09_nrl_liste_stages.png"><figcaption>Stages NRL Hunter</figcaption></figure><figure><img loading="lazy" alt="Stages PRS" src="manuel/30_prs_liste_stages.png"><figcaption>Stages PRS</figcaption></figure></div>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="10-saisir-une-valeur"><span class="n">10</span>Saisir une valeur</h2>
+<section class="band"><div class="wrap"><h2 id="10-chasse-en-montagne-onglet-tir"><span class="n">10</span>Chasse en montagne (onglet TIR)</h2>
+<p>Choisissez <strong>RÉGLAGES → DISCIPLINE → CHASSE</strong>. L'onglet STAGE devient <strong>TIR</strong> : la distance lue au télémètre donne aussitôt la hausse et la dérive, en grand.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Onglet TIR" src="manuel/62_chasse_tir.png"><figcaption>Onglet TIR</figcaption></figure></div>
+<p><strong>Le tir</strong> 1. En bas de l'écran, touchez <strong>SAISIR DISTANCE</strong> et tapez la distance du télémètre. Le bouton reste noir et affiche ensuite « DISTANCE  420 m » : touchez-le pour corriger. 2. Réglez l'<strong>ANGLE</strong> de tir (à droite, au-dessus de TEMPÉRATURE · AIR et ALTITUDE) avec <strong>−</strong> et <strong>+</strong>, degré par degré, ou touchez l'angle pour le taper (négatif en descente). Si le télémètre affiche une distance déjà compensée, laissez l'angle à 0° : la pente serait comptée deux fois. En montagne, l'angle change beaucoup la hausse : un tir à 400 m à −25° demande nettement moins de hausse qu'à plat. 3. Lisez la <strong>HAUSSE</strong> et la <strong>DÉRIVE</strong>, avec une flèche qui indique le sens (▲ monter, ◄ ► gauche, droite). Sous chaque valeur : sa taille à la distance du tir (cm, ou pouces en unités impériales) ; en mode clics, aussi la valeur en MIL ou MOA. Dans la même carte, sous le trait : l'énergie, la vitesse et le temps de vol au gibier, et « TRANSSONIQUE » si l'ogive passe sous la vitesse du son.</p>
+<p><strong>Les repères</strong> (colonne de droite) : à l'affût, mesurez à l'avance jusqu'à 4 repères (un rocher, une lisière, un couloir), chacun avec son angle. Leur hausse et leur dérive sont affichées en permanence. Quand le gibier apparaît près d'un repère, touchez sa ligne : il passe en grand. Toucher la ligne déjà choisie, ou une ligne vide, ouvre le pavé de distance. <strong>EFFACER</strong> (barre de titre) vide le tir et les repères.</p>
+<p><strong>Les conditions</strong></p>
+<ul>
+<li><strong>TEMPÉRATURE · AIR</strong> : la température du moment (la même que dans l'onglet VENT).</li>
+<li><strong>ALTITUDE</strong> : l'altitude du tir. L'appareil en déduit la pression (atmosphère standard) : l'air plus léger en altitude réduit la hausse aux longues distances. Tant qu'aucune altitude n'est saisie (« -- »), c'est la pression du zéro (profil) qui sert. L'altitude ne s'applique qu'en CHASSE.</li>
+<li>Le vent se règle dans l'onglet <strong>VENT</strong>, comme dans les autres disciplines.</li>
+</ul>
+<p><strong>Portée éthique</strong> : dans <strong>RÉGLAGES → DISCIPLINE</strong>, choisissez l'<strong>ÉNERGIE MINIMALE</strong> que vous exigez sur le gibier (en joules, ou en ft-lb avec les unités impériales). L'onglet TIR affiche alors, en haut, la <strong>PORTÉE ÉTHIQUE</strong> de votre munition : la distance où l'énergie passe sous ce seuil. Une barre montre la distance du tir par rapport à cette limite (◆ MAX), et une étiquette indique <strong>TIR ÉTHIQUE</strong>, ou <strong>TROP LOIN</strong> en noir au-delà. Le seuil à retenir dépend du gibier et de la réglementation : c'est à vous de le fixer.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Réglages de la chasse" src="manuel/63_chasse_reglages.png"><figcaption>Réglages de la chasse</figcaption></figure></div>
+<p>La carte DOPE reste disponible pour la vue d'ensemble, et le calage (§ 6) fonctionne comme ailleurs.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="11-saisir-une-valeur"><span class="n">11</span>Saisir une valeur</h2>
 <h3 id="pave-numerique">Pavé numérique</h3>
 <p>Le pavé occupe tout l'écran : chiffres à gauche (disposés comme sur un téléphone), actions dans la colonne de droite avec un grand bouton <strong>VALIDER</strong> en bas. La valeur actuelle s'affiche <strong>en surbrillance</strong> :</p>
 <ul>
@@ -414,7 +437,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>Même principe pour les noms : taper remplace le nom proposé. Touchez le texte pour placer un <strong>curseur</strong> à l'endroit voulu : les touches insèrent là, la touche d'effacement (⌫) efface le caractère avant le curseur. Le clavier est disposé comme celui d'un téléphone : AZERTY en français, QWERTY en anglais et en italien, chiffres sur la première rangée. La flèche <strong>Maj</strong> (en bas à gauche) passe des majuscules aux minuscules ; la dernière rangée donne <strong>ANNULER</strong>, le tiret, la barre oblique, l'espace, le point et <strong>VALIDER</strong>.</p>
 <div class="shots"><figure><img loading="lazy" alt="Pavé numérique" src="manuel/17_pave_numerique.png"><figcaption>Pavé numérique</figcaption></figure><figure><img loading="lazy" alt="Clavier" src="manuel/18_clavier.png"><figcaption>Clavier</figcaption></figure></div>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="11-systeme-langue-ecran-tactile-mise-a-jour"><span class="n">11</span>Système : langue, écran, tactile, mise à jour</h2>
+<section class="band"><div class="wrap"><h2 id="12-systeme-langue-ecran-tactile-mise-a-jour"><span class="n">12</span>Système : langue, écran, tactile, mise à jour</h2>
 <p><strong>RÉGLAGES → SYSTÈME</strong>.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Réglages, système" src="manuel/21_reglages_systeme.png"><figcaption>Réglages, système</figcaption></figure></div>
 <h3 id="langue">Langue</h3>
@@ -451,19 +474,19 @@ h4{font-size:17px;margin:24px 0 6px}
 <h3 id="reinitialiser">Réinitialiser</h3>
 <p><strong>RÉINITIALISER</strong> (en haut à droite) efface les profils et les stages et remet les réglages d'usine, après confirmation. La langue est conservée.</p>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="12-fichiers-et-sauvegarde"><span class="n">12</span>Fichiers et sauvegarde</h2>
+<section class="band"><div class="wrap"><h2 id="13-fichiers-et-sauvegarde"><span class="n">13</span>Fichiers et sauvegarde</h2>
 <p>Tout est enregistré automatiquement sur la carte SD (ou dans la mémoire interne s'il n'y a pas de carte), dans le dossier <code>BALLISTIC</code> :</p>
 <div class="scroll"><table>
 <thead><tr><th>Fichier</th><th>Contenu</th></tr></thead>
 <tbody>
 <tr><td><code>STATE.TXT</code></td><td>Unités, appel de vent, éclairage, profil et stage actifs, dernier écran, langue</td></tr>
-<tr><td><code>PROFILES.TXT</code></td><td>Jusqu'à 8 profils d'arme, avec leurs hausses calées</td></tr>
+<tr><td><code>PROFILES.TXT</code></td><td>Jusqu'à 8 profils d'arme, avec leur vitesse calée</td></tr>
 <tr><td><code>STAGES.TXT</code></td><td>Les stages NRL Hunter et PRS</td></tr>
 <tr><td><code>COMEUPS.TXT</code></td><td>Une carte de hausses imprimable pour le profil et le vent actifs</td></tr>
 </tbody></table></div>
 <p>Ce sont des fichiers texte (<code>clé=valeur</code>) : vous pouvez préparer ou sauvegarder vos profils depuis un ordinateur.</p>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="13-fiabilite-du-calcul"><span class="n">13</span>Fiabilité du calcul</h2>
+<section class="band"><div class="wrap"><h2 id="14-fiabilite-du-calcul"><span class="n">14</span>Fiabilité du calcul</h2>
 <p>Le moteur balistique de D.O.P.E a été développé pour l'appareil et tourne directement dessus. Il repose sur les méthodes de référence du tir longue distance :</p>
 <div class="scroll"><table>
 <thead><tr><th>Calcul</th><th>Méthode</th></tr></thead>

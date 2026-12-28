@@ -1,9 +1,9 @@
 {
  "board": "x4pro",
- "version": "1.1.24",
- "size": 1851472,
- "sha256": "6d66aff31aac25d386b682dcf7002960480ce68b918c24fbf22e69b422ab6083",
- "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.1.24.bin",
- "notes_fr": "Version italienne, mises \u00e0 jour chiffr\u00e9es, R\u00c9GLAGES \u2192 STAGE n'affiche que la discipline choisie, nom de la cible suivante en noir dans le pav\u00e9.",
- "notes_en": "Italian version, encrypted updates, SETUP \u2192 STAGE shows only the chosen discipline, next target name in black on the keypad."
+ "version": "1.2.4",
+ "size": 1893568,
+ "sha256": "789a2b55b06742949f51ee5cec855dcec437f0032b5c67366099f70252982e20",
+ "url": "https://andthi.github.io/D.O.P.E-Order/firmware/dope_x4pro_1.2.4.bin",
+ "notes_fr": "Calage de la vitesse (appui long), discipline CHASSE (onglet TIR, port\u00e9e \u00e9thique), corrections en clics, test de charge revu, \u00e9crans harmonis\u00e9s.",
+ "notes_en": "Velocity truing (long press), HUNT discipline (SHOT tab, ethical range), corrections in clicks, reworked load test, consistent screens."
 }

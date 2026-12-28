@@ -92,10 +92,11 @@ h4{font-size:17px;margin:24px 0 6px}
 <a href="#7-nrl-hunter-stage"><b>7</b> NRL Hunter stage</a>
 <a href="#8-prs-stage"><b>8</b> PRS stage</a>
 <a href="#9-managing-stages"><b>9</b> Managing stages</a>
-<a href="#10-entering-a-value"><b>10</b> Entering a value</a>
-<a href="#11-system-language-screen-touch-update"><b>11</b> System: language, screen, touch, update</a>
-<a href="#12-files-and-backup"><b>12</b> Files and backup</a>
-<a href="#13-how-reliable-is-the-solver"><b>13</b> How reliable is the solver</a>
+<a href="#10-mountain-hunting-shot-tab"><b>10</b> Mountain hunting (SHOT tab)</a>
+<a href="#11-entering-a-value"><b>11</b> Entering a value</a>
+<a href="#12-system-language-screen-touch-update"><b>12</b> System: language, screen, touch, update</a>
+<a href="#13-files-and-backup"><b>13</b> Files and backup</a>
+<a href="#14-how-reliable-is-the-solver"><b>14</b> How reliable is the solver</a>
   </div>
 </nav>
 
@@ -111,7 +112,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <h3 id="first-start">First start</h3>
 <ol>
 <li><strong>Language</strong>: choose <strong>ENGLISH</strong>, <strong>FRANÇAIS</strong> or <strong>ITALIANO</strong>. You can change it later in SETUP → SYSTEM.</li>
-<li><strong>Touch calibration</strong>: touch the centre of each of the 9 crosses with your fingertip (see <a href="#calibration-and-touch-test">§ 11</a>). If a tap lands too far from its cross, the device asks you to do it again.</li>
+<li><strong>Touch calibration</strong>: touch the centre of each of the 9 crosses with your fingertip (see <a href="#calibration-and-touch-test">§ 12</a>). If a tap lands too far from its cross, the device asks you to do it again.</li>
 <li>Then check your <strong>units</strong> and your <strong>gun profile</strong> (<a href="#3-preparing-your-rifle">§ 3</a>).</li>
 </ol>
 <div class="shots one"><figure><img loading="lazy" alt="Language choice" src="manuel/en/02_langue.png"><figcaption>Language choice</figcaption></figure></div>
@@ -154,10 +155,11 @@ h4{font-size:17px;margin:24px 0 6px}
 </div></section>
 <section class="band"><div class="wrap"><h2 id="3-preparing-your-rifle"><span class="n">3</span>Preparing your rifle</h2>
 <h3 id="units">Units</h3>
-<p><strong>SETUP → UNITS</strong>. The <strong>ALL IMPERIAL</strong> and <strong>ALL METRIC</strong> buttons change every unit at once. You can then adjust each line:</p>
+<p><strong>SETUP → UNITS</strong>:</p>
 <ul>
 <li>range: yards or meters;</li>
 <li>angle: MOA or MRAD;</li>
+<li>correction unit: clicks or the angle unit (click value in SETUP → GUN);</li>
 <li>wind speed: mph, ft/s, km/h or m/s;</li>
 <li>bullet velocity: fps or m/s;</li>
 <li>sight height, temperature, pressure: in / °F / inHg or cm / °C / hPa;</li>
@@ -169,7 +171,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="scroll"><table>
 <thead><tr><th>Button</th><th>Action</th></tr></thead>
 <tbody>
-<tr><td><strong>+ NEW PROFILE</strong></td><td>Creates a profile: a copy of the selected profile, or one of the 8 factory loads (see below)</td></tr>
+<tr><td><strong>NEW PROFILE</strong></td><td>Creates a profile: a copy of the selected profile, or one of the 8 factory loads (see below)</td></tr>
 <tr><td><strong>EDIT</strong></td><td>Opens the profile editor</td></tr>
 <tr><td><strong>ACTIVE</strong></td><td>Makes this profile active</td></tr>
 <tr><td><strong>CURVE</strong></td><td>Shows the trajectory</td></tr>
@@ -177,7 +179,7 @@ h4{font-size:17px;margin:24px 0 6px}
 </tbody></table></div>
 <div class="shots one"><figure><img loading="lazy" alt="Setup, gun" src="manuel/en/13_reglages_arme.png"><figcaption>Setup, gun</figcaption></figure></div>
 <h4 id="factory-loads">Factory loads</h4>
-<p><strong>+ NEW PROFILE</strong> opens a window: <strong>COPY</strong> (in black) duplicates the selected profile; the 8 other boxes create a profile filled in from the manufacturer's published data. The cross closes without creating anything.</p>
+<p><strong>NEW PROFILE</strong> opens a window: <strong>COPY</strong> (in black) duplicates the selected profile; the 8 other boxes create a profile filled in from the manufacturer's published data. The cross closes without creating anything.</p>
 <div class="scroll"><table>
 <thead><tr><th>Profile</th><th>Load</th><th>BC</th><th>MV</th><th>Twist</th><th>Zero</th></tr></thead>
 <tbody>
@@ -199,25 +201,27 @@ h4{font-size:17px;margin:24px 0 6px}
 <tbody>
 <tr><td>Name</td><td>The profile name</td></tr>
 <tr><td>Drag model, ballistic coef.</td><td>G1 or G7, and the BC published by the manufacturer</td></tr>
-<tr><td>Muzzle velocity</td><td>Measured with a chronograph if possible</td></tr>
+<tr><td>Muzzle velocity</td><td>Measured with a chronograph if possible. Entering a new velocity clears the trued velocity.</td></tr>
+<tr><td>Trued velocity</td><td>The one found by truing (see <a href="#6-truing-the-come-ups">§ 6</a>), used instead of the muzzle velocity. Touch to clear it and go back to the muzzle velocity. "none" if the profile is not trued.</td></tr>
 <tr><td>Bullet weight, diameter, bullet length, twist</td><td>For spin drift and stability (RH = right-hand twist, LH = left-hand). For a left-hand twist, type the rate with a "-" in front: the keypad shows RH or LH depending on what is typed.</td></tr>
 <tr><td>Sight height, zero range, zero offset</td><td>Your zero setting</td></tr>
 <tr><td>Zero temp, station pressure, humidity</td><td>The conditions on the day of the zero</td></tr>
 <tr><td>Powder sens.</td><td>Velocity change with temperature (fps/°F or m/s/°C), if you know it</td></tr>
-<tr><td>Trued come-ups</td><td>The number of trued ranges (see <a href="#6-truing-the-come-ups">§ 6</a>)</td></tr>
+<tr><td>Click value</td><td>Your turret's click (touch to change)</td></tr>
+<tr><td>Trued come-ups</td><td>Range-by-range truing from earlier versions: still applied. Touch to clear them.</td></tr>
 </tbody></table></div>
 <div class="shots one"><figure><img loading="lazy" alt="Profile editor" src="manuel/en/16_profil.png"><figcaption>Profile editor</figcaption></figure></div>
-<p><strong>BC bands</strong>: some manufacturers publish several BCs by velocity. Touch <strong>BALLISTIC COEF.</strong>: the <strong>BC BANDS</strong> window takes up to 5 BCs, each with its velocity threshold. The solver switches BC as the bullet slows down. <strong>+ ADD BAND</strong> adds a BC, <strong>REMOVE LAST</strong> removes the last one.</p>
+<p><strong>BC bands</strong>: some manufacturers publish several BCs by velocity. Touch <strong>BALLISTIC COEF.</strong>: the <strong>BC BANDS</strong> window takes up to 5 BCs, each with its velocity threshold. The solver switches BC as the bullet slows down. <strong>ADD BAND</strong> adds a BC, <strong>DELETE LAST</strong> removes the last one.</p>
 <div class="shots one"><figure><img loading="lazy" alt="BC bands" src="manuel/en/19_bandes_bc.png"><figcaption>BC bands</figcaption></figure></div>
 <h3 id="trajectory-curve">Trajectory curve</h3>
 <p><strong>CURVE</strong> (in GUN or in the editor) draws the drop (solid line) and the drift (dotted line) of the profile, with the line of sight, the zero and your targets. Touch the curve or use ◄ ► to move the cursor. At the top, the readout gives the range, drop, come-up and velocity. Handy to check a profile right after entering it.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Trajectory curve" src="manuel/en/14_courbe.png"><figcaption>Trajectory curve</figcaption></figure></div>
 <h3 id="stage">Stage</h3>
-<p><strong>SETUP → STAGE</strong>: the discipline, then the settings of its stages.</p>
+<p><strong>SETUP → DISCIPLINE</strong>: the discipline, then the settings of its stages.</p>
 <div class="scroll"><table>
 <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
 <tbody>
-<tr><td><strong>Discipline</strong></td><td><strong>NRL HUNTER</strong> (targets A to D), <strong>PRS</strong> (stages of up to 10 targets) or <strong>STAND</strong> (practice session at the range). It changes the content of the STAGE tab and what a tap on the DOPE card does. In <strong>STAND</strong>: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). NRL and PRS stages stay saved.</td></tr>
+<tr><td><strong>Discipline</strong></td><td><strong>NRL HUNTER</strong> (targets A to D), <strong>PRS</strong> (stages of up to 10 targets), <strong>STAND</strong> (practice session at the range) or <strong>HUNT</strong> (mountain hunting: <strong>SHOT</strong> tab, see <a href="#10-mountain-hunting-shot-tab">§ 10</a>). It changes the content of the STAGE tab and what a tap on the DOPE card does. In <strong>STAND</strong>: no STAGE tab (DOPE · WIND · SETUP), no timer, and touching a line of the DOPE card always opens truing (the header shows TAP: TRUEING, without CLEAR). In <strong>HUNT</strong>, as in STAND: no timer, and touching a line of the DOPE card opens truing. NRL and PRS stages stay saved.</td></tr>
 <tr><td><strong>Stage timer</strong></td><td>Depending on the discipline: in <strong>NRL HUNTER</strong>, <strong>OFF</strong>, <strong>4:00</strong> or <strong>6:00</strong>; in <strong>PRS</strong>, <strong>OFF</strong> or <strong>2:00</strong>; in <strong>STAND</strong>, no timer. The tab only shows the settings of the chosen discipline: in <strong>PRS</strong>, the timer alone; in <strong>STAND</strong>, no setting. Each discipline keeps its own setting. A countdown in the STAGE and DOPE tabs (see <em>Stage timer</em>)</td></tr>
 <tr><td><strong>Engagement rules</strong></td><td>NRL HUNTER only. <strong>ON</strong> (default): the stage format and the order of fire are picked before the stage, on the timer or NEW STAGE window, and the banner recalls them (<a href="#stage-format">§ 7</a>). <strong>OFF</strong>: no format and no order, no NEW STAGE window and no banner; the 4 slots A to D are filled as you like, without sorting, and the timer window shows the time only.</td></tr>
 <tr><td><strong>Range entry</strong></td><td>NRL HUNTER only. <strong>ASSISTED</strong> (default): the keypad opens by itself and chains when the slot does not matter (NEAR / FAR order, or 1 target). <strong>MANUAL</strong>: it never opens by itself, touch the slot to fill; NEAR / FAR sorting stays on. Greyed out with ENGAGEMENT RULES: OFF, since without an order the keypad does not chain.</td></tr>
@@ -281,21 +285,25 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="shots one"><figure><img loading="lazy" alt="TABLE view" src="manuel/en/23_dope_tableau.png"><figcaption>TABLE view</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="6-truing-the-come-ups"><span class="n">6</span>Truing the come-ups</h2>
-<p>When a real come-up differs from the solver, save it: this is <strong>truing</strong>.</p>
+<p>When the shot does not hit where the solver says, tell the device where it hit: this is <strong>truing</strong>. It adjusts the profile's <strong>velocity</strong> so that the solver lands on your impact, and <strong>every range follows</strong>.</p>
 <ol>
-<li>On the DOPE card, touch <strong>TAP: NRL</strong> to switch to <strong>TAP: TRUEING</strong>.</li>
-<li>Touch the line of the range concerned.</li>
-<li>Enter the come-up that hit (−1.0, −0.1, +0.1, +1.0, or touch the value to type it). The original solution stays shown at the top right.</li>
-<li><strong>SAVE</strong>. <strong>CLEAR</strong> removes the truing at this range.</li>
+<li>On the DOPE card, <strong>long press</strong> (0.7 s) the line of the range you shot. A plain tap also works in <strong>TAP: TRUEING</strong> and in STAND.</li>
+<li>Say where the impact was from the point of aim: <strong>LOW 1.0</strong>, <strong>LOW 0.1</strong>, <strong>HIGH 0.1</strong>, <strong>HIGH 1.0</strong> (in MIL or MOA). The come-up that would have hit is shown below, the original solution at the top right.</li>
+<li><strong>SAVE</strong>. A message gives the new velocity, for instance "Velocity trued: 2710 -&gt; 2649 fps".</li>
 </ol>
 <div class="shots one"><figure><img loading="lazy" alt="Truing" src="manuel/en/04_calage.png"><figcaption>Truing</figcaption></figure></div>
-<p>Up to 12 trued ranges per profile. Ranges between two trued points are interpolated. Switch back to <strong>TAP: NRL</strong> (or <strong>TAP: STAGE</strong>) to pick targets again.</p>
+<ul>
+<li><strong>One far shot is enough</strong>, ideally where the bullet has already slowed down a lot (600 m and beyond). At short range the velocity changes the come-up too little: the device asks you to true farther.</li>
+<li><strong>True again whenever you like</strong>: a new truing starts from the trued velocity.</li>
+<li>The trued velocity shows in the profile (<strong>TRUED VEL.</strong>). Touch it to go back to the measured velocity. A new velocity typed from the chronograph or the load test also clears the trued velocity.</li>
+<li>Set the chronograph velocity, sight height and zero first: truing corrects what is left.</li>
+</ul>
 </div></section>
 <section class="band"><div class="wrap"><h2 id="7-nrl-hunter-stage"><span class="n">7</span>NRL Hunter stage</h2>
 <p><strong>NRL HUNTER</strong> discipline, <strong>STAGE tab</strong>: the targets A to D fill the screen (4, 2 or 1 depending on the stage format, below).</p>
 <ul>
 <li>Touch a target to <strong>type the exact range</strong> read on the rangefinder. <strong>CLR</strong> then <strong>CONFIRM</strong> empties the target.</li>
-<li>With the <strong>NEAR → FAR</strong> or <strong>FAR → NEAR</strong> order, or in the <strong>1 TARGET</strong> format, the keypad opens by itself (<strong>ASSISTED</strong> entry, the default in SETUP → STAGE): when the <strong>STAGE</strong> tab opens, or after <strong>START</strong> on the timer or NEW STAGE window. After each <strong>CONFIRM</strong>, it opens again for the next range (the name of the next target, TARGET B for instance, turns white on black for one second to mark the change of target): type the ranges one after the other, in any order. <strong>CANCEL</strong> stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.</li>
+<li>With the <strong>NEAR → FAR</strong> or <strong>FAR → NEAR</strong> order, or in the <strong>1 TARGET</strong> format, the keypad opens by itself (<strong>ASSISTED</strong> entry, the default in SETUP → DISCIPLINE): when the <strong>STAGE</strong> tab opens, or after <strong>START</strong> on the timer or NEW STAGE window. After each <strong>CONFIRM</strong>, it opens again for the next range (the name of the next target, TARGET B for instance, turns white on black for one second to mark the change of target): type the ranges one after the other, in any order. <strong>CANCEL</strong> stops. Nothing opens when every target of the format is set. With LEFT / RIGHT or no order, touch the slot to fill.</li>
 <li><strong>CARD | TABLE</strong> chooses between big cards and a range · come-up · drift table.</li>
 <li><strong>CLEAR</strong> (at the top) empties the targets for the next stage. Without the timer, it also opens the <strong>NEW STAGE</strong> window (format and engagement order, below).</li>
 <li><strong>STAGES LIST</strong> opens your saved stages; <strong>SAVE STAGE</strong> saves this one (<a href="#9-managing-stages">§ 9</a>).</li>
@@ -304,7 +312,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <div class="shots one"><figure><img loading="lazy" alt="Entering a range" src="manuel/en/08_nrl_saisie_distance.png"><figcaption>Entering a range</figcaption></figure></div>
 <p>Targets are kept when the device is switched off.</p>
 <h3 id="stage-format">Stage format</h3>
-<p>An NRL Hunter stage is shot as <strong>1 TARGET · 4 POSITIONS</strong>, <strong>2 TARGETS · 2 POSITIONS</strong> or <strong>4 TARGETS · 1 POSITION</strong> (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need <strong>ENGAGEMENT RULES: ON</strong> (SETUP → STAGE, the default).</p>
+<p>An NRL Hunter stage is shot as <strong>1 TARGET · 4 POSITIONS</strong>, <strong>2 TARGETS · 2 POSITIONS</strong> or <strong>4 TARGETS · 1 POSITION</strong> (default). The format is picked where the engagement order is (below), before the stage, and kept with it. Format and order need <strong>ENGAGEMENT RULES: ON</strong> (SETUP → DISCIPLINE, the default).</p>
 <ul>
 <li><strong>The number of targets</strong> sets the number of slots: A to D, A and B, or A alone. The 4 slots stay in place, from the top; those outside the format (B to D, or C and D) are greyed out and do not respond, in the card and the table view.</li>
 <li><strong>In 1 TARGET · 4 POSITIONS</strong>, the range only changes by a few metres from one position to the next: one slot is enough. There is no order to pick (the order buttons are greyed out), and the keypad opens by itself.</li>
@@ -343,10 +351,10 @@ h4{font-size:17px;margin:24px 0 6px}
 <li>the <strong>range</strong>: touch it to type it, or use −25, −5, +5, +25;</li>
 <li><strong>STAGE CALL / TARGET WIND</strong>: the switch picks the target's wind. <strong>STAGE CALL</strong>: it takes the general call. <strong>TARGET WIND</strong>: it keeps its own wind (starting from the general call). Below, the <strong>EFFECTIVE WIND</strong> box shows the wind used, like the wind call of the DOPE tab: the speed in big with its unit, and the small clock. Touch it to open the target wind window, like the WIND tab: touch the clock at the hour the wind comes from (or ◄ ►), set the speed with − +, then <strong>CONFIRM</strong> (or the ✕ cross at the top right, or the Back button). A change in the window switches the target to TARGET WIND; the cards then show its wind;</li>
 <li><strong>ANGLE</strong>: the shooting angle to the target, in degrees (−5, −1, +1, +5; positive uphill, negative downhill, up to ±45°). The range to enter is the rangefinder's, along the line of sight. The come-up is corrected; the angle is shown under ELEV on the cards. 0° = flat;</li>
-<li><strong>DEL</strong>, <strong>▲ MOVE UP</strong>, <strong>▼ MOVE DOWN</strong>: delete the target, move it up one place, move it down one place.</li>
+<li><strong>DELETE</strong>, <strong>▲ MOVE UP</strong>, <strong>▼ MOVE DOWN</strong>: delete the target, move it up one place, move it down one place.</li>
 </ul>
 <p>To add a target, touch <strong>+ ADD TARGET</strong>, the free line under the last target of the list.</p>
-<p>At the bottom: <strong>NEW STAGE</strong>, <strong>DEL STAGE</strong>, and <strong>DONE</strong> to go back.</p>
+<p>At the bottom: <strong>NEW STAGE</strong>, <strong>DELETE STAGE</strong>, and <strong>DONE</strong> to go back.</p>
 <div class="shots one"><figure><img loading="lazy" alt="PRS stage builder" src="manuel/en/31_prs_editeur.png"><figcaption>PRS stage builder</figcaption></figure></div>
 <div class="shots one"><figure><img loading="lazy" alt="Target wind entry" src="manuel/en/32_prs_vent_cible.png"><figcaption>Target wind entry</figcaption></figure></div>
 <p>In NRL Hunter, the same builder handles the targets A to D (as per the format), without wind or angle per target (they all take the wind call, flat). The letter follows the target's position; <strong>LABEL</strong> adds your name to it ("GONG", up to 23 characters; a name that is too long is cut on screen, before the range): the NRL screen then shows "A · GONG" on the card, or the name under the letter in the table view. Instead of wind and angle:</p>
@@ -359,7 +367,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <section class="band"><div class="wrap"><h2 id="9-managing-stages"><span class="n">9</span>Managing stages</h2>
 <p>Each discipline has its own stages: up to 6, of 4 targets in NRL Hunter and of 10 in PRS.</p>
 <h3 id="stage-timer">Stage timer</h3>
-<p>Turn it on in <strong>SETUP → STAGE → STAGE TIMER</strong>: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).</p>
+<p>Turn it on in <strong>SETUP → DISCIPLINE → STAGE TIMER</strong>: 4:00 or 6:00 in NRL Hunter, 2:00 in PRS (no timer in STAND).</p>
 <ul>
 <li>Each time the <strong>STAGE</strong> tab opens, a window shows the stage name, the time in big (MIN : SEC) and <strong>▶ START</strong>. The cross at the top right closes it without starting the timer. The duration is changed in the settings. If the stage still holds ranges, the window does not open: the banner shows <strong>START</strong> (clear the ranges or save the stage to get it back).</li>
 <li>Once started, the timer is shown in a banner <strong>above the targets</strong>, to the second. It keeps running if you change tab, and the window does not come back while it runs.</li>
@@ -392,14 +400,29 @@ h4{font-size:17px;margin:24px 0 6px}
 <tr><td><strong>EDIT</strong></td><td>Opens the stage builder</td></tr>
 <tr><td><strong>REMOVE</strong></td><td>Deletes the stage (with confirmation)</td></tr>
 <tr><td><strong>POINTS</strong></td><td>Changes the stage's points</td></tr>
-<tr><td><strong>+ NEW STAGE</strong></td><td>Creates an empty stage, numbered next</td></tr>
+<tr><td><strong>NEW STAGE</strong></td><td>Creates an empty stage, numbered next</td></tr>
 <tr><td><strong>CLEAR ALL</strong></td><td>Deletes every stage of the discipline (with confirmation)</td></tr>
 </tbody></table></div>
-<p>The list is <strong>empty at first</strong>, and empty again after <strong>CLEAR ALL</strong> or deleting the last stage: it shows an empty box with "No saved stage", then says below that you can add your stages from the STAGE tab or with the <strong>+ NEW STAGE</strong> button. The STAGE tab stays usable: the ranges you type go into an unsaved working stage, which <strong>SAVE STAGE</strong> adds to the list (a new empty stage is then opened for what comes next).</p>
+<p>The list is <strong>empty at first</strong>, and empty again after <strong>CLEAR ALL</strong> or deleting the last stage: it shows an empty box with "No saved stage", then says below that you can add your stages from the STAGE tab or with the <strong>NEW STAGE</strong> button. The STAGE tab stays usable: the ranges you type go into an unsaved working stage, which <strong>SAVE STAGE</strong> adds to the list (a new empty stage is then opened for what comes next).</p>
 <p>In NRL Hunter, there is no OPEN or RENAME: touch a stage to make it active (▶), then <strong>BACK</strong> shows it in the STAGE tab; the name is changed in the builder (<strong>EDIT</strong>).</p>
 <div class="shots"><figure><img loading="lazy" alt="NRL stages" src="manuel/en/09_nrl_liste_stages.png"><figcaption>NRL Hunter stages</figcaption></figure><figure><img loading="lazy" alt="PRS stages" src="manuel/en/30_prs_liste_stages.png"><figcaption>PRS stages</figcaption></figure></div>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="10-entering-a-value"><span class="n">10</span>Entering a value</h2>
+<section class="band"><div class="wrap"><h2 id="10-mountain-hunting-shot-tab"><span class="n">10</span>Mountain hunting (SHOT tab)</h2>
+<p>Pick <strong>SETUP → DISCIPLINE → HUNT</strong>. The STAGE tab becomes <strong>SHOT</strong>: the range read on the rangefinder gives the come-up and the drift at once, in big.</p>
+<div class="shots one"><figure><img loading="lazy" alt="SHOT tab" src="manuel/en/62_chasse_tir.png"><figcaption>SHOT tab</figcaption></figure></div>
+<p><strong>The shot</strong> 1. At the bottom of the screen, touch <strong>ENTER RANGE</strong> and type the rangefinder range. The button stays black and then shows "RANGE  420 m": touch it to correct. 2. Set the shot <strong>ANGLE</strong> (on the right, above TEMPERATURE · AIR and ALTITUDE) with <strong>−</strong> and <strong>+</strong>, one degree at a time, or touch the angle to type it (negative downhill). If the rangefinder shows an already compensated range, leave the angle at 0°: the slope would be counted twice. In the mountains the angle changes the come-up a lot: a 400 m shot at −25° needs clearly less come-up than on the flat. 3. Read the <strong>COME-UP</strong> and the <strong>DRIFT</strong>, with an arrow for the direction (▲ up, ◄ ► left, right). Under each value: its size at the shot range (cm, or inches in imperial units); in clicks mode, also the value in MIL or MOA. In the same card, under the line: the energy, the velocity and the time of flight at the game, and "TRANSONIC" if the bullet drops below the speed of sound.</p>
+<p><strong>Landmarks</strong> (right column): while waiting, range up to 4 landmarks in advance (a rock, a forest edge, a gully), each with its angle. Their come-up and drift are always shown. When the game shows up near a landmark, touch its line: it goes big. Touching the line already picked, or an empty line, opens the range keypad. <strong>CLEAR</strong> (title bar) empties the shot and the landmarks.</p>
+<p><strong>Conditions</strong></p>
+<ul>
+<li><strong>TEMPERATURE · AIR</strong>: the current temperature (the same as in the WIND tab).</li>
+<li><strong>ALTITUDE</strong>: the altitude of the shot. The device derives the pressure from it (standard atmosphere): the thinner air at altitude reduces the come-up at long range. As long as no altitude is entered ("--"), the zero pressure (profile) is used. The altitude only applies in HUNT.</li>
+<li>The wind is set in the <strong>WIND</strong> tab, as in the other disciplines.</li>
+</ul>
+<p><strong>Ethical range</strong>: in <strong>SETUP → DISCIPLINE</strong>, pick the <strong>MINIMUM ENERGY</strong> you require on the game (in joules, or ft-lb with imperial units). The SHOT tab then shows, at the top, the <strong>ETHICAL RANGE</strong> of your load: the range where the energy drops below that threshold. A bar shows the shot range against that limit (◆ MAX), and a label says <strong>ETHICAL SHOT</strong>, or <strong>TOO FAR</strong> in black beyond. The right threshold depends on the game and the regulations: it is yours to set.</p>
+<div class="shots one"><figure><img loading="lazy" alt="Hunting settings" src="manuel/en/63_chasse_reglages.png"><figcaption>Hunting settings</figcaption></figure></div>
+<p>The DOPE card stays available for the overview, and truing (§ 6) works as elsewhere.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2 id="11-entering-a-value"><span class="n">11</span>Entering a value</h2>
 <h3 id="keypad">Keypad</h3>
 <p>The keypad fills the screen: digits on the left (laid out like a phone), actions in the right column with a big <strong>CONFIRM</strong> button at the bottom. The current value is <strong>highlighted</strong>:</p>
 <ul>
@@ -414,7 +437,7 @@ h4{font-size:17px;margin:24px 0 6px}
 <p>Same idea for names: typing replaces the suggested name. Touch the text to place a <strong>cursor</strong> where you want: keys insert there, the backspace key (⌫) erases the character before the cursor. The keyboard is laid out like a phone's: QWERTY in English, AZERTY in French, digits on the first row. The <strong>Shift</strong> arrow (bottom left) switches between upper and lower case; the last row gives <strong>CANCEL</strong>, the dash, the slash, the space, the full stop and <strong>CONFIRM</strong>.</p>
 <div class="shots"><figure><img loading="lazy" alt="Keypad" src="manuel/en/17_pave_numerique.png"><figcaption>Keypad</figcaption></figure><figure><img loading="lazy" alt="Keyboard" src="manuel/en/18_clavier.png"><figcaption>Keyboard</figcaption></figure></div>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="11-system-language-screen-touch-update"><span class="n">11</span>System: language, screen, touch, update</h2>
+<section class="band"><div class="wrap"><h2 id="12-system-language-screen-touch-update"><span class="n">12</span>System: language, screen, touch, update</h2>
 <p><strong>SETUP → SYSTEM</strong>.</p>
 <div class="shots one"><figure><img loading="lazy" alt="Setup, system" src="manuel/en/21_reglages_systeme.png"><figcaption>Setup, system</figcaption></figure></div>
 <h3 id="language">Language</h3>
@@ -451,19 +474,19 @@ h4{font-size:17px;margin:24px 0 6px}
 <h3 id="factory-reset">Factory reset</h3>
 <p><strong>FACTORY RESET</strong> (top right) erases profiles and stages and restores the factory settings, after confirmation. The language is kept.</p>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="12-files-and-backup"><span class="n">12</span>Files and backup</h2>
+<section class="band"><div class="wrap"><h2 id="13-files-and-backup"><span class="n">13</span>Files and backup</h2>
 <p>Everything is saved automatically on the SD card (or in the internal memory if there is no card), in the <code>BALLISTIC</code> folder:</p>
 <div class="scroll"><table>
 <thead><tr><th>File</th><th>Content</th></tr></thead>
 <tbody>
 <tr><td><code>STATE.TXT</code></td><td>Units, wind call, front light, active profile and stage, last screen, language</td></tr>
-<tr><td><code>PROFILES.TXT</code></td><td>Up to 8 gun profiles, with their trued come-ups</td></tr>
+<tr><td><code>PROFILES.TXT</code></td><td>Up to 8 gun profiles, with their trued velocity</td></tr>
 <tr><td><code>STAGES.TXT</code></td><td>The NRL Hunter and PRS stages</td></tr>
 <tr><td><code>COMEUPS.TXT</code></td><td>A printable come-up card for the active profile and wind</td></tr>
 </tbody></table></div>
 <p>These are text files (<code>key=value</code>): you can prepare or back up your profiles on a computer.</p>
 </div></section>
-<section class="band"><div class="wrap"><h2 id="13-how-reliable-is-the-solver"><span class="n">13</span>How reliable is the solver</h2>
+<section class="band"><div class="wrap"><h2 id="14-how-reliable-is-the-solver"><span class="n">14</span>How reliable is the solver</h2>
 <p>The D.O.P.E ballistic engine was developed for the device and runs on it directly. It relies on the reference methods of long-range shooting:</p>
 <div class="scroll"><table>
 <thead><tr><th>Calculation</th><th>Method</th></tr></thead>
